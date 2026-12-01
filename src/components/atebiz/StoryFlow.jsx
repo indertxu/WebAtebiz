@@ -152,7 +152,7 @@ function StickyStory({ story, locale }) {
                   <div className="font-mono text-[12px] uppercase tracking-[0.08em]" style={{ color: "var(--nx-pill-fg)" }}>
                     {String(active + 1).padStart(2, "0")} · {step.k}
                   </div>
-                  <h3 className="font-black text-[clamp(26px,2.6vw,34px)] tracking-[-0.035em] leading-[1.08] mt-2" style={{ color: "var(--nx-fg)" }}>
+                  <h3 className="font-semibold text-[clamp(26px,2.6vw,34px)] tracking-[-0.035em] leading-[1.08] mt-2" style={{ color: "var(--nx-fg)" }}>
                     {step.title}
                   </h3>
                   <p className="nx-body mt-3 text-[16px] max-w-[52ch]">{step.desc}</p>
@@ -186,12 +186,12 @@ function StackedStory({ story, locale }) {
         {story.steps.map((s, i) => (
           <Reveal as="li" key={s.k} delay={0.05} className="nx-card p-5 grid gap-3">
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-[11px] grid place-items-center font-mono text-[12px] text-white shrink-0" style={{ background: "var(--nx-btn)" }}>
+              <span className="w-10 h-10 rounded-[11px] grid place-items-center font-mono text-[12px] shrink-0" style={{ background: "var(--nx-btn)", color: "var(--nx-btn-fg)" }}>
                 {s.product ? <img src="/logo.png" alt="" width="22" height="22" /> : String(i + 1).padStart(2, "0")}
               </span>
               <div className="min-w-0">
                 <div className="font-mono text-[11px] uppercase tracking-[0.06em] nx-muted">{String(i + 1).padStart(2, "0")} · {s.node}</div>
-                <h3 className="font-black text-[20px] tracking-[-0.03em] leading-tight" style={{ color: "var(--nx-fg)" }}>{s.title}</h3>
+                <h3 className="font-semibold text-[20px] tracking-[-0.03em] leading-tight" style={{ color: "var(--nx-fg)" }}>{s.title}</h3>
               </div>
             </div>
             <p className="nx-body text-[15px]">{s.desc}</p>

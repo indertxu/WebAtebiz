@@ -222,7 +222,7 @@ export default function Contacto() {
         </div>
 
         <div className="nx-card p-6 sm:p-9 min-w-0">
-          <h2 className="font-black text-[26px] tracking-[-0.03em]" style={{ color: "var(--nx-fg)" }}>{tr.formTitle}</h2>
+          <h2 className="font-semibold text-[26px] tracking-[-0.03em]" style={{ color: "var(--nx-fg)" }}>{tr.formTitle}</h2>
           {status === "sent" ? (
             <div className="mt-6 rounded-[14px] p-5 grid gap-2" style={{ background: "var(--nx-pill-bg)" }}>
               <div className="flex items-center gap-2 font-semibold" style={{ color: "var(--nx-pill-fg)" }}>

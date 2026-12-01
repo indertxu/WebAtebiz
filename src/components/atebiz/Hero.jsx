@@ -1,195 +1,144 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Check, Database, FileText, Layers } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import Cube, { FACE_TO_PRODUCT } from "./Cube";
-import { CountUp, DrawSpark, EASE, GrowBar, LiveNumber, Magnetic, RotatingTypewriter } from "./fx";
+import { APP_SCREENS } from "./AppScreens";
+import { CountUp, EASE, Magnetic, RotatingTypewriter } from "./fx";
 
-const REVENUE = [4.9, 5.1, 5.0, 5.4, 5.3, 5.6, 5.5, 5.8, 5.7, 6.2, 6.5, 6.89];
-const ORDER = ["top", "right", "left"];
-
+const START_TRIAL_URL = "https://konsolidator-iberia-reporting.vercel.app/";
+const ORDER = ["next-reporting", "next-data", "next-management"];
 const STATS = [
   { to: 4.2, d: 1, s: "s" },
   { to: 99.9, d: 1, s: "%" },
   { to: 1.2, d: 1, p: "+", s: "k" },
 ];
+const SOURCES = ["Business Central", "Konsolidator", "PostgreSQL", "Excel", "Power BI", "Microsoft Fabric", "BigQuery"];
 
-/* Tarjetas flotantes, una por cara del cubo */
-function FaceCard({ face, active, onHover, children, title, className = "", delay = 0 }) {
+/* Tarjeta flotante alrededor de la consola */
+function Float({ className = "", delay = 0, children }) {
   const reduce = useReducedMotion();
-  const on = active === face;
   return (
     <motion.div
-      className={`nx-panel !rounded-[18px] p-3.5 w-[230px] ${className}`}
-      initial={reduce ? false : { opacity: 0, y: 18, scale: 0.94 }}
-      animate={{ opacity: 1, y: 0, scale: on ? 1.04 : 1 }}
-      transition={{ duration: 0.7, ease: EASE, delay: reduce ? 0 : delay, scale: { type: "spring", stiffness: 260, damping: 20 } }}
-      onMouseEnter={() => onHover(face)}
-      style={{
-        borderColor: on ? "rgba(110,231,183,.55)" : undefined,
-        boxShadow: on ? "0 30px 60px -28px rgba(16,185,129,.65)" : undefined,
-      }}
+      className={`absolute z-20 hidden lg:block nx-glass rounded-[16px] p-3.5 w-[250px] ${className}`}
+      style={{ boxShadow: "var(--nx-shadow-focus)" }}
+      initial={reduce ? false : { opacity: 0, y: 24, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.8, ease: EASE, delay }}
     >
-      <div className="flex items-center gap-2 mb-2">
-        <img src="/logo.png" alt="" width="18" height="18" />
-        <span className="font-bold text-[13px] tracking-tight" style={{ color: "var(--nx-panel-fg)" }}>{title}</span>
-        <span className="ml-auto w-1.5 h-1.5 rounded-full" style={{ background: on ? "#6EE7B7" : "rgba(255,255,255,.2)", boxShadow: on ? "0 0 0 4px rgba(52,211,153,.2)" : "none" }} />
-      </div>
       {children}
     </motion.div>
   );
 }
 
-function CardsContent({ h, lang }) {
-  const locale = lang === "en" ? "en-GB" : "es-ES";
-  return {
-    top: (
-      <>
-        <div className="nx-lbl">{h.nr.label}</div>
-        <div className="flex items-baseline justify-between gap-2 mt-1">
-          <span className="font-mono text-[17px]" style={{ color: "var(--nx-panel-fg)" }}>
-            <LiveNumber start={67943736} step={[400, 2600]} every={1100} locale={locale} /> €
-          </span>
-          <span className="nx-chip">{h.nr.chip}</span>
-        </div>
-        <DrawSpark points={REVENUE} height={34} delay={1.4} className="mt-1.5" />
-      </>
-    ),
-    right: (
-      <>
-        <div className="nx-lbl">{h.nd.label}</div>
-        <div className="font-mono text-[17px] mt-1" style={{ color: "var(--nx-panel-fg)" }}>
-          <LiveNumber start={353731} step={[3, 41]} every={420} locale={locale} />
-        </div>
-        <div className="grid grid-cols-3 gap-1.5 mt-2">
-          {[["#D89A6A", 0], ["#C9D6D1", 0.15], ["#E9C25A", 0.3]].map(([c, d], i) => (
-            <span key={c} className="grid gap-1">
-              <GrowBar pct={100} color={c} delay={1.5 + d} className="!h-1.5" />
-              <span className="font-mono text-[9.5px]" style={{ color: "var(--nx-panel-fg-3)" }}>{h.nd.legend[i]}</span>
-            </span>
-          ))}
-        </div>
-      </>
-    ),
-    left: (
-      <>
-        <div className="nx-lbl">{h.nm.label}</div>
-        <div className="font-mono text-[17px] mt-1" style={{ color: "var(--nx-panel-fg)" }}>
-          <CountUp to={31} duration={2} /> <span style={{ color: "var(--nx-panel-fg-3)" }}>/ 45</span>
-        </div>
-        <GrowBar pct={68.9} delay={1.6} className="mt-2" />
-        <div className="flex justify-between text-[11.5px] mt-2" style={{ color: "var(--nx-panel-fg-2)" }}>
-          <span>{h.nm.sub}</span>
-          <span className="font-mono" style={{ color: "var(--nx-panel-fg)" }}>{h.nm.subVal}</span>
-        </div>
-      </>
-    ),
-  };
-}
-
-function CubeStage() {
+/* Consola del grupo: las pantallas reales de cada producto, rotando */
+function GroupConsole() {
   const { t, lang } = useI18n();
-  const h = t.home.hero;
   const reduce = useReducedMotion();
-  const [active, setActive] = useState("top");
+  const products = t.ecosystem.products;
+  const [idx, setIdx] = useState(0);
   const [hover, setHover] = useState(false);
-  const cards = CardsContent({ h, lang });
+  const ref = useRef(null);
 
-  // Rota la cara activa sola mientras nadie interactúa
   useEffect(() => {
     if (reduce || hover) return;
-    const id = setInterval(() => setActive((a) => ORDER[(ORDER.indexOf(a) + 1) % ORDER.length]), 3200);
+    const id = setInterval(() => setIdx((i) => (i + 1) % ORDER.length), 6000);
     return () => clearInterval(id);
   }, [reduce, hover]);
 
-  const titles = { top: h.nr.title, right: h.nd.title, left: h.nm.title };
+  // La consola se endereza al hacer scroll
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 35%"] });
+  const rotateX = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 22, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0.92, 1]);
 
-  // Inclinación 3D del cubo siguiendo al ratón
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-14, 14]), { stiffness: 120, damping: 16 });
-  const rotX = useSpring(useTransform(my, [-0.5, 0.5], [10, -10]), { stiffness: 120, damping: 16 });
-  const onMove = (e) => {
-    if (reduce) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-
-  // Coordenadas en un lienzo de 1000×1000 (mismo sistema que las líneas guía)
-  const leaders = {
-    top: "M500,300 C560,230 620,170 690,150",
-    right: "M640,600 C700,650 720,700 700,760",
-    left: "M330,640 C290,690 250,720 220,760",
-  };
+  const key = ORDER[idx];
+  const Screen = APP_SCREENS[key];
+  const en = lang === "en";
 
   return (
-    <div
-      className="relative mx-auto w-full max-w-[600px]"
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => {
-        setHover(false);
-        mx.set(0);
-        my.set(0);
-      }}
-      onMouseMove={onMove}
-      style={{ perspective: 1200 }}
-    >
-      <div className="relative aspect-square">
-        {/* Órbita decorativa */}
-        <svg viewBox="0 0 1000 1000" className="absolute inset-0 w-full h-full" aria-hidden="true">
-          <g className="nx-spin-slow">
-            <circle cx="500" cy="500" r="430" fill="none" stroke="var(--nx-line-2)" strokeDasharray="2 14" strokeWidth="2" />
-          </g>
-          <circle cx="500" cy="500" r="340" fill="none" stroke="var(--nx-line)" strokeWidth="1.5" />
-          {Object.entries(leaders).map(([k, d]) => (
-            <motion.path
-              key={k}
-              d={d}
-              fill="none"
-              stroke={active === k ? "var(--nx-accent)" : "var(--nx-line-2)"}
-              strokeWidth={active === k ? 3 : 2}
-              strokeDasharray="5 7"
-              className="hidden sm:block nx-flow"
-              initial={reduce ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: reduce ? 0 : 1.4, duration: 0.6 }}
-            />
-          ))}
-        </svg>
-
-        <motion.div className="absolute left-[17%] top-[14%] w-[66%]" style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}>
-          <Cube
-            active={active}
-            onFace={(f) => setActive(f)}
-            label={h.cubeLabel}
-            faceLabels={titles}
-            className="w-full h-auto overflow-visible"
-          />
-        </motion.div>
-
-        {/* Tarjetas (escritorio) */}
-        <div className="hidden sm:block absolute left-[64%] top-[2%]">
-          <FaceCard face="top" active={active} onHover={setActive} title={titles.top} delay={1.2}>{cards.top}</FaceCard>
+    <div ref={ref} className="relative mt-16 lg:mt-20" style={{ perspective: 1600 }}>
+      <motion.div style={{ rotateX, scale, transformOrigin: "50% 0%" }} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+        {/* Pestañas de producto */}
+        <div className="flex justify-center mb-4">
+          <div role="tablist" aria-label="Productos" className="nx-glass inline-flex p-1 rounded-full">
+            {ORDER.map((k, i) => {
+              const p = products.find((x) => x.key === k);
+              const on = i === idx;
+              return (
+                <button
+                  key={k}
+                  role="tab"
+                  type="button"
+                  aria-selected={on}
+                  onClick={() => setIdx(i)}
+                  className="nx-focus relative px-3 sm:px-4 py-2 rounded-full text-[12.5px] sm:text-[13.5px] font-medium whitespace-nowrap transition-colors"
+                  style={{ color: on ? "var(--nx-btn-fg)" : "var(--nx-fg-2)" }}
+                >
+                  {on && (
+                    <motion.span
+                      layoutId="consoleTab"
+                      className="absolute inset-0 rounded-full"
+                      style={{ background: "var(--nx-btn)", boxShadow: "var(--nx-btn-shadow)" }}
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative">{p.name}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <div className="hidden sm:block absolute left-[62%] top-[74%]">
-          <FaceCard face="right" active={active} onHover={setActive} title={titles.right} delay={1.35}>{cards.right}</FaceCard>
-        </div>
-        <div className="hidden sm:block absolute left-[0%] top-[76%]">
-          <FaceCard face="left" active={active} onHover={setActive} title={titles.left} delay={1.5}>{cards.left}</FaceCard>
-        </div>
-      </div>
 
-      {/* Tarjetas (móvil) */}
-      <div className="sm:hidden mt-2 grid gap-3">
-        {ORDER.map((f, i) => (
-          <FaceCard key={f} face={f} active={active} onHover={setActive} title={titles[f]} delay={1 + i * 0.12} className="!w-full">
-            {cards[f]}
-          </FaceCard>
-        ))}
-      </div>
-      <span className="sr-only">{Object.values(FACE_TO_PRODUCT).join(", ")}</span>
+        <div className="relative">
+          <div className="absolute -inset-x-10 -top-10 bottom-0 rounded-[40px] pointer-events-none" style={{ background: "radial-gradient(60% 50% at 50% 30%, var(--nx-aurora-1), transparent 70%)", opacity: 0.35, filter: "blur(30px)" }} aria-hidden="true" />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={key}
+              className="relative"
+              initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={reduce ? undefined : { opacity: 0, y: -10, filter: "blur(6px)" }}
+              transition={{ duration: 0.45, ease: EASE }}
+            >
+              <Screen lang={lang} />
+            </motion.div>
+          </AnimatePresence>
+
+          <Float className="-left-24 xl:-left-32 top-[34%]" delay={1}>
+            <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--nx-fg-3)" }}>
+              <Database size={13} style={{ color: "var(--nx-accent)" }} /> Next Data · {en ? "load" : "carga"}
+              <span className="ml-auto font-mono">09:12</span>
+            </div>
+            <div className="font-semibold text-[14px] mt-1.5" style={{ color: "var(--nx-fg)" }}>Business Central → gold</div>
+            <div className="flex items-center justify-between mt-2 text-[12.5px]" style={{ color: "var(--nx-fg-2)" }}>
+              <span className="font-mono"><CountUp to={353731} duration={2.2} /> {en ? "rows" : "filas"}</span>
+              <span className="inline-flex items-center gap-1" style={{ color: "var(--nx-accent)" }}><Check size={13} /> {en ? "balanced" : "cuadrado"}</span>
+            </div>
+          </Float>
+
+          <Float className="-right-20 xl:-right-28 -top-[2%]" delay={1.2}>
+            <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--nx-fg-3)" }}>
+              <FileText size={13} style={{ color: "var(--nx-accent)" }} /> {en ? "Board pack" : "Pack del consejo"}
+              <span className="ml-auto nx-pill nx-pill-on !text-[10px] !py-[3px] !px-[7px]">.pptx</span>
+            </div>
+            <div className="font-semibold text-[14px] mt-1.5" style={{ color: "var(--nx-fg)" }}>{en ? "December close · ready" : "Cierre de diciembre · listo"}</div>
+            <div className="text-[12.5px] mt-1" style={{ color: "var(--nx-fg-2)" }}>{en ? "18 slides · day 5" : "18 diapositivas · día 5"}</div>
+          </Float>
+
+          <Float className="-right-16 xl:-right-24 bottom-[6%]" delay={1.4}>
+            <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--nx-fg-3)" }}>
+              <Layers size={13} style={{ color: "var(--nx-accent)" }} /> {en ? "Balance by company" : "Cuadre por sociedad"}
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 mt-2">
+              {["IBE", "UK", "MEX", "RET", "INC", "DK"].map((c) => (
+                <span key={c} className="rounded-[8px] px-2 py-1.5 font-mono text-[10.5px] flex justify-between" style={{ background: "var(--nx-pill-bg)", color: "var(--nx-pill-fg)" }}>
+                  {c}<span>✓</span>
+                </span>
+              ))}
+            </div>
+          </Float>
+        </div>
+      </motion.div>
     </div>
   );
 }
@@ -198,93 +147,94 @@ export default function Hero() {
   const { t, lang } = useI18n();
   const h = t.hero;
   const reduce = useReducedMotion();
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.2]);
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
   const locale = lang === "en" ? "en-GB" : "es-ES";
+  const en = lang === "en";
+
+  const submit = (e) => {
+    e.preventDefault();
+    navigate(`/contacto${email ? `?email=${encodeURIComponent(email.trim())}` : ""}`);
+  };
+
+  const fade = (d) => ({
+    initial: reduce ? false : { opacity: 0, y: 18, filter: "blur(6px)" },
+    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+    transition: { duration: 0.9, ease: EASE, delay: d },
+  });
 
   return (
-    <section id="inicio" ref={ref} className="relative pt-6 sm:pt-10 pb-10 lg:pb-16 overflow-hidden">
-      <div className="nx-glow-orb w-[520px] h-[520px] -right-40 -top-40" style={{ background: "rgba(52,211,153,.16)" }} aria-hidden="true" />
-      <div className="nx-glow-orb w-[420px] h-[420px] -left-48 top-[40%]" style={{ background: "rgba(163,230,53,.10)" }} aria-hidden="true" />
+    <section id="inicio" className="relative pt-10 sm:pt-16 pb-10 lg:pb-20 overflow-hidden">
+      <div className="nx-aurora" aria-hidden="true" />
 
-      <div className="nx-wrap relative grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-10 lg:gap-4 items-center">
-        <motion.div className="min-w-0" style={{ y, opacity: fade }}>
-          <motion.div
-            className="flex flex-wrap gap-2"
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-          >
-            <span className="nx-pill nx-pill-on">{h.badge}</span>
-            <span className="nx-pill">{h.pill2}</span>
+      <div className="nx-wrap relative z-10">
+        <div className="max-w-[980px] mx-auto text-center">
+          <motion.div {...fade(0)} className="inline-flex items-center gap-2 nx-glass rounded-full pl-1.5 pr-3.5 py-1.5 text-[13px]" style={{ color: "var(--nx-fg-2)" }}>
+            <span className="nx-pill nx-pill-on !rounded-full !py-[4px]">Atebiz</span>
+            {h.pill2}
           </motion.div>
 
-          <h1 className="nx-h1 mt-6 !text-[clamp(40px,4.9vw,70px)]">
-            <motion.span
-              className="block"
-              initial={reduce ? false : { opacity: 0, y: 30, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
-            >
-              {h.title1}
-            </motion.span>
-            <span className="block nx-grad min-h-[2em]">
-              <RotatingTypewriter key={lang} texts={t.home.hero.rotate} startDelay={800} />
+          <h1 className="nx-h1 mt-7 !text-[clamp(42px,6.6vw,86px)]">
+            <motion.span {...fade(0.1)} className="block">{h.title1}</motion.span>
+            <span className="block nx-grad min-h-[1.05em]">
+              <RotatingTypewriter key={lang} texts={t.home.hero.rotate} startDelay={900} />
             </span>
           </h1>
 
-          <motion.p
-            className="nx-lead mt-5"
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.35 }}
-          >
-            <b>{h.lead}</b> {h.desc}
+          <motion.p {...fade(0.3)} className="nx-lead mx-auto mt-6 !max-w-[680px]">
+            {h.desc}
           </motion.p>
 
-          <motion.div
-            className="mt-8 flex flex-wrap items-center gap-3"
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}
-          >
-            <Magnetic>
-              <Link to="/contacto" className="nx-btn nx-btn-primary nx-focus !px-6 !py-4 !text-[16px]">
-                {h.hablarEquipo}
-                <ArrowRight size={18} />
-              </Link>
-            </Magnetic>
-            <Link to="/productos" className="nx-btn nx-btn-ghost nx-focus !px-6 !py-4 !text-[16px]">
-              {h.verProductos}
-            </Link>
-          </motion.div>
-          <p className="text-[13px] mt-4 nx-muted">{h.note}</p>
-
-          <div className="mt-10 grid grid-cols-3 gap-4 max-w-[520px] pt-6" style={{ borderTop: "1px solid var(--nx-line)" }}>
-            {h.stats.map((s, i) => (
-              <div key={s.label} className="min-w-0">
-                <div className="font-mono text-[clamp(22px,2.8vw,32px)] font-medium tracking-tight" style={{ color: "var(--nx-fg)" }}>
-                  <CountUp to={STATS[i].to} decimals={STATS[i].d} prefix={STATS[i].p || ""} suffix={STATS[i].s} duration={2} locale={locale} />
-                </div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.06em] mt-1 nx-muted">{s.label}</div>
-              </div>
+          <motion.div {...fade(0.42)} className="mt-6 flex flex-wrap justify-center items-center gap-2 text-[12.5px]" style={{ color: "var(--nx-fg-3)" }}>
+            <span className="mr-1">{en ? "Connects to" : "Se conecta con"}</span>
+            {SOURCES.slice(0, 5).map((s) => (
+              <span key={s} className="nx-glass rounded-full px-2.5 py-1 font-medium" style={{ color: "var(--nx-fg-2)" }}>{s}</span>
             ))}
-          </div>
-        </motion.div>
+            <span className="nx-pill nx-pill-on !rounded-full">+{SOURCES.length - 5}</span>
+          </motion.div>
 
-        <div className="min-w-0">
-          <CubeStage />
+          <motion.form {...fade(0.55)} onSubmit={submit} className="mt-8 mx-auto max-w-[620px] flex flex-wrap sm:flex-nowrap items-center gap-2 nx-glass rounded-full p-1.5">
+            <label htmlFor="hero-email" className="sr-only">Email</label>
+            <input
+              id="hero-email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={t.home.final.placeholder}
+              className="flex-1 min-w-0 bg-transparent outline-none px-4 py-2.5 text-[15.5px]"
+              style={{ color: "var(--nx-fg)" }}
+            />
+            <Magnetic>
+              <button type="submit" className="nx-btn nx-btn-primary nx-focus !py-3 shrink-0">
+                {t.home.final.button}
+                <ArrowRight size={17} />
+              </button>
+            </Magnetic>
+          </motion.form>
+
+          <motion.div {...fade(0.65)} className="mt-4 flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-[13px]" style={{ color: "var(--nx-fg-3)" }}>
+            <span>{h.note}</span>
+            <a href={START_TRIAL_URL} target="_blank" rel="noopener noreferrer" className="nx-link nx-focus !text-[13px] inline-flex items-center gap-1">
+              {t.navbar.prueba} <ArrowUpRight size={13} />
+            </a>
+            <Link to="/productos" className="nx-link nx-focus !text-[13px]">{h.verProductos} →</Link>
+          </motion.div>
+        </div>
+
+        <GroupConsole />
+
+        <div className="mt-14 grid grid-cols-3 gap-4 max-w-[760px] mx-auto text-center">
+          {h.stats.map((s, i) => (
+            <div key={s.label} className="min-w-0">
+              <div className="font-mono text-[clamp(22px,3vw,34px)] font-medium tracking-tight" style={{ color: "var(--nx-fg)" }}>
+                <CountUp to={STATS[i].to} decimals={STATS[i].d} prefix={STATS[i].p || ""} suffix={STATS[i].s} duration={2} locale={locale} />
+              </div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.08em] mt-1 nx-muted">{s.label}</div>
+            </div>
+          ))}
         </div>
       </div>
-
-      <Link to="#historia" className="nx-focus hidden lg:flex flex-col items-center gap-3 mx-auto mt-8 w-max font-mono text-[11px] uppercase tracking-[0.12em] nx-muted">
-        {t.home.scroll}
-        <span className="relative block w-px h-14 overflow-hidden" style={{ background: "var(--nx-line)" }}>
-          <span className="absolute inset-0 nx-scroll-cue" style={{ background: "var(--nx-accent)" }} />
-        </span>
-      </Link>
     </section>
   );
 }

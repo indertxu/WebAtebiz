@@ -35,10 +35,10 @@
     --chart-4: 38 92% 50%;
     --chart-5: 0 72% 51%;
     --radius: 0.75rem;
-    --font-heading: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-heading: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-body: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-display: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 164 75% 9%;
     --sidebar-primary: 163 94% 24%;
@@ -80,6 +80,10 @@
     --nx-shadow-card: 0 12px 30px -20px rgba(6, 42, 33, 0.25);
     --nx-shadow-focus: 0 40px 70px -30px rgba(6, 42, 33, 0.55);
     --nx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --nx-btn-fg: #FFFFFF;
+    --nx-aurora-1: rgba(16, 185, 129, 0.35);
+    --nx-aurora-2: rgba(5, 150, 105, 0.28);
+    --nx-aurora-3: rgba(99, 102, 241, 0.14);
     color-scheme: light;
   }
 
@@ -112,29 +116,38 @@
     --sidebar-border: 157 38% 16%;
     --sidebar-ring: 158 64% 52%;
 
-    --nx-bg: #05160F;
-    --nx-card: #0A2219;
-    --nx-sunk: #0D2A1F;
-    --nx-fg: #E6F6EE;
-    --nx-fg-2: #B4D1C6;
-    --nx-fg-3: #82A69A;
-    --nx-accent: #34D399;
-    --nx-accent-strong: #6EE7B7;
-    --nx-line: rgba(167, 243, 208, 0.12);
-    --nx-line-2: rgba(167, 243, 208, 0.22);
-    --nx-grid: rgba(167, 243, 208, 0.045);
-    --nx-nav: rgba(5, 22, 15, 0.8);
+    /* Oscuro (por defecto): negro neutro, acento menta, superficies grafito */
+    --nx-bg: #08090A;
+    --nx-card: #111214;
+    --nx-sunk: #16181B;
+    --nx-fg: #F4F6F5;
+    --nx-fg-2: rgba(244, 246, 245, 0.68);
+    --nx-fg-3: rgba(244, 246, 245, 0.46);
+    --nx-accent: #3EE0A4;
+    --nx-accent-strong: #7CF0C3;
+    --nx-line: rgba(255, 255, 255, 0.08);
+    --nx-line-2: rgba(255, 255, 255, 0.14);
+    --nx-grid: rgba(255, 255, 255, 0.035);
+    --nx-nav: rgba(17, 18, 20, 0.72);
     --nx-ghost: rgba(255, 255, 255, 0.04);
-    --nx-pill-bg: rgba(52, 211, 153, 0.14);
-    --nx-pill-fg: #6EE7B7;
-    --nx-warn: #FBBF24;
-    --nx-btn: linear-gradient(135deg, #047857, #059669 55%, #10B981);
-    --nx-btn-shadow: 0 14px 30px -12px rgba(16, 185, 129, 0.45);
-    --nx-title-2: linear-gradient(100deg, #34D399 10%, #6EE7B7 55%, #A3E635);
-    --nx-panel: linear-gradient(180deg, #0F3A2D, #0A2A20);
-    --nx-panel-line: rgba(167, 243, 208, 0.2);
-    --nx-shadow-card: 0 12px 30px -20px rgba(0, 0, 0, 0.6);
-    --nx-shadow-focus: 0 40px 70px -30px rgba(0, 0, 0, 0.7);
+    --nx-pill-bg: rgba(62, 224, 164, 0.12);
+    --nx-pill-fg: #7CF0C3;
+    --nx-warn: #FFD166;
+    --nx-warn-bg: rgba(255, 209, 102, 0.12);
+    --nx-btn: linear-gradient(180deg, #5BEDB6, #2FCB92);
+    --nx-btn-fg: #04140D;
+    --nx-btn-shadow: 0 0 0 1px rgba(62, 224, 164, 0.5), 0 10px 34px -12px rgba(62, 224, 164, 0.55);
+    --nx-title-2: linear-gradient(100deg, #3EE0A4 0%, #7CF0C3 45%, #CAEF63 100%);
+    --nx-panel: linear-gradient(180deg, #141618, #0E0F11);
+    --nx-panel-solid: #0E0F11;
+    --nx-panel-line: rgba(255, 255, 255, 0.09);
+    --nx-panel-block: rgba(255, 255, 255, 0.03);
+    --nx-panel-block-line: rgba(255, 255, 255, 0.07);
+    --nx-shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 20px 50px -30px rgba(0, 0, 0, 0.8);
+    --nx-shadow-focus: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 40px 90px -30px rgba(0, 0, 0, 0.9);
+    --nx-aurora-1: rgba(62, 224, 164, 0.55);
+    --nx-aurora-2: rgba(40, 160, 120, 0.45);
+    --nx-aurora-3: rgba(140, 120, 255, 0.28);
     color-scheme: dark;
   }
 }
@@ -188,21 +201,21 @@
 
   /* Titulares */
   .nx-h1 {
-    font-weight: 900;
-    font-size: clamp(40px, 6.6vw, 82px);
-    line-height: 0.98;
-    letter-spacing: -0.05em;
-    color: var(--nx-fg);
-  }
-  .nx-h2 {
-    font-weight: 900;
-    font-size: clamp(32px, 4.6vw, 56px);
-    line-height: 1.02;
+    font-weight: 620;
+    font-size: clamp(40px, 6.4vw, 80px);
+    line-height: 1;
     letter-spacing: -0.045em;
     color: var(--nx-fg);
   }
+  .nx-h2 {
+    font-weight: 620;
+    font-size: clamp(32px, 4.4vw, 54px);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    color: var(--nx-fg);
+  }
   .nx-h3 {
-    font-weight: 800;
+    font-weight: 620;
     font-size: clamp(22px, 2.4vw, 28px);
     line-height: 1.1;
     letter-spacing: -0.03em;
@@ -278,8 +291,8 @@
     font-weight: 600;
     font-size: 15px;
     line-height: 1;
-    padding: 14px 20px;
-    border-radius: 11px;
+    padding: 14px 22px;
+    border-radius: 999px;
     border: 1px solid transparent;
     white-space: nowrap;
     text-decoration: none;
@@ -287,7 +300,7 @@
   }
   .nx-btn-primary {
     background: var(--nx-btn);
-    color: #fff;
+    color: var(--nx-btn-fg);
     box-shadow: var(--nx-btn-shadow);
   }
   .nx-btn-primary:hover { transform: translateY(-1px); }
@@ -297,7 +310,7 @@
     border-color: var(--nx-line-2);
   }
   .nx-btn-ghost:hover { background: var(--nx-sunk); }
-  .nx-btn-sm { padding: 10px 14px; font-size: 14px; }
+  .nx-btn-sm { padding: 10px 16px; font-size: 14px; }
   .nx-link {
     font-weight: 600;
     color: var(--nx-fg);
@@ -311,13 +324,13 @@
   .nx-card {
     background: var(--nx-card);
     border: 1px solid var(--nx-line);
-    border-radius: 16px;
+    border-radius: 20px;
     box-shadow: var(--nx-shadow-card);
   }
   .nx-soft {
     background: var(--nx-ghost);
     border: 1px solid var(--nx-line);
-    border-radius: 16px;
+    border-radius: 20px;
   }
   .nx-panel {
     background: var(--nx-panel);
@@ -581,5 +594,49 @@
     transition: background-size 0.7s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+  }
+}
+
+/* ---------- Aurora (fondo del hero y del cierre) ---------- */
+@layer components {
+  .nx-aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .nx-aurora::before {
+    content: "";
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -20%;
+    height: 85%;
+    background:
+      radial-gradient(38% 55% at 18% 70%, var(--nx-aurora-1), transparent 70%),
+      radial-gradient(34% 50% at 50% 80%, var(--nx-aurora-2), transparent 70%),
+      radial-gradient(30% 45% at 86% 72%, var(--nx-aurora-3), transparent 70%);
+    filter: blur(14px);
+    animation: nxAurora 22s ease-in-out infinite alternate;
+  }
+  .nx-aurora::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, var(--nx-bg) 0%, transparent 30%, transparent 72%, var(--nx-bg) 100%),
+      repeating-linear-gradient(90deg, transparent 0 26px, color-mix(in srgb, var(--nx-bg) 70%, transparent) 26px 30px);
+  }
+  @keyframes nxAurora {
+    0% { transform: translate3d(-3%, 0, 0) scale(1); }
+    50% { transform: translate3d(2%, -3%, 0) scale(1.05); }
+    100% { transform: translate3d(4%, 1%, 0) scale(1); }
+  }
+  .nx-glass {
+    background: var(--nx-nav);
+    border: 1px solid var(--nx-line);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
   }
 }

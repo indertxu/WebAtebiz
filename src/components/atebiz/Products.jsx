@@ -88,8 +88,8 @@ function ProductSection({ product, detail, index }) {
               {detail.flow.map((s, i) => (
                 <StaggerItem as="li" key={s.title} className="nx-card p-5 grid gap-2 content-start transition-transform hover:-translate-y-1">
                   <span
-                    className="w-8 h-8 rounded-[10px] grid place-items-center font-mono text-[12px] font-medium text-white"
-                    style={{ background: "var(--nx-btn)" }}
+                    className="w-8 h-8 rounded-[10px] grid place-items-center font-mono text-[12px] font-medium"
+                    style={{ background: "var(--nx-btn)", color: "var(--nx-btn-fg)" }}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>

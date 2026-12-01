@@ -12,7 +12,7 @@ const START_TRIAL_URL = "https://konsolidator-iberia-reporting.vercel.app/";
 function LangSwitch() {
   const { lang, setLang } = useI18n();
   return (
-    <div className="flex items-center p-0.5 rounded-[10px]" style={{ border: "1px solid var(--nx-line-2)", background: "var(--nx-ghost)" }}>
+    <div className="flex items-center p-0.5 rounded-full" style={{ border: "1px solid var(--nx-line-2)", background: "var(--nx-ghost)" }}>
       {["es", "en"].map((l) => (
         <button
           key={l}
@@ -20,7 +20,7 @@ function LangSwitch() {
           onClick={() => setLang(l)}
           aria-pressed={lang === l}
           aria-label={l === "es" ? "Cambiar a español" : "Switch to English"}
-          className="nx-focus px-2.5 py-1.5 rounded-[8px] font-mono text-[11px] font-medium uppercase transition-colors"
+          className="nx-focus px-2.5 py-1.5 rounded-full font-mono text-[11px] font-medium uppercase transition-colors"
           style={lang === l ? { background: "var(--nx-pill-bg)", color: "var(--nx-pill-fg)" } : { color: "var(--nx-fg-3)" }}
         >
           {l}
@@ -38,7 +38,7 @@ function ThemeButton() {
       type="button"
       onClick={toggle}
       aria-label={t.navbar.tema}
-      className="nx-focus w-[38px] h-[38px] grid place-items-center rounded-[10px] transition-colors overflow-hidden"
+      className="nx-focus w-[38px] h-[38px] grid place-items-center rounded-full transition-colors overflow-hidden"
       style={{ border: "1px solid var(--nx-line-2)", background: "var(--nx-ghost)", color: "var(--nx-fg)" }}
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -88,7 +88,7 @@ function SignInMenu({ full = false }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`nx-focus inline-flex items-center gap-1.5 h-[38px] px-3.5 rounded-[10px] font-semibold text-[14px] transition-colors ${full ? "w-full justify-between" : ""}`}
+        className={`nx-focus inline-flex items-center gap-1.5 h-[38px] px-3.5 rounded-full font-semibold text-[14px] transition-colors ${full ? "w-full justify-between" : ""}`}
         style={{ border: "1px solid var(--nx-line-2)", background: "var(--nx-ghost)", color: "var(--nx-fg)" }}
       >
         {n.entrar}
@@ -114,7 +114,7 @@ function SignInMenu({ full = false }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="nx-focus flex items-center gap-3 rounded-[10px] px-3 py-2.5 transition-colors hover:bg-[var(--nx-sunk)]"
+                className="nx-focus flex items-center gap-3 rounded-full px-3 py-2.5 transition-colors hover:bg-[var(--nx-sunk)]"
                 style={it.trial ? { borderTop: "1px solid var(--nx-line)", marginTop: 4, paddingTop: 12 } : undefined}
               >
                 <img src="/logo.png" alt="" width="26" height="26" className={it.trial ? "opacity-60" : ""} />
@@ -151,29 +151,26 @@ export default function Navbar() {
   ];
 
   const linkClass = ({ isActive }) =>
-    `nx-focus relative text-[14px] font-medium px-3 py-2 rounded-[9px] transition-colors ${isActive ? "" : "hover:bg-[var(--nx-sunk)]"}`;
-  const linkStyle = ({ isActive }) => (isActive ? { color: "var(--nx-pill-fg)", background: "var(--nx-pill-bg)" } : { color: "var(--nx-fg-2)" });
+    `nx-focus relative text-[13.5px] font-medium px-3.5 py-1.5 rounded-full transition-colors ${isActive ? "" : "hover:text-[var(--nx-fg)]"}`;
+  const linkStyle = ({ isActive }) => (isActive ? { color: "var(--nx-fg)", background: "var(--nx-line-2)" } : { color: "var(--nx-fg-2)" });
 
   return (
     <header className="sticky z-50 py-3" style={{ top: "env(safe-area-inset-top, 0px)" }}>
       <div className="nx-wrap">
         <motion.div
-          className="relative flex items-center gap-3 rounded-[18px] py-2 pl-3.5 pr-2"
-          animate={{
-            boxShadow: scrolled ? "0 18px 40px -24px rgba(6,42,33,.45)" : "0 12px 30px -20px rgba(6,42,33,.18)",
-          }}
+          className="relative flex items-center gap-3 rounded-full py-1.5 pl-3 pr-1.5 border transition-colors"
+          animate={{ backgroundColor: scrolled ? "var(--nx-nav)" : "rgba(0,0,0,0)" }}
           style={{
-            background: "var(--nx-nav)",
-            border: "1px solid var(--nx-line)",
-            backdropFilter: "blur(16px) saturate(1.4)",
-            WebkitBackdropFilter: "blur(16px) saturate(1.4)",
+            borderColor: scrolled ? "var(--nx-line)" : "transparent",
+            backdropFilter: scrolled ? "blur(16px) saturate(1.4)" : "none",
+            WebkitBackdropFilter: scrolled ? "blur(16px) saturate(1.4)" : "none",
           }}
         >
           <Link to="/" className="nx-focus rounded-md shrink-0" aria-label="Atebiz">
             <Wordmark />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-0.5 ml-auto" aria-label="Principal">
+          <nav className="hidden lg:flex items-center gap-0.5 absolute left-1/2 -translate-x-1/2 nx-glass rounded-full p-1" aria-label="Principal">
             {links.map((l) => (
               <NavLink key={l.to} to={l.to} className={linkClass} style={linkStyle}>
                 {l.label}
@@ -181,7 +178,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 ml-auto lg:ml-2">
+          <div className="flex items-center gap-2 ml-auto">
             <div className="hidden md:block"><LangSwitch /></div>
             <ThemeButton />
             <div className="hidden sm:block"><SignInMenu /></div>
@@ -191,7 +188,7 @@ export default function Navbar() {
             </Link>
             <button
               type="button"
-              className="nx-focus lg:hidden w-[38px] h-[38px] grid place-items-center rounded-[10px]"
+              className="nx-focus lg:hidden w-[38px] h-[38px] grid place-items-center rounded-full"
               style={{ border: "1px solid var(--nx-line-2)", background: "var(--nx-ghost)", color: "var(--nx-fg)" }}
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
@@ -202,7 +199,7 @@ export default function Navbar() {
           </div>
 
           {/* Progreso de lectura de la página */}
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[18px] overflow-hidden">
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full overflow-hidden">
             <motion.span
               className="absolute left-0 bottom-0 h-[2px] w-full origin-left"
               style={{ scaleX: scrollYProgress, background: "var(--nx-btn)" }}

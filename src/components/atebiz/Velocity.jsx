@@ -72,7 +72,7 @@ export default function Velocity() {
           <Reveal className="nx-panel p-7 sm:p-12 grid lg:grid-cols-[minmax(0,1fr)_auto] gap-8 items-end">
             <div className="min-w-0">
               <div className="font-mono text-[12px] uppercase tracking-[0.08em] nx-live" style={{ color: "#6EE7B7" }}>{v.ctaTag}</div>
-              <h2 className="font-black tracking-[-0.045em] leading-[1.04] mt-4 text-[clamp(28px,3.8vw,44px)] max-w-[22ch]" style={{ color: "var(--nx-panel-fg)" }}>
+              <h2 className="font-semibold tracking-[-0.045em] leading-[1.04] mt-4 text-[clamp(28px,3.8vw,44px)] max-w-[22ch]" style={{ color: "var(--nx-panel-fg)" }}>
                 {v.ctaTitle}
               </h2>
               <p className="mt-4 text-[16px] max-w-[60ch]" style={{ color: "var(--nx-panel-fg-2)" }}>{v.ctaDesc}</p>

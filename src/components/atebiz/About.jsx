@@ -92,7 +92,7 @@ export default function About() {
             return (
               <StaggerItem key={v.title} className="nx-card p-6 transition-transform hover:-translate-y-1">
                 <div className="nx-icon"><Icon size={19} /></div>
-                <h2 className="font-black text-[24px] tracking-[-0.03em] mt-5" style={{ color: "var(--nx-fg)" }}>{v.title}</h2>
+                <h2 className="font-semibold text-[24px] tracking-[-0.03em] mt-5" style={{ color: "var(--nx-fg)" }}>{v.title}</h2>
                 <p className="nx-body text-[15px] mt-1.5">{v.desc}</p>
               </StaggerItem>
             );

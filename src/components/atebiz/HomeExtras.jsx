@@ -174,7 +174,7 @@ export function Quiz() {
                   >
                     <span
                       className="w-9 h-9 rounded-[10px] grid place-items-center font-mono text-[12px] shrink-0 transition-colors"
-                      style={on ? { background: "var(--nx-btn)", color: "#fff" } : { background: "var(--nx-sunk)", color: "var(--nx-fg-3)" }}
+                      style={on ? { background: "var(--nx-btn)", color: "var(--nx-btn-fg)" } : { background: "var(--nx-sunk)", color: "var(--nx-fg-3)" }}
                     >
                       {String.fromCharCode(65 + i)}
                     </span>
@@ -203,14 +203,14 @@ export function Quiz() {
                   {chosen == null && (
                     <>
                       <div className="font-mono text-[11.5px] uppercase tracking-[0.08em]" style={{ color: "#6EE7B7" }}>{q.tag}</div>
-                      <h3 className="font-black text-[30px] tracking-[-0.04em] leading-[1.05] mt-3" style={{ color: "var(--nx-panel-fg)" }}>{t.ecosystem.title}</h3>
+                      <h3 className="font-semibold text-[30px] tracking-[-0.04em] leading-[1.05] mt-3" style={{ color: "var(--nx-panel-fg)" }}>{t.ecosystem.title}</h3>
                       <p className="text-[15px] mt-3" style={{ color: "var(--nx-panel-fg-2)" }}>{q.desc}</p>
                     </>
                   )}
                   {chosen === "all" && (
                     <>
                       <span className="nx-chip">{q.fit}</span>
-                      <h3 className="font-black text-[32px] tracking-[-0.04em] leading-[1.05] mt-3" style={{ color: "var(--nx-panel-fg)" }}>{q.allTitle}</h3>
+                      <h3 className="font-semibold text-[32px] tracking-[-0.04em] leading-[1.05] mt-3" style={{ color: "var(--nx-panel-fg)" }}>{q.allTitle}</h3>
                       <p className="text-[15px] mt-3" style={{ color: "var(--nx-panel-fg-2)" }}>{q.allDesc}</p>
                       <div className="flex flex-wrap gap-2 mt-4">
                         {products.map((p) => (
@@ -226,7 +226,7 @@ export function Quiz() {
                   {product && (
                     <>
                       <span className="nx-chip">{q.fit}</span>
-                      <h3 className="font-black text-[34px] tracking-[-0.045em] leading-[1.02] mt-3" style={{ color: "var(--nx-panel-fg)" }}>{product.name}</h3>
+                      <h3 className="font-semibold text-[34px] tracking-[-0.045em] leading-[1.02] mt-3" style={{ color: "var(--nx-panel-fg)" }}>{product.name}</h3>
                       <p className="font-semibold text-[16px] mt-2" style={{ color: "#6EE7B7" }}>{product.headline}</p>
                       <p className="text-[15px] mt-3" style={{ color: "var(--nx-panel-fg-2)" }}>{product.desc}</p>
                       <ul className="grid gap-1.5 mt-4 text-[14px]">
@@ -296,7 +296,7 @@ export function Faq() {
                     className="nx-focus w-full flex items-center gap-4 text-left px-5 py-4"
                   >
                     <span className="font-bold text-[16.5px] tracking-tight" style={{ color: "var(--nx-fg)" }}>{it.q}</span>
-                    <span className="ml-auto w-8 h-8 shrink-0 rounded-full grid place-items-center transition-colors" style={on ? { background: "var(--nx-btn)", color: "#fff" } : { background: "var(--nx-sunk)", color: "var(--nx-fg-2)" }}>
+                    <span className="ml-auto w-8 h-8 shrink-0 rounded-full grid place-items-center transition-colors" style={on ? { background: "var(--nx-btn)", color: "var(--nx-btn-fg)" } : { background: "var(--nx-sunk)", color: "var(--nx-fg-2)" }}>
                       {on ? <Minus size={15} /> : <Plus size={15} />}
                     </span>
                   </button>

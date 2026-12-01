@@ -23,7 +23,7 @@ function Caption({ p, idx, total, f }) {
         </span>
         <span className={`nx-pill ${p.key === "next-management" ? "nx-pill-warn" : "nx-pill-on"} !text-[10.5px] !py-[4px]`}>{p.status}</span>
       </StaggerItem>
-      <StaggerItem as="h3" className="font-black text-[clamp(26px,2.6vw,34px)] tracking-[-0.045em] leading-[1.02] mt-3" style={{ color: "var(--nx-fg)" }}>
+      <StaggerItem as="h3" className="font-semibold text-[clamp(26px,2.6vw,34px)] tracking-[-0.045em] leading-[1.02] mt-3" style={{ color: "var(--nx-fg)" }}>
         {p.name}
       </StaggerItem>
       <StaggerItem as="p" className="font-semibold text-[16px] mt-1.5 nx-grad">{p.headline}</StaggerItem>
@@ -162,7 +162,7 @@ export default function FamilySwitcher() {
               onClick={() => step(1)}
               aria-label={lang === "en" ? "Next product" : "Producto siguiente"}
               className="nx-focus grid absolute -right-2 sm:-right-4 top-[38%] w-11 h-11 place-items-center rounded-full"
-              style={{ background: "var(--nx-btn)", color: "#fff", boxShadow: "var(--nx-btn-shadow)" }}
+              style={{ background: "var(--nx-btn)", color: "var(--nx-btn-fg)", boxShadow: "var(--nx-btn-shadow)" }}
             >
               <ChevronRight size={18} />
             </button>

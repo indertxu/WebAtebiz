@@ -6,7 +6,6 @@ import { useI18n } from "@/lib/i18n";
 import { PRODUCT_LINKS } from "@/lib/i18n-translations";
 import { CountUp, EASE, Magnetic, Marquee, Reveal, Stagger, StaggerItem, useSpotlight } from "./fx";
 import { SectionMark } from "./SectionMark";
-import Cube from "./Cube";
 
 /* ---------- 04 · Conectores ---------- */
 
@@ -68,7 +67,7 @@ export function SpeedBand() {
           <Reveal className="relative grid lg:grid-cols-[minmax(0,1fr)_auto] gap-6 items-end">
             <div>
               <div className="font-mono text-[12px] uppercase tracking-[0.08em]" style={{ color: "#6EE7B7" }}>{sp.tag} · Next Reporting</div>
-              <h2 className="font-black text-[clamp(32px,4.4vw,56px)] tracking-[-0.045em] leading-[1.02] mt-4 max-w-[18ch]" style={{ color: "var(--nx-panel-fg)" }}>
+              <h2 className="font-semibold text-[clamp(32px,4.4vw,56px)] tracking-[-0.045em] leading-[1.02] mt-4 max-w-[18ch]" style={{ color: "var(--nx-panel-fg)" }}>
                 {sp.title}
               </h2>
             </div>
@@ -128,7 +127,7 @@ export function Manifesto() {
       <SectionMark n={8} />
       <div className="nx-wrap">
         <div className="nx-eyebrow"><b>{c.tag}</b></div>
-        <h2 ref={ref} className="font-black tracking-[-0.055em] leading-[0.98] mt-5 text-[clamp(44px,8.6vw,124px)]" style={{ color: "var(--nx-fg)" }}>
+        <h2 ref={ref} className="font-semibold tracking-[-0.055em] leading-[0.98] mt-5 text-[clamp(44px,8.6vw,124px)]" style={{ color: "var(--nx-fg)" }}>
           {words.map((w, i) => {
             const start = i / words.length;
             const accent = /inteligencia|intelligence/i.test(w);
@@ -150,7 +149,7 @@ export function Manifesto() {
             return (
               <StaggerItem key={p.title} className="nx-card nx-spot p-6 transition-transform hover:-translate-y-1" {...spot}>
                 <div className="nx-icon"><Icon size={19} /></div>
-                <h3 className="font-black text-[22px] tracking-[-0.03em] mt-5" style={{ color: "var(--nx-fg)" }}>{p.title}</h3>
+                <h3 className="font-semibold text-[22px] tracking-[-0.03em] mt-5" style={{ color: "var(--nx-fg)" }}>{p.title}</h3>
                 <p className="nx-body text-[15px] mt-1.5">{p.desc}</p>
               </StaggerItem>
             );
@@ -175,14 +174,16 @@ export function Manifesto() {
 
 /* ---------- 07 · Cierre con formulario ---------- */
 
+const ORBIT = ["Business Central", "Konsolidator", "Excel", "Power BI", "Microsoft Fabric", "BigQuery", "PostgreSQL", "Outlook"];
+
 export function FinalCall() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const f = t.home.final;
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const reduce = useReducedMotion();
   const products = t.ecosystem.products;
-  const [showCube, setShowCube] = useState(false);
+  const en = lang === "en";
 
   const submit = (e) => {
     e.preventDefault();
@@ -190,64 +191,84 @@ export function FinalCall() {
   };
 
   return (
-    <section id="hablemos" className="relative pt-16 lg:pt-24 pb-24 lg:pb-32">
+    <section id="hablemos" className="relative pt-16 lg:pt-24 pb-24 lg:pb-32 overflow-hidden">
       <SectionMark n={10} />
-      <div className="nx-wrap">
-        <div className="nx-panel relative p-7 sm:p-12 lg:p-16 grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] gap-10 items-center">
-          <div className="nx-glow-orb w-[560px] h-[560px] -left-40 -bottom-72" style={{ background: "rgba(52,211,153,.2)" }} aria-hidden="true" />
-          <div className="relative min-w-0">
-            <div className="font-mono text-[12px] uppercase tracking-[0.08em] nx-live" style={{ color: "#6EE7B7" }}>{f.tag}</div>
-            <h2 className="font-black tracking-[-0.05em] leading-[1] mt-4 text-[clamp(32px,4.8vw,62px)] max-w-[18ch]" style={{ color: "var(--nx-panel-fg)" }}>
-              {f.title}
-            </h2>
-            <form onSubmit={submit} className="mt-8 flex flex-wrap gap-3 max-w-[560px]">
-              <label htmlFor="final-email" className="sr-only">Email</label>
-              <input
-                id="final-email"
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={f.placeholder}
-                className="flex-1 min-w-[220px] rounded-[12px] px-4 py-4 text-[16px] outline-none"
-                style={{ background: "rgba(255,255,255,.06)", border: "1px solid var(--nx-panel-block-line)", color: "var(--nx-panel-fg)" }}
-              />
-              <Magnetic>
-                <button type="submit" className="nx-btn nx-btn-primary nx-focus !py-4 !px-6 !text-[16px]">
-                  {f.button}
-                  <ArrowRight size={18} />
-                </button>
-              </Magnetic>
-            </form>
-            <p className="font-mono text-[11.5px] uppercase tracking-[0.08em] mt-4" style={{ color: "var(--nx-panel-fg-3)" }}>{f.note}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-2">
-              <span className="text-[13px] mr-1" style={{ color: "var(--nx-panel-fg-3)" }}>{f.products}</span>
-              {products.map((p) => {
-                const web = PRODUCT_LINKS[p.key]?.web;
-                const cls = "nx-chip nx-chip-dim !py-2 !px-3 !text-[12px] hover:!text-white transition-colors";
-                return web ? (
-                  <a key={p.key} href={web} target="_blank" rel="noopener noreferrer" className={cls}>
-                    {p.name} <ArrowUpRight size={12} />
-                  </a>
-                ) : (
-                  <Link key={p.key} to={`/productos#${p.key}`} className={cls}>
-                    {p.name} <ArrowRight size={12} />
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
+      <div className="nx-aurora" aria-hidden="true" />
+      <div className="nx-wrap relative z-10 text-center">
+        {/* Órbita: el cubo en el centro y las fuentes de datos alrededor */}
+        <div className="relative mx-auto w-full max-w-[640px] h-[260px] sm:h-[300px]" aria-hidden="true">
+          {ORBIT.map((name, i) => {
+            const angle = (i / ORBIT.length) * Math.PI * 2 - Math.PI / 2;
+            const x = 50 + Math.cos(angle) * 44;
+            const y = 50 + Math.sin(angle) * 40;
+            return (
+              <motion.span
+                key={name}
+                className="absolute -translate-x-1/2 -translate-y-1/2 nx-glass rounded-full px-3 py-1.5 text-[12.5px] font-medium whitespace-nowrap hidden sm:inline-flex"
+                style={{ left: `${x}%`, top: `${y}%`, color: "var(--nx-fg-2)" }}
+                initial={reduce ? false : { opacity: 0, scale: 0.6 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 + i * 0.07, duration: 0.6, ease: EASE }}
+                animate={reduce ? undefined : { y: [0, i % 2 ? -6 : 6, 0] }}
+              >
+                {name}
+              </motion.span>
+            );
+          })}
           <motion.div
-            className="relative hidden lg:block nx-float"
-            initial={reduce ? false : { opacity: 0, scale: 0.8, rotate: -8 }}
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[150px] sm:w-[180px] rounded-[36px] p-6 nx-glass"
+            style={{ boxShadow: "0 0 0 1px var(--nx-line), 0 30px 80px -20px var(--nx-aurora-1)" }}
+            initial={reduce ? false : { opacity: 0, scale: 0.7, rotate: -10 }}
             whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: EASE }}
-            onViewportEnter={() => setShowCube(true)}
-            style={{ minHeight: 300 }}
           >
-            {showCube && <Cube active="top" className="w-full max-w-[340px] mx-auto h-auto" label="Atebiz" />}
+            <img src="/logo.png" alt="" className="w-full h-auto" />
           </motion.div>
+        </div>
+
+        <h2 className="nx-h1 mt-6 mx-auto !text-[clamp(40px,6vw,80px)]">
+          {en ? "Stop reconciling by hand." : "Deja de cuadrar a mano."}
+        </h2>
+        <p className="nx-lead mx-auto mt-5 !max-w-[620px]">{f.title}</p>
+
+        <form onSubmit={submit} className="mt-8 mx-auto max-w-[580px] flex flex-wrap sm:flex-nowrap items-center gap-2 nx-glass rounded-full p-1.5">
+          <label htmlFor="final-email" className="sr-only">Email</label>
+          <input
+            id="final-email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder={f.placeholder}
+            className="flex-1 min-w-0 bg-transparent outline-none px-4 py-2.5 text-[15.5px]"
+            style={{ color: "var(--nx-fg)" }}
+          />
+          <Magnetic>
+            <button type="submit" className="nx-btn nx-btn-primary nx-focus !py-3 shrink-0">
+              {f.button}
+              <ArrowRight size={17} />
+            </button>
+          </Magnetic>
+        </form>
+        <p className="font-mono text-[11.5px] uppercase tracking-[0.08em] mt-4 nx-muted">{f.note}</p>
+
+        <div className="mt-8 flex flex-wrap justify-center items-center gap-2">
+          <span className="text-[13px] mr-1 nx-muted">{f.products}</span>
+          {products.map((p) => {
+            const web = PRODUCT_LINKS[p.key]?.web;
+            const cls = "nx-glass rounded-full px-3 py-1.5 text-[13px] font-medium inline-flex items-center gap-1 transition-colors hover:text-[var(--nx-fg)]";
+            return web ? (
+              <a key={p.key} href={web} target="_blank" rel="noopener noreferrer" className={cls} style={{ color: "var(--nx-fg-2)" }}>
+                {p.name} <ArrowUpRight size={12} />
+              </a>
+            ) : (
+              <Link key={p.key} to={`/productos#${p.key}`} className={cls} style={{ color: "var(--nx-fg-2)" }}>
+                {p.name} <ArrowRight size={12} />
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -32,7 +32,7 @@ function FlowStrip() {
       className="font-semibold text-[13.5px] px-3 py-2 rounded-[10px] whitespace-nowrap"
       style={
         product
-          ? { background: "var(--nx-btn)", color: "#fff", boxShadow: "var(--nx-btn-shadow)" }
+          ? { background: "var(--nx-btn)", color: "var(--nx-btn-fg)", boxShadow: "var(--nx-btn-shadow)" }
           : { border: "1px dashed var(--nx-line-2)", color: "var(--nx-fg-2)" }
       }
     >

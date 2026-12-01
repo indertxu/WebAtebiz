@@ -19,7 +19,7 @@ export function FinalBand() {
       />
       <div className="relative min-w-0">
         <div className="font-mono text-[12px] uppercase tracking-[0.08em]" style={{ color: "#6EE7B7" }}>{c.finalTag}</div>
-        <h2 className="font-black tracking-[-0.045em] leading-[1.02] mt-4 text-[clamp(30px,4.2vw,50px)] max-w-[20ch]" style={{ color: "var(--nx-panel-fg)" }}>
+        <h2 className="font-semibold tracking-[-0.045em] leading-[1.02] mt-4 text-[clamp(30px,4.2vw,50px)] max-w-[20ch]" style={{ color: "var(--nx-panel-fg)" }}>
           {c.finalTitle}
         </h2>
         <p className="font-mono text-[11.5px] uppercase tracking-[0.08em] mt-6" style={{ color: "var(--nx-panel-fg-3)" }}>{c.finalNote}</p>
