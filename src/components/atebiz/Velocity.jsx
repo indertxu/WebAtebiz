@@ -2,44 +2,19 @@ import React from "react";
 import { ArrowUpRight, Brain, Clock, FileBarChart, LayoutTemplate, Sparkles, Zap } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { PRODUCT_LINKS } from "@/lib/i18n-translations";
-import { Eyebrow, SectionHead } from "./ui";
-import { CountUp, Reveal, Stagger, StaggerItem } from "./fx";
-
-const METRICS = [{ to: 4.2, d: 1, s: "s" }, { to: 0.01, d: 2, s: "%" }, { to: 3, d: 0, s: "x" }, null];
+import { SectionHead } from "./ui";
+import { Reveal, Stagger, StaggerItem } from "./fx";
+import VelocityStage from "./VelocityStage";
 
 const HELP_ICONS = [FileBarChart, LayoutTemplate, Brain, Sparkles, Clock, Zap];
 
 export default function Velocity() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const v = t.velocity;
 
   return (
     <>
-      <section className="pt-6 sm:pt-12 pb-14">
-        <div className="nx-wrap">
-          <Eyebrow tag={v.tag} />
-          <h1 className="nx-h1 mt-5 max-w-[18ch]">
-            {v.title1} <span className="nx-grad">{v.titleHighlight}</span>
-            {v.title2}
-          </h1>
-          <p className="nx-lead mt-6">{v.desc}</p>
-
-          <Stagger
-            className="mt-12 grid sm:grid-cols-2 gap-px rounded-[22px] overflow-hidden"
-            style={{ background: "var(--nx-line)", border: "1px solid var(--nx-line)", boxShadow: "var(--nx-shadow-card)" }}
-          >
-            {v.metrics.map((m, i) => (
-              <StaggerItem key={m.title} className="p-7 lg:p-10" style={{ background: "var(--nx-card)" }}>
-                <div className="font-mono font-medium tracking-[-0.04em] text-[clamp(44px,6vw,72px)] leading-none nx-grad nx-num">
-                  {METRICS[i] ? <CountUp to={METRICS[i].to} decimals={METRICS[i].d} suffix={METRICS[i].s} locale={lang === "en" ? "en-GB" : "es-ES"} duration={2} /> : m.val}
-                </div>
-                <h2 className="font-bold text-[20px] tracking-tight mt-5" style={{ color: "var(--nx-fg)" }}>{m.title}</h2>
-                <p className="nx-body text-[15.5px] mt-2 max-w-[52ch]">{m.desc}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
+      <VelocityStage />
 
       <section className="py-14 lg:py-20">
         <div className="nx-wrap">

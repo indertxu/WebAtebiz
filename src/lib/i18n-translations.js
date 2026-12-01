@@ -151,6 +151,7 @@ const es = {
     demo: "Pide una demo",
     web: "Ver la web del producto",
     app: "Entrar al producto",
+    more: "Ficha completa",
     detail: {
       "next-reporting": {
         blocksTitle: "Las tres preguntas de cada cierre",
@@ -382,6 +383,7 @@ const en = {
     demo: "Book a demo",
     web: "Visit the product site",
     app: "Open the product",
+    more: "Full details",
     detail: {
       "next-reporting": {
         blocksTitle: "The three questions of every close",

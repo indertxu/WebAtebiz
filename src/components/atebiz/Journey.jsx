@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Check, Database } from "lucide-react";
@@ -8,6 +8,7 @@ import { ReportingScreen } from "./AppScreens";
 import DataField from "./DataField";
 import { Magnetic, RotatingTypewriter } from "./fx";
 import Cube, { PRODUCT_TO_FACE } from "./Cube";
+import { Fit, Wipe, useMedia } from "./morph";
 
 /*
   Escena fija del inicio. Un solo marco recorre toda la historia, dirigido por el scroll
@@ -23,18 +24,6 @@ const S1 = 0.8;
 const STEPS = 5;
 const SEG = (S1 - S0) / STEPS;
 const seg = (i) => [S0 + i * SEG, S0 + (i + 1) * SEG];
-
-function useMedia(query) {
-  const get = () => typeof window !== "undefined" && window.matchMedia(query).matches;
-  const [m, setM] = useState(get);
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const on = () => setM(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, [query]);
-  return m;
-}
 
 /* Número que sigue a un valor de 0 a 1 */
 function useScrubNumber(t, to, { decimals = 0, locale = "es-ES" } = {}) {
@@ -263,19 +252,6 @@ function StepText({ p, i, step, n }) {
   );
 }
 
-/* Contenido del marco para el paso i: aparece y desaparece cruzándose con el siguiente */
-function FrameLayer({ p, range, children }) {
-  const [a, b] = range;
-  const opacity = useTransform(p, [a - 0.015, a + 0.015, b - 0.015, b + 0.015], [0, 1, 1, 0]);
-  const scale = useTransform(p, [a - 0.015, a + 0.015, b - 0.015, b + 0.015], [0.96, 1, 1, 1.03]);
-  const filter = useTransform(p, [a - 0.015, a + 0.015, b - 0.015, b + 0.015], ["blur(6px)", "blur(0px)", "blur(0px)", "blur(6px)"]);
-  return (
-    <motion.div className="absolute inset-0" style={{ opacity, scale, filter }}>
-      {children}
-    </motion.div>
-  );
-}
-
 /* Tarjeta de producto en la que se divide el marco */
 function ProductCard({ p, i, product, f }) {
   const x = useTransform(p, [0.8, 0.9], [`${(1 - i) * 104}%`, "0%"]);
@@ -283,7 +259,7 @@ function ProductCard({ p, i, product, f }) {
   const opacity = useTransform(p, [0.79, 0.84], [0, 1]);
   const web = PRODUCT_LINKS[product.key]?.web;
   return (
-    <motion.article className="nx-card p-5 sm:p-6 flex flex-col min-w-0" style={{ x, scale, opacity, boxShadow: "var(--nx-shadow-focus)" }}>
+    <motion.article className="nx-card p-4 sm:p-6 flex flex-col min-w-0" style={{ x, scale, opacity, boxShadow: "var(--nx-shadow-focus)" }}>
       <div className="flex items-center gap-3">
         <span className="w-10 h-10 shrink-0">
           <Cube active={PRODUCT_TO_FACE[product.key]} className="w-full h-full" label={product.name} />
@@ -293,9 +269,9 @@ function ProductCard({ p, i, product, f }) {
           <div className="font-mono text-[11px] uppercase tracking-[0.06em] nx-muted truncate">{product.category}</div>
         </div>
       </div>
-      <p className="font-semibold text-[15.5px] mt-4 leading-snug nx-grad">{product.headline}</p>
+      <p className="font-semibold text-[14.5px] sm:text-[15.5px] mt-2 sm:mt-4 leading-snug nx-grad">{product.headline}</p>
       <p className="nx-body text-[14px] mt-2 hidden sm:block">{product.desc}</p>
-      <div className="mt-auto pt-5 flex flex-wrap gap-2">
+      <div className="mt-auto pt-3 sm:pt-5 flex flex-wrap gap-2">
         {web ? (
           <a href={web} target="_blank" rel="noopener noreferrer" className="nx-btn nx-btn-primary nx-btn-sm nx-focus">
             {product.cta} <ArrowUpRight size={14} />
@@ -375,6 +351,7 @@ export default function Journey() {
   const steps = story.steps;
   const frameW = desktop ? "min(1080px, 86vw)" : "92vw";
   const frameH = desktop ? "min(600px, 66vh)" : "min(420px, 52vh)";
+  const fk = desktop ? 0.66 : 1;
 
   return (
     <section id="inicio" ref={ref} className="relative -mt-[76px]" style={{ height: "900vh" }}>
@@ -453,25 +430,25 @@ export default function Journey() {
               transformOrigin: "50% 0%",
             }}
           >
-            <FrameLayer p={p} range={[-1, 0.15]}>
+            <Wipe p={p} range={[-1, S0]} first>
               <div className="h-full overflow-hidden">
                 <ReportingScreen lang={lang} />
               </div>
-            </FrameLayer>
-            <FrameLayer p={p} range={seg(0)}><StepErp t={tl[0]} en={en} locale={locale} /></FrameLayer>
-            <FrameLayer p={p} range={seg(1)}><StepData t={tl[1]} en={en} locale={locale} /></FrameLayer>
-            <FrameLayer p={p} range={seg(2)}><StepKonso t={tl[2]} en={en} /></FrameLayer>
-            <FrameLayer p={p} range={seg(3)}><StepReporting t={tl[3]} lang={lang} /></FrameLayer>
-            <FrameLayer p={p} range={[seg(4)[0], 2]}><StepBoard t={tl[4]} en={en} /></FrameLayer>
+            </Wipe>
+            <Wipe p={p} range={seg(0)}><Fit k={fk}><StepErp t={tl[0]} en={en} locale={locale} /></Fit></Wipe>
+            <Wipe p={p} range={seg(1)}><Fit k={fk}><StepData t={tl[1]} en={en} locale={locale} /></Fit></Wipe>
+            <Wipe p={p} range={seg(2)}><Fit k={fk}><StepKonso t={tl[2]} en={en} /></Fit></Wipe>
+            <Wipe p={p} range={seg(3)}><StepReporting t={tl[3]} lang={lang} /></Wipe>
+            <Wipe p={p} range={seg(4)} last><Fit k={fk}><StepBoard t={tl[4]} en={en} /></Fit></Wipe>
           </motion.div>
         </div>
 
         {/* El marco se divide en los tres productos */}
-        <motion.div className="absolute inset-0 z-30 flex flex-col justify-center pointer-events-none" style={{ opacity: famO, y: famY }}>
+        <motion.div className="absolute inset-0 z-30 flex flex-col justify-center pt-[72px] lg:pt-0 pointer-events-none" style={{ opacity: famO, y: famY }}>
           <div className="nx-wrap w-full pointer-events-auto" style={{ pointerEvents: "auto" }}>
-            <div className="text-center mb-8">
+            <div className="text-center mb-4 sm:mb-8">
               <div className="nx-eyebrow justify-center"><b>{t.home.family.tag}</b></div>
-              <h2 className="nx-h2 mt-3 mx-auto">{t.home.family.title}</h2>
+              <h2 className="nx-h2 mt-3 mx-auto !text-[clamp(26px,4vw,52px)]">{t.home.family.title}</h2>
             </div>
             <div className="grid md:grid-cols-3 gap-3 sm:gap-4">
               {products.map((pr, i) => (
