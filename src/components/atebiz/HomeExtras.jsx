@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { ProductCta } from "./Ecosystem";
@@ -26,9 +26,16 @@ export function Compare() {
   const c = t.home.compare;
   const reduce = useReducedMotion();
   const [after, setAfter] = useState(false);
+  const [manual, setManual] = useState(false);
+  const secRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: secRef, offset: ["start end", "end start"] });
+  // Lo de "a mano" se tacha y se enciende lo nuevo según avanzas; al volver arriba, se deshace
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (!manual) setAfter(v > 0.42);
+  });
 
   return (
-    <section id="antes-despues" className="relative py-16 lg:py-24">
+    <section id="antes-despues" ref={secRef} className="relative nx-scene">
       <SectionMark n={4} />
       <div className="nx-wrap">
         <Reveal className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-6 items-end">
@@ -47,7 +54,10 @@ export function Compare() {
                   type="button"
                   role="radio"
                   aria-checked={after === v}
-                  onClick={() => setAfter(v)}
+                  onClick={() => {
+                    setManual(true);
+                    setAfter(v);
+                  }}
                   className="nx-focus relative px-4 py-2.5 rounded-[9px] text-[14px] font-semibold"
                   style={{ color: after === v ? (v ? "#fff" : "var(--nx-fg)") : "var(--nx-fg-3)" }}
                 >
@@ -67,11 +77,9 @@ export function Compare() {
           </div>
         </Reveal>
 
-        <Reveal className="mt-10" delay={0.05}>
+        <Reveal className="mt-7" delay={0.05}>
           <motion.div
             className="nx-panel overflow-x-auto hidden md:block"
-            onViewportEnter={() => !reduce && setTimeout(() => setAfter(true), 900)}
-            viewport={{ once: true, amount: 0.5 }}
           >
             <table className="w-full min-w-[760px] text-left">
               <thead>
@@ -84,13 +92,13 @@ export function Compare() {
               <tbody>
                 {c.rows.map((r, i) => (
                   <tr key={r.task} style={{ borderTop: "1px solid var(--nx-panel-block-line)" }}>
-                    <td className="px-5 py-4 align-top font-semibold text-[14.5px]" style={{ color: "var(--nx-panel-fg)" }}>{r.task}</td>
-                    <td className="px-5 py-4 align-top text-[14.5px]" style={{ transitionDelay: `${i * 70}ms` }}>
+                    <td className="px-5 py-3 align-top font-semibold text-[14px]" style={{ color: "var(--nx-panel-fg)" }}>{r.task}</td>
+                    <td className="px-5 py-3 align-top text-[14px]" style={{ transitionDelay: `${i * 70}ms` }}>
                       <Strike on={after}>{r.before}</Strike>
                     </td>
-                    <td className="px-5 py-4 align-top">
+                    <td className="px-5 py-3 align-top">
                       <motion.div
-                        className="flex flex-wrap items-start gap-2 text-[14.5px]"
+                        className="flex flex-wrap items-start gap-2 text-[14px]"
                         animate={{ opacity: after ? 1 : 0.32, x: after ? 0 : -6 }}
                         transition={{ duration: 0.45, ease: EASE, delay: after ? i * 0.07 : 0 }}
                         style={{ color: "var(--nx-panel-fg)" }}
@@ -106,8 +114,6 @@ export function Compare() {
           </motion.div>
           <motion.ol
             className="md:hidden grid gap-2.5"
-            onViewportEnter={() => !reduce && setTimeout(() => setAfter(true), 700)}
-            viewport={{ once: true, amount: 0.2 }}
           >
             {c.rows.map((r, i) => (
               <li key={r.task} className="nx-panel !rounded-[16px] p-4 grid gap-2">
@@ -146,7 +152,7 @@ export function Quiz() {
   const product = products.find((p) => p.key === chosen);
 
   return (
-    <section id="empezar" className="relative py-16 lg:py-24">
+    <section id="empezar" className="relative nx-scene">
       <SectionMark n={5} />
       <div className="nx-wrap grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 lg:gap-14 items-start">
         <div className="min-w-0">
@@ -271,7 +277,7 @@ export function Faq() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="preguntas" className="relative py-16 lg:py-24">
+    <section id="preguntas" className="relative nx-scene">
       <SectionMark n={9} />
       <div className="nx-wrap grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-10 lg:gap-16 items-start">
         <Reveal className="lg:sticky lg:top-28">

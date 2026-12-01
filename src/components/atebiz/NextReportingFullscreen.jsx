@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import {
-  ArrowLeft, ArrowRight, ExternalLink, Zap, Brain, Layers,
+  ArrowLeft, ArrowRight, ExternalLink, Brain, Layers,
   Building2, BarChart3, Sparkles, Timer, Users,
 } from "lucide-react";
 import { Image } from "@/components/ui/image";

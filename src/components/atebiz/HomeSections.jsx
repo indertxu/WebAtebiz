@@ -25,7 +25,7 @@ export function Connectors() {
   const { t } = useI18n();
   const c = t.home.connectors;
   return (
-    <section id="conectores" className="relative py-16 lg:py-24 overflow-hidden">
+    <section id="conectores" className="relative nx-scene overflow-hidden">
       <SectionMark n={6} />
       <div className="nx-wrap">
         <Reveal className="grid lg:grid-cols-2 gap-6 items-end">
@@ -59,7 +59,7 @@ export function SpeedBand() {
   const sp = t.home.speed;
   const locale = lang === "en" ? "en-GB" : "es-ES";
   return (
-    <section id="velocidad-home" className="relative py-16 lg:py-24">
+    <section id="velocidad-home" className="relative nx-scene">
       <SectionMark n={7} />
       <div className="nx-wrap">
         <div className="nx-panel relative p-6 sm:p-10 lg:p-14">
@@ -123,11 +123,11 @@ export function Manifesto() {
   const spot = useSpotlight();
 
   return (
-    <section id="manifiesto" className="relative py-16 lg:py-24">
+    <section id="manifiesto" className="relative nx-scene">
       <SectionMark n={8} />
       <div className="nx-wrap">
         <div className="nx-eyebrow"><b>{c.tag}</b></div>
-        <h2 ref={ref} className="font-semibold tracking-[-0.055em] leading-[0.98] mt-5 text-[clamp(44px,8.6vw,124px)]" style={{ color: "var(--nx-fg)" }}>
+        <h2 ref={ref} className="font-semibold tracking-[-0.055em] leading-[0.98] mt-5 text-[clamp(38px,min(7vw,11.5vh),100px)]" style={{ color: "var(--nx-fg)" }}>
           {words.map((w, i) => {
             const start = i / words.length;
             const accent = /inteligencia|intelligence/i.test(w);
@@ -138,16 +138,16 @@ export function Manifesto() {
             );
           })}
         </h2>
-        <Reveal as="p" className="nx-lead mt-8 !max-w-[70ch]">
+        <Reveal as="p" className="nx-lead mt-5 !max-w-[70ch]">
           {c.desc1} <b>{c.descHighlight}</b>
           {c.desc2}
         </Reveal>
 
-        <Stagger className="mt-12 grid md:grid-cols-3 gap-4">
+        <Stagger className="mt-8 grid md:grid-cols-3 gap-4">
           {c.pillars.map((p, i) => {
             const Icon = PILLAR_ICONS[i];
             return (
-              <StaggerItem key={p.title} className="nx-card nx-spot p-6 transition-transform hover:-translate-y-1" {...spot}>
+              <StaggerItem key={p.title} className="nx-card nx-spot p-5 transition-transform hover:-translate-y-1" {...spot}>
                 <div className="nx-icon"><Icon size={19} /></div>
                 <h3 className="font-semibold text-[22px] tracking-[-0.03em] mt-5" style={{ color: "var(--nx-fg)" }}>{p.title}</h3>
                 <p className="nx-body text-[15px] mt-1.5">{p.desc}</p>
@@ -156,7 +156,7 @@ export function Manifesto() {
           })}
         </Stagger>
 
-        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+        <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
           {c.trust.map((label, i) => {
             const Icon = TRUST_ICONS[i];
             return (
@@ -191,12 +191,12 @@ export function FinalCall() {
   };
 
   return (
-    <section id="hablemos" className="relative pt-16 lg:pt-24 pb-24 lg:pb-32 overflow-hidden">
+    <section id="hablemos" className="relative nx-scene overflow-hidden">
       <SectionMark n={10} />
       <div className="nx-aurora" aria-hidden="true" />
       <div className="nx-wrap relative z-10 text-center">
         {/* Órbita: el cubo en el centro y las fuentes de datos alrededor */}
-        <div className="relative mx-auto w-full max-w-[640px] h-[260px] sm:h-[300px]" aria-hidden="true">
+        <div className="relative mx-auto w-full max-w-[640px] h-[200px] sm:h-[230px]" aria-hidden="true">
           {ORBIT.map((name, i) => {
             const angle = (i / ORBIT.length) * Math.PI * 2 - Math.PI / 2;
             const x = 50 + Math.cos(angle) * 44;
@@ -217,7 +217,7 @@ export function FinalCall() {
             );
           })}
           <motion.div
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[150px] sm:w-[180px] rounded-[36px] p-6 nx-glass"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[120px] sm:w-[140px] rounded-[30px] p-5 nx-glass"
             style={{ boxShadow: "0 0 0 1px var(--nx-line), 0 30px 80px -20px var(--nx-aurora-1)" }}
             initial={reduce ? false : { opacity: 0, scale: 0.7, rotate: -10 }}
             whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -228,7 +228,7 @@ export function FinalCall() {
           </motion.div>
         </div>
 
-        <h2 className="nx-h1 mt-6 mx-auto !text-[clamp(40px,6vw,80px)]">
+        <h2 className="nx-h1 mt-4 mx-auto !text-[clamp(38px,5.4vw,72px)]">
           {en ? "Stop reconciling by hand." : "Deja de cuadrar a mano."}
         </h2>
         <p className="nx-lead mx-auto mt-5 !max-w-[620px]">{f.title}</p>

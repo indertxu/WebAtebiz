@@ -1,42 +1,39 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { animate, motion, useInView, useReducedMotion } from "framer-motion";
+import { animate, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 export const EASE = [0.16, 1, 0.3, 1];
 
-/* ---------- Revelado al entrar en pantalla ---------- */
+/* ---------- Transformación continua ligada al scroll ----------
+   Los elementos no "aparecen" una vez: entran, se asientan y salen
+   siguiendo el scroll, en ambos sentidos. */
 
-export function Reveal({ as = "div", delay = 0, y = 22, className = "", style, children, ...rest }) {
+export function useScrubStyle(ref, { y = 48, scaleFrom = 0.96, offset = 0 } = {}) {
   const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const s = useSpring(scrollYProgress, { stiffness: 170, damping: 30, mass: 0.3 });
+  const a = 0.16 + offset;
+  const opacity = useTransform(s, [0, a, 0.84, 1], [reduce ? 1 : 0, 1, 1, reduce ? 1 : 0.2]);
+  const ty = useTransform(s, [0, a, 0.84, 1], [reduce ? 0 : y, 0, 0, reduce ? 0 : -y * 0.6]);
+  const scale = useTransform(s, [0, a, 0.84, 1], [reduce ? 1 : scaleFrom, 1, 1, reduce ? 1 : 0.98]);
+  return { opacity, y: ty, scale };
+}
+
+export function Reveal({ as = "div", delay = 0, y = 48, className = "", style, children, ...rest }) {
+  const ref = useRef(null);
   const Comp = motion[as] || motion.div;
+  const scrub = useScrubStyle(ref, { y, offset: Math.min(0.12, delay * 0.4) });
   return (
-    <Comp
-      className={className}
-      style={style}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.8, ease: EASE, delay }}
-      {...rest}
-    >
+    <Comp ref={ref} className={className} style={{ ...scrub, ...style }} {...rest}>
       {children}
     </Comp>
   );
 }
 
-/* Hijos que entran en cascada */
-export function Stagger({ as = "div", className = "", gap = 0.08, onMount = false, children, ...rest }) {
-  const reduce = useReducedMotion();
+/* Contenedor de elementos que se transforman con el scroll (sin variantes) */
+export function Stagger({ as = "div", className = "", gap: _gap, onMount: _onMount, children, ...rest }) {
   const Comp = motion[as] || motion.div;
-  const trigger = onMount ? { animate: "show" } : { whileInView: "show" };
   return (
-    <Comp
-      className={className}
-      initial={reduce ? false : "hidden"}
-      {...trigger}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: gap } } }}
-      {...rest}
-    >
+    <Comp className={className} {...rest}>
       {children}
     </Comp>
   );
@@ -47,12 +44,11 @@ export const itemVariants = {
   show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.75, ease: EASE } },
 };
 
-export function StaggerItem({ as = "div", className = "", children, ...rest }) {
-  const Comp = motion[as] || motion.div;
+export function StaggerItem({ as = "div", className = "", style, children, ...rest }) {
   return (
-    <Comp className={className} variants={itemVariants} {...rest}>
+    <Reveal as={as} className={className} style={style} y={36} {...rest}>
       {children}
-    </Comp>
+    </Reveal>
   );
 }
 

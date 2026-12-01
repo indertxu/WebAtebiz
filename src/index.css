@@ -651,3 +651,21 @@
     background: linear-gradient(180deg, var(--nx-bg) 0%, transparent 35%, transparent 70%, var(--nx-bg) 100%);
   }
 }
+
+@layer components {
+  /* Cada sección ocupa una pantalla */
+  .nx-scene {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(80px, 10vh, 120px);
+    padding-bottom: clamp(48px, 7vh, 88px);
+  }
+  @media (max-height: 820px) and (min-width: 1024px) {
+    .nx-scene { padding-top: 76px; padding-bottom: 28px; }
+    .nx-scene .nx-h2 { font-size: clamp(30px, 6.2vh, 52px); }
+    .nx-scene .nx-lead { margin-top: 0.75rem; }
+    .nx-scene td { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  }
+}

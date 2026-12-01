@@ -5,7 +5,7 @@
 
 export const HOME = {
   es: {
-    sections: ["Inicio", "Del ERP al consejo", "La familia", "Antes y después", "Por dónde empezar", "Conectores", "Velocidad", "Manifiesto", "Preguntas", "Hablemos"],
+    sections: ["Inicio", "Antes y después", "Por dónde empezar", "Conectores", "Velocidad", "Manifiesto", "Preguntas", "Hablemos"],
     nextLabel: "Siguiente",
     step: (n, total) => `Paso ${n} de ${total}`,
     next: "Siguiente sección",
@@ -150,7 +150,7 @@ export const HOME = {
     },
   },
   en: {
-    sections: ["Home", "From ERP to board", "The family", "Before and after", "Where to start", "Connectors", "Speed", "Manifesto", "Questions", "Let's talk"],
+    sections: ["Home", "Before and after", "Where to start", "Connectors", "Speed", "Manifesto", "Questions", "Let's talk"],
     nextLabel: "Next",
     step: (n, total) => `Step ${n} of ${total}`,
     next: "Next section",
