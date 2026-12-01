@@ -1,19 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check, Database, FileText, Layers } from "lucide-react";
+import { ArrowRight, Check, Database, FileText, Layers } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { APP_SCREENS } from "./AppScreens";
+import DataField from "./DataField";
 import { CountUp, EASE, Magnetic, RotatingTypewriter } from "./fx";
 
-const START_TRIAL_URL = "https://konsolidator-iberia-reporting.vercel.app/";
 const ORDER = ["next-reporting", "next-data", "next-management"];
 const STATS = [
   { to: 4.2, d: 1, s: "s" },
   { to: 99.9, d: 1, s: "%" },
   { to: 1.2, d: 1, p: "+", s: "k" },
 ];
-const SOURCES = ["Business Central", "Konsolidator", "PostgreSQL", "Excel", "Power BI", "Microsoft Fabric", "BigQuery"];
 
 /* Tarjeta flotante alrededor de la consola */
 function Float({ className = "", delay = 0, children }) {
@@ -56,7 +55,7 @@ function GroupConsole() {
   const en = lang === "en";
 
   return (
-    <div ref={ref} className="relative mt-16 lg:mt-20" style={{ perspective: 1600 }}>
+    <div ref={ref} className="relative mt-12 lg:mt-14" style={{ perspective: 1600 }}>
       <motion.div style={{ rotateX, scale, transformOrigin: "50% 0%" }} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
         {/* Pestañas de producto */}
         <div className="flex justify-center mb-4">
@@ -164,36 +163,26 @@ export default function Hero() {
   });
 
   return (
-    <section id="inicio" className="relative pt-10 sm:pt-16 pb-10 lg:pb-20 overflow-hidden">
-      <div className="nx-aurora" aria-hidden="true" />
+    <section id="inicio" className="relative -mt-[76px] pt-[96px] sm:pt-[112px] pb-10 lg:pb-16 overflow-hidden" style={{ background: "var(--nx-bg)" }}>
+      <div className="absolute inset-0 nx-hero-mask" aria-hidden="true">
+        <DataField />
+      </div>
+      <div className="nx-aurora nx-aurora-strong" aria-hidden="true" />
 
       <div className="nx-wrap relative z-10">
         <div className="max-w-[980px] mx-auto text-center">
-          <motion.div {...fade(0)} className="inline-flex items-center gap-2 nx-glass rounded-full pl-1.5 pr-3.5 py-1.5 text-[13px]" style={{ color: "var(--nx-fg-2)" }}>
-            <span className="nx-pill nx-pill-on !rounded-full !py-[4px]">Atebiz</span>
-            {h.pill2}
-          </motion.div>
-
-          <h1 className="nx-h1 mt-7 !text-[clamp(42px,6.6vw,86px)]">
-            <motion.span {...fade(0.1)} className="block">{h.title1}</motion.span>
+          <h1 className="nx-h1 !text-[clamp(40px,6.2vw,84px)]">
+            <motion.span {...fade(0.05)} className="block">{h.title1}</motion.span>
             <span className="block nx-grad min-h-[1.05em]">
               <RotatingTypewriter key={lang} texts={t.home.hero.rotate} startDelay={900} />
             </span>
           </h1>
 
-          <motion.p {...fade(0.3)} className="nx-lead mx-auto mt-6 !max-w-[680px]">
-            {h.desc}
+          <motion.p {...fade(0.25)} className="nx-lead mx-auto mt-5 !max-w-[600px]">
+            {t.home.hero.short}
           </motion.p>
 
-          <motion.div {...fade(0.42)} className="mt-6 flex flex-wrap justify-center items-center gap-2 text-[12.5px]" style={{ color: "var(--nx-fg-3)" }}>
-            <span className="mr-1">{en ? "Connects to" : "Se conecta con"}</span>
-            {SOURCES.slice(0, 5).map((s) => (
-              <span key={s} className="nx-glass rounded-full px-2.5 py-1 font-medium" style={{ color: "var(--nx-fg-2)" }}>{s}</span>
-            ))}
-            <span className="nx-pill nx-pill-on !rounded-full">+{SOURCES.length - 5}</span>
-          </motion.div>
-
-          <motion.form {...fade(0.55)} onSubmit={submit} className="mt-8 mx-auto max-w-[620px] flex flex-wrap sm:flex-nowrap items-center gap-2 nx-glass rounded-full p-1.5">
+          <motion.form {...fade(0.4)} onSubmit={submit} className="mt-8 mx-auto max-w-[620px] flex flex-wrap sm:flex-nowrap items-center gap-2 nx-glass rounded-full p-1.5">
             <label htmlFor="hero-email" className="sr-only">Email</label>
             <input
               id="hero-email"
@@ -213,13 +202,6 @@ export default function Hero() {
             </Magnetic>
           </motion.form>
 
-          <motion.div {...fade(0.65)} className="mt-4 flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-[13px]" style={{ color: "var(--nx-fg-3)" }}>
-            <span>{h.note}</span>
-            <a href={START_TRIAL_URL} target="_blank" rel="noopener noreferrer" className="nx-link nx-focus !text-[13px] inline-flex items-center gap-1">
-              {t.navbar.prueba} <ArrowUpRight size={13} />
-            </a>
-            <Link to="/productos" className="nx-link nx-focus !text-[13px]">{h.verProductos} →</Link>
-          </motion.div>
         </div>
 
         <GroupConsole />

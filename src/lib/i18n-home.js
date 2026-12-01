@@ -11,6 +11,7 @@ export const HOME = {
     next: "Siguiente sección",
     scroll: "Desliza",
     hero: {
+      short: "Reporting, datos y gestión para equipos financieros exigentes. Del ERP al consejo, sin un Excel de por medio.",
       rotate: ["a la velocidad del pensamiento.", "del ERP al consejo.", "sin un Excel de por medio.", "en una sola familia."],
       cubeLabel: "El cubo Atebiz: tres caras, tres productos",
       nr: { title: "Next Reporting", label: "Ingresos del grupo · YTD", chip: "+8,6 %" },
@@ -155,6 +156,7 @@ export const HOME = {
     next: "Next section",
     scroll: "Scroll",
     hero: {
+      short: "Reporting, data and management for demanding finance teams. From ERP to board, without a spreadsheet in between.",
       rotate: ["at the speed of thought.", "from ERP to board.", "without a spreadsheet in between.", "in one single family."],
       cubeLabel: "The Atebiz cube: three faces, three products",
       nr: { title: "Next Reporting", label: "Group revenue · YTD", chip: "+8.6 %" },
