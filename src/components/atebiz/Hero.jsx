@@ -279,12 +279,12 @@ export default function Hero() {
         </div>
       </div>
 
-      <a href="#historia" className="nx-focus hidden lg:flex flex-col items-center gap-3 mx-auto mt-8 w-max font-mono text-[11px] uppercase tracking-[0.12em] nx-muted">
+      <Link to="#historia" className="nx-focus hidden lg:flex flex-col items-center gap-3 mx-auto mt-8 w-max font-mono text-[11px] uppercase tracking-[0.12em] nx-muted">
         {t.home.scroll}
         <span className="relative block w-px h-14 overflow-hidden" style={{ background: "var(--nx-line)" }}>
           <span className="absolute inset-0 nx-scroll-cue" style={{ background: "var(--nx-accent)" }} />
         </span>
-      </a>
+      </Link>
     </section>
   );
 }

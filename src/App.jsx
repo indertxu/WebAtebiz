@@ -51,6 +51,7 @@ const AuthenticatedApp = () => {
         <Route path="/empresa" element={<Empresa />} />
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/legal" element={<LegalHub />} />
+        <Route path="/legal/:lang" element={<LegalHub />} />
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>

@@ -156,14 +156,14 @@ export default function Products() {
           <p className="nx-lead mt-6">{pp.desc}</p>
           <nav className="mt-8 grid sm:grid-cols-3 gap-3" aria-label={pp.jump}>
             {products.map((p) => (
-              <a key={p.key} href={`#${p.key}`} className="nx-card nx-focus p-4 flex items-center gap-3 transition-transform hover:-translate-y-0.5">
+              <Link key={p.key} to={`#${p.key}`} className="nx-card nx-focus p-4 flex items-center gap-3 transition-transform hover:-translate-y-0.5">
                 <span className="w-10 h-10 shrink-0"><Cube active={PRODUCT_TO_FACE[p.key]} className="w-full h-full" label={p.name} /></span>
                 <span className="min-w-0">
                   <span className="block font-bold text-[16px] tracking-tight" style={{ color: "var(--nx-fg)" }}>{p.name}</span>
                   <span className="block text-[13px] truncate nx-muted">{p.category}</span>
                 </span>
                 <span className="ml-auto nx-muted" aria-hidden="true">↓</span>
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

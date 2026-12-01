@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
   Download,
@@ -61,16 +62,19 @@ const I18N = {
     ],
     docs: {
       terms: {
-        title: "Terms and Conditions",
-        desc: "General contractual framework for the use of the Atebiz software.",
+        title: "General Terms and Conditions of Subscription",
+        desc: "Subscription terms for Next Data, Next Reporting and Data Warehouse (SaaS): scope, data, liability, fees and termination.",
+        updated: "Aug 2026",
       },
       services: {
-        title: "Professional Services",
-        desc: "Specific conditions for consulting, implementation and training services.",
+        title: "Professional Services Terms",
+        desc: "Terms for implementation, configuration, onboarding, integration, training and consultancy services: Statements of Work, deliverables, acceptance and fees.",
+        updated: "Jun 2026",
       },
       sla: {
         title: "Service Level Agreement (SLA)",
-        desc: "Availability, performance and response time commitments.",
+        desc: "Availability, support, incident management and maintenance commitments for Next Data, Next Reporting and Data Warehouse.",
+        updated: "Dec 2026",
       },
       privacy: {
         title: "Privacy Notice",
@@ -136,16 +140,19 @@ const I18N = {
     ],
     docs: {
       terms: {
-        title: "Términos y Condiciones",
-        desc: "Marco contractual general para el uso del software Atebiz.",
+        title: "Términos y Condiciones Generales de Suscripción",
+        desc: "Condiciones de suscripción a Next Data, Next Reporting y Data Warehouse (SaaS): alcance, datos, responsabilidad, tarifas y terminación.",
+        updated: "Ago 2026",
       },
       services: {
-        title: "Servicios Profesionales",
-        desc: "Condiciones específicas para servicios de consultoría, implementación y formación.",
+        title: "Términos de Servicios Profesionales",
+        desc: "Condiciones de los servicios de implantación, configuración, incorporación, integración, formación y consultoría: declaraciones de trabajo, entregables, aceptación y tarifas.",
+        updated: "Jun 2026",
       },
       sla: {
         title: "Acuerdo de Nivel de Servicio (SLA)",
-        desc: "Compromisos de disponibilidad, rendimiento y tiempos de respuesta.",
+        desc: "Compromisos de disponibilidad, soporte, gestión de incidencias y mantenimiento para Next Data, Next Reporting y Data Warehouse.",
+        updated: "Dic 2026",
       },
       privacy: {
         title: "Política de Privacidad",
@@ -171,9 +178,9 @@ const I18N = {
 
 const DOCS = {
   contratos: [
-    { id: "terms",    icon: FileText, file: "Atebiz_Terms_and_Conditions.pdf",         pages: 16 },
-    { id: "services", icon: FileText, file: "Atebiz_Professional_Services_Terms.pdf", pages: 11 },
-    { id: "sla",      icon: FileText, file: "Atebiz_SLA.pdf",                          pages: 5 },
+    { id: "terms",    icon: FileText, file: "Atebiz_Terms_and_Conditions.pdf",         pages: { es: 25, en: 23 } },
+    { id: "services", icon: FileText, file: "Atebiz_Professional_Services_Terms.pdf", pages: { es: 12, en: 11 } },
+    { id: "sla",      icon: FileText, file: "Atebiz_SLA.pdf",                          pages: 8 },
   ],
   privacidad: [
     { id: "privacy", icon: FileText, file: "Atebiz_Privacy_Notice.pdf", pages: 7 },
@@ -206,12 +213,48 @@ const getFilePath = (file, lang) =>
 export default function LegalHub() {
   // Sincronizamos el idioma inicial de los PDFs con el idioma global de la web,
   // pero cada tarjeta mantiene después su propio toggle interno independiente.
-  const { lang: globalLang } = useI18n();
-  const [openCategory, setOpenCategory] = useState(null);
-  const [previewDoc, setPreviewDoc] = useState(null);
+  const { lang: globalLang, setLang } = useI18n();
+
+  // Acceso directo por idioma: /legal/es (el enlace de los contratos) y /legal/en
+  const { lang: urlLang } = useParams();
+  useEffect(() => {
+    if (urlLang === "es" || urlLang === "en") setLang(urlLang);
+  }, [urlLang, setLang]);
+
+  // La categoría abierta y el documento en vista previa viven en la URL
+  // (?cat=contratos&doc=terms&pdf=es), así el botón atrás del navegador los cierra
+  // en vez de sacarte de la página, y cada vista se puede enlazar o recargar.
+  const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const openedInApp = !!location.state?.legalNav;
+
+  const catParam = params.get("cat");
+  const openCategory = catParam && DOCS[catParam] ? catParam : null;
+  const docParam = params.get("doc");
+  const pdfParam = params.get("pdf") === "en" ? "en" : params.get("pdf") === "es" ? "es" : null;
+
+  const goTo = (next) => setParams(next, { state: { legalNav: true, keepScroll: true } });
+  // Cerrar: si lo abrimos desde aquí, es lo mismo que ir atrás; si se llegó por enlace, quita el parámetro
+  const closeTo = (next) => (openedInApp ? navigate(-1) : setParams(next, { replace: true, state: { keepScroll: true } }));
+
+  const setOpenCategory = (cat) => (cat ? goTo({ cat }) : closeTo({}));
+  const setPreviewDoc = (d) => {
+    if (!d) return closeTo(openCategory ? { cat: openCategory } : {});
+    const pdf = d.file?.startsWith("/legal/es/") ? "es" : "en";
+    const cat = Object.keys(DOCS).find((k) => DOCS[k].some((x) => x.id === d.id)) || openCategory;
+    return goTo({ ...(cat ? { cat } : {}), doc: d.id, pdf });
+  };
 
   const t = I18N[globalLang] || I18N.es;
   const lang = globalLang;
+
+  const previewDoc = (() => {
+    if (!docParam) return null;
+    const doc = Object.values(DOCS).flat().find((x) => x.id === docParam);
+    if (!doc) return null;
+    return { ...doc, ...t.docs[doc.id], file: getFilePath(doc.file, pdfParam || lang) };
+  })();
 
   return (
     <section className="relative pt-6 sm:pt-12 pb-24">
@@ -325,7 +368,7 @@ function CategoryDetail({ t, lang, categoryId, onBack, onPreview }) {
       <div className="grid sm:grid-cols-2 gap-4">
         {docs.map((doc) => (
           <DocCard
-            key={doc.id}
+            key={`${doc.id}-${lang}`}
             doc={doc}
             t={t}
             initialLang={lang}
@@ -361,9 +404,9 @@ function DocCard({ doc, t, initialLang, onPreview }) {
             <div className="flex items-center gap-2 text-xs text-muted-foreground mono flex-wrap">
               <span>PDF</span>
               <span className="w-1 h-1 rounded-full bg-muted-foreground" />
-              <span>{t.pages(doc.pages)}</span>
+              <span>{t.pages(typeof doc.pages === "object" ? doc.pages[cardLang] : doc.pages)}</span>
               <span className="w-1 h-1 rounded-full bg-muted-foreground" />
-              <span>{t.updated}</span>
+              <span>{meta.updated || t.updated}</span>
             </div>
           </div>
         </div>
