@@ -105,7 +105,7 @@ function GroupConsole() {
 
           <Float className="-left-24 xl:-left-32 top-[34%]" delay={1}>
             <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--nx-fg-3)" }}>
-              <Database size={13} style={{ color: "var(--nx-accent)" }} /> Next Data · {en ? "load" : "carga"}
+              <Database size={13} style={{ color: "var(--nx-accent)" }} /> Atebiz Data · {en ? "load" : "carga"}
               <span className="ml-auto font-mono">09:12</span>
             </div>
             <div className="font-semibold text-[14px] mt-1.5" style={{ color: "var(--nx-fg)" }}>Business Central → gold</div>

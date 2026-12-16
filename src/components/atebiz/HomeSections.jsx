@@ -1,3 +1,4 @@
+import BrandLogo from "./BrandLogo";
 import React, { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
@@ -9,13 +10,26 @@ import { SectionMark } from "./SectionMark";
 
 /* ---------- 04 · Conectores ---------- */
 
+const CHIP_LOGO = {
+  "Business Central": "microsoft", PostgreSQL: "postgresql", Supabase: "supabase", "SAP Business One": "sap", HubSpot: "hubspot", Salesforce: "salesforce",
+  "Google Cloud": "googlecloud", "Microsoft Fabric": "microsoft", BigQuery: "googlecloud", Snowflake: "snowflake", Outlook: "microsoft", Teams: "teams",
+  Excel: "excel", "Power BI": "powerbi", MySQL: "mysql", Oracle: "oracle",
+};
+
 function Chip({ label }) {
+  const logo = CHIP_LOGO[label];
   return (
     <span
-      className="inline-flex items-center gap-2 whitespace-nowrap rounded-[12px] px-4 py-3 text-[15px] font-semibold"
+      className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-[14px] px-4 py-3 text-[15px] font-semibold"
       style={{ background: "var(--nx-card)", border: "1px solid var(--nx-line)", color: "var(--nx-fg)", boxShadow: "var(--nx-shadow-card)" }}
     >
-      <span className="w-2 h-2 rounded-full" style={{ background: "var(--nx-accent)" }} />
+      {logo ? (
+        <span className="w-7 h-7 rounded-[8px] grid place-items-center bg-white shrink-0" style={{ boxShadow: "0 0 0 1px rgba(15,42,30,.08)" }}>
+          <BrandLogo name={logo} size={17} />
+        </span>
+      ) : (
+        <span className="w-2 h-2 rounded-full" style={{ background: "var(--nx-accent)" }} />
+      )}
       {label}
     </span>
   );
@@ -66,7 +80,7 @@ export function SpeedBand() {
           <div className="nx-glow-orb w-[480px] h-[480px] -right-32 -top-48" style={{ background: "rgba(52,211,153,.18)" }} aria-hidden="true" />
           <Reveal className="relative grid lg:grid-cols-[minmax(0,1fr)_auto] gap-6 items-end">
             <div>
-              <div className="font-mono text-[12px] uppercase tracking-[0.08em]" style={{ color: "#6EE7B7" }}>{sp.tag} · Next Reporting</div>
+              <div className="font-mono text-[12px] uppercase tracking-[0.08em]" style={{ color: "#6EE7B7" }}>{sp.tag} · Atebiz Reporting</div>
               <h2 className="font-semibold text-[clamp(32px,4.4vw,56px)] tracking-[-0.045em] leading-[1.02] mt-4 max-w-[18ch]" style={{ color: "var(--nx-panel-fg)" }}>
                 {sp.title}
               </h2>

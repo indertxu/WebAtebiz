@@ -260,7 +260,7 @@ export function Magnetic({ children, strength = 0.25, className = "" }) {
   );
 }
 
-/* Titular que escribe, borra y escribe la siguiente frase (como Next Reporting) */
+/* Titular que escribe, borra y escribe la siguiente frase (como Atebiz Reporting) */
 export function RotatingTypewriter({ texts, typeSpeed = 48, deleteSpeed = 24, hold = 2600, startDelay = 700, className = "" }) {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);

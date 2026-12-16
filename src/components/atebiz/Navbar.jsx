@@ -76,8 +76,8 @@ function SignInMenu({ full = false }) {
   }, [open]);
 
   const items = [
-    { name: "Next Reporting", sub: n.appSub["next-reporting"], href: PRODUCT_LINKS["next-reporting"].app },
-    { name: "Next Data", sub: n.appSub["next-data"], href: PRODUCT_LINKS["next-data"].app },
+    { name: "Atebiz Reporting", sub: n.appSub["next-reporting"], href: PRODUCT_LINKS["next-reporting"].app },
+    { name: "Atebiz Data", sub: n.appSub["next-data"], href: PRODUCT_LINKS["next-data"].app },
     { name: n.prueba, sub: n.pruebaSub, href: START_TRIAL_URL, trial: true },
   ];
 

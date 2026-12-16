@@ -15,7 +15,7 @@ const features = [
 
 const steps = [
   { n: "01", title: "Conecta tus datos", desc: "Vincula tu ERP, banca y contabilidad en segundos." },
-  { n: "02", title: "Genera el reporte", desc: "Next Reporting construye el informe ejecutivo automáticamente." },
+  { n: "02", title: "Genera el reporte", desc: "Atebiz Reporting construye el informe ejecutivo automáticamente." },
   { n: "03", title: "Exporta y decide", desc: "Descarga o comparte y toma decisiones al momento." },
 ];
 
@@ -53,7 +53,7 @@ export default function NextReportingModal({ open, onClose }) {
         </button>
 
         <div className="relative aspect-[16/7] overflow-hidden animate-content-rise" style={{ animationDelay: "0.3s" }}>
-          <Image src={IMG} alt="Next Reporting" fittingType="fill" className="w-full h-full" />
+          <Image src={IMG} alt="Atebiz Reporting" fittingType="fill" className="w-full h-full" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
           <div className="absolute bottom-0 left-0 p-6 sm:p-8">
             <div className="flex items-center gap-2 mb-2">
@@ -61,14 +61,14 @@ export default function NextReportingModal({ open, onClose }) {
                 Disponible
               </span>
             </div>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl tracking-tight">Next Reporting</h2>
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl tracking-tight">Atebiz Reporting</h2>
             <p className="text-muted-foreground mt-1">Reportes financieros a la velocidad del pensamiento.</p>
           </div>
         </div>
 
         <div className="p-6 sm:p-8 animate-content-rise" style={{ animationDelay: "0.42s" }}>
           <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-            Next Reporting convierte tus datos financieros dispersos en reportes ejecutivos claros y listos para
+            Atebiz Reporting convierte tus datos financieros dispersos en reportes ejecutivos claros y listos para
             decidir, en cuestión de segundos. Plantillas inteligentes que se adaptan a tu negocio y exportación
             inmediata en el formato que necesites.
           </p>
@@ -105,7 +105,7 @@ export default function NextReportingModal({ open, onClose }) {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium hover:glow-emerald transition-all focus-ring w-full sm:w-fit justify-center"
           >
-            Acceder a Next Reporting
+            Acceder a Atebiz Reporting
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
           </a>
         </div>

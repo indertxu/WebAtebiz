@@ -36,7 +36,8 @@ function Switcher({ products, active, onPick, p }) {
             style={{ color: active === i ? "var(--nx-btn-fg)" : "var(--nx-fg-2)" }}
           >
             {active === i && <motion.span layoutId="tour-pill" className="absolute inset-0 rounded-full" style={{ background: "var(--nx-btn)" }} transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-            <span className="relative">{pr.name}</span>
+            <span className="relative sm:hidden">{pr.name.replace(/^Atebiz /, "")}</span>
+            <span className="relative hidden sm:inline">{pr.name}</span>
           </button>
         ))}
       </div>

@@ -4,7 +4,7 @@ import { ArrowDown } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { EASE } from "./fx";
 
-/* Marca de sección como en Next Reporting: línea vertical + chip "02 · Nombre ↓" */
+/* Marca de sección como en Atebiz Reporting: línea vertical + chip "02 · Nombre ↓" */
 export function SectionMark({ show = false, ...rest }) {
   return show ? <Mark {...rest} /> : null;
 }

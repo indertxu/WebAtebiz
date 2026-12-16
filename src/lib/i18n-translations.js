@@ -3,8 +3,8 @@
  *
  * Los textos originales siguen en ./i18n-legacy.js (Velocidad, Contacto,
  * cookies, etc.). Aquí se sobrescriben solo las secciones que cambian con el
- * rediseño y se añade la familia Next completa: Next Reporting, Next Data y
- * Next Management.
+ * rediseño y se añade la familia Atebiz completa: Atebiz Reporting, Atebiz Data y
+ * Atebiz Management.
  */
 import { TRANSLATIONS as LEGACY } from "./i18n-legacy";
 import { HOME } from "./i18n-home";
@@ -19,32 +19,32 @@ export const PRODUCT_LINKS = {
 
 const esProducts = [
   {
-    key: "next-reporting",
-    name: "Next Reporting",
+    key: "next-data",
+    name: "Atebiz Data",
     status: "Disponible",
-    category: "Reporting financiero",
-    audience: "Direcciones financieras de grupos",
-    headline: "El cierre del grupo, en horas y no en días.",
+    category: "Gestión de datos financieros y operativos",
+    audience: "Equipos de finanzas, operaciones y datos",
+    headline: "Cada sistema, cada sociedad, un solo dato.",
     desc:
-      "Recibe la contabilidad de cada sociedad, la cuadra, la pasa a la divisa del grupo y te la devuelve en informes, KPIs y presentaciones para dirección. Sin un Excel de por medio.",
-    features: ["Del consolidado al asiento", "Tipos de cambio del BCE, solos", "Presentaciones listas para el consejo"],
-    cta: "Ver Next Reporting",
+      "Lee tus ERPs y tus sistemas operativos, guarda una historia limpia de cada registro y entrega datos listos para analizar, reportar y consolidar: cuadrados, conciliados y trazables. En tu propia nube.",
+    features: ["Bronze, silver y gold en tu nube", "Conectores de solo lectura", "Mapeos propuestos con IA"],
+    cta: "Ver Atebiz Data",
   },
   {
-    key: "next-data",
-    name: "Next Data",
+    key: "next-reporting",
+    name: "Atebiz Reporting",
     status: "Disponible",
-    category: "Data warehouse financiero",
-    audience: "Equipos de finanzas y de datos",
-    headline: "Cada sociedad, cada ERP, un solo mayor.",
+    category: "Análisis y reporting",
+    audience: "Dirección financiera y de operaciones",
+    headline: "El cierre del grupo, en horas y no en días.",
     desc:
-      "Lee tus ERPs, guarda una historia limpia de cada apunte y entrega a Konsolidator datos listos para consolidar: cuadrados, conciliados y trazables. En tu propia nube.",
-    features: ["Bronze, silver y gold en tu nube", "Conectores de solo lectura", "Mapeos propuestos con IA"],
-    cta: "Ver Next Data",
+      "Toma los datos ya preparados, los cuadra, los pasa a la divisa del grupo y los convierte en informes, KPIs y presentaciones para dirección, financieros y operativos. Sin un Excel de por medio.",
+    features: ["Del consolidado al asiento", "Tipos de cambio del BCE, solos", "Presentaciones listas para el consejo"],
+    cta: "Ver Atebiz Reporting",
   },
   {
     key: "next-management",
-    name: "Next Management",
+    name: "Atebiz Management",
     status: "Demo bajo petición",
     category: "Gestión de firmas de servicios",
     audience: "Consultoras y firmas de servicios",
@@ -66,24 +66,24 @@ const es = {
     entrar: "Entrar",
     demo: "Pide demo",
     entrarTitle: "Accede a tu producto",
-    prueba: "Prueba de Next Reporting",
+    prueba: "Prueba de Atebiz Reporting",
     pruebaSub: "Empieza sin compromiso",
-    appSub: { "next-reporting": "Informes y KPIs del grupo", "next-data": "Login de Next Data" },
+    appSub: { "next-reporting": "Informes y KPIs del grupo", "next-data": "Login de Atebiz Data" },
   },
   hero: {
     badge: "Atebiz",
-    pill2: "Software financiero · Familia Next",
-    title1: "Inteligencia financiera",
-    titleHighlight: "a la velocidad del pensamiento.",
+    pill2: "Gestión de datos · Familia Atebiz",
+    title1: "Datos financieros y operativos,",
+    titleHighlight: "en un solo sitio fiable.",
     lead: "Software para equipos que no quieren depender de hojas de cálculo rotas.",
     desc:
-      "Atebiz es una compañía de software financiero que desarrolla un ecosistema de productos para equipos de finanzas exigentes: reporting, datos y gestión, con la velocidad y la precisión de un motor institucional.",
+      "Atebiz es una compañía de gestión de datos financieros y operativos. La familia Atebiz conecta tus sistemas, prepara los datos y los pone en manos de quien los analiza, los reporta y opera con ellos.",
     verProductos: "Ver productos",
     hablarEquipo: "Hablar con el equipo",
     note: "Te respondemos en menos de 24 h. Sin compromiso.",
     stats: LEGACY.es.hero.stats,
     panel: {
-      title: "Familia Next",
+      title: "Familia Atebiz",
       tag: "en producción",
       erps: "Tus ERPs",
       erpsSub: "Business Central · SQL",
@@ -99,21 +99,21 @@ const es = {
     },
   },
   ecosystem: {
-    tag: "La familia Next",
+    tag: "La familia Atebiz",
     title: "Tres productos. Una misma forma de trabajar.",
     desc:
-      "Cada producto resuelve una parte crítica del ciclo: los datos de cada sociedad, el reporting del grupo y la operación de las firmas que venden horas. Todos comparten diseño, seguridad y equipo.",
+      "Cada producto resuelve una parte del ciclo del dato: gestionar los datos financieros y operativos, analizarlos y reportarlos, y llevar la operación de las firmas que venden horas. Todos comparten diseño, seguridad y equipo.",
     products: esProducts,
     flowTitle: "Cómo encajan",
     flow:
-      "Next Data lee los ERPs y prepara los datos. Konsolidator consolida. Next Reporting lo convierte en informes para dirección. Next Management lleva la operación de las firmas de servicios, del primer contacto a la factura.",
+      "Atebiz Data conecta tus ERPs y sistemas operativos y prepara los datos. Konsolidator consolida la parte financiera del grupo. Atebiz Reporting los analiza y los reporta para dirección. Atebiz Management lleva la operación de las firmas de servicios, del primer contacto a la factura.",
     verDetalle: "Ver en detalle",
     paraQuien: "Para",
   },
   showcase: {
     tag: "En acción",
     title1: "Así se ve la",
-    titleHighlight: "inteligencia financiera",
+    titleHighlight: "gestión de datos",
     title2: "en marcha.",
     desc:
       "Desde el reporte ejecutivo hasta el control de auditoría, así es lo que Atebiz pone en manos de tu equipo.",
@@ -124,29 +124,40 @@ const es = {
     ...LEGACY.es.cta,
     pillars: [
       LEGACY.es.cta.pillars[0],
-      { title: "Un solo ecosistema", desc: "Reporting, datos y gestión con el mismo diseño, la misma seguridad y el mismo equipo detrás." },
+      { title: "Un solo ecosistema", desc: "Datos, reporting y gestión con el mismo diseño, la misma seguridad y el mismo equipo detrás." },
       LEGACY.es.cta.pillars[2],
     ],
   },
   about: {
     ...LEGACY.es.about,
+    title1: "Construimos la infraestructura de los",
+    titleHighlight: "datos financieros y operativos",
+    title2: "de tu empresa.",
+    p1:
+      "Atebiz nació en Valencia de una convicción simple: los datos de una empresa, financieros y operativos, no deberían estar dispersos ni ser opacos. Desde aquellos primeros días hemos crecido hasta establecer nuestras oficinas principales en Madrid, donde hoy coordinamos operaciones a nivel internacional.",
     p3:
-      "No somos un único producto: somos una compañía de software financiero que desarrolla la familia Next (reporting, datos y gestión) bajo la misma marca, el mismo diseño y la misma exigencia.",
+      "No somos un único producto: somos una compañía de gestión de datos que desarrolla la familia Atebiz (datos, reporting y gestión) bajo la misma marca, el mismo diseño y la misma exigencia.",
     ofrecemosDesc:
-      "Atebiz vende software financiero especializado. Tres productos que resuelven una parte crítica del ciclo: reporting, datos y gestión. Todos comparten la misma filosofía de velocidad y claridad.",
+      "Atebiz gestiona los datos financieros y operativos de tu empresa para que tu equipo pueda analizarlos y reportarlos. Tres productos: datos, reporting y gestión, con la misma filosofía de velocidad y claridad.",
+    highlights: [
+      LEGACY.es.about.highlights[0],
+      LEGACY.es.about.highlights[1],
+      LEGACY.es.about.highlights[2],
+      { title: "+30 años de experiencia", desc: "Un equipo directivo con más de tres décadas en finanzas, datos y operaciones." },
+    ],
     productLine: esProducts.map((p) => ({ name: p.name, status: p.status, desc: p.desc })),
     verFicha: "Ver ficha",
   },
   velocity: {
     ...LEGACY.es.velocity,
-    ctaDesc: "Next Reporting fue el primer producto de la familia Next y ya cierra meses de grupos enteros. Next Data y Next Management siguen el mismo camino.",
+    ctaDesc: "Atebiz Reporting fue el primer producto de la familia Atebiz y ya cierra meses de grupos enteros. Atebiz Data y Atebiz Management siguen el mismo camino.",
   },
   productsPage: {
     tag: "Productos",
-    title: "La familia Next,",
-    rotate: ["por dentro.", "Next Reporting.", "Next Data.", "Next Management."],
+    title: "La familia Atebiz,",
+    rotate: ["por dentro.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Management."],
     desc:
-      "Tres productos con el mismo diseño, la misma seguridad y el mismo equipo detrás. Elige el que encaja con tu equipo, o combínalos.",
+      "Gestión de datos financieros y operativos, análisis y reporting, y operación. Tres productos con el mismo diseño, la misma seguridad y el mismo equipo detrás.",
     jump: "Ir a",
     demo: "Pide una demo",
     web: "Ver la web del producto",
@@ -176,7 +187,7 @@ const es = {
         flow: [
           { title: "Bronze · Tal como lo dio el ERP", desc: "Guarda exactamente lo que entregó cada ERP, con la fecha de cada carga. Cualquier cifra pasada se puede reconstruir." },
           { title: "Silver · Limpio y comprobado", desc: "Tipos, duplicados, debe igual a haber, cada fila contada. Lo que no encaja se aparta con su motivo; nunca se borra en silencio." },
-          { title: "Gold · Con las reglas de tu grupo", desc: "Mapeo de sociedades, plan de cuentas, dimensiones, contraparte y divisa. Konsolidator, las pantallas de análisis y cualquier BI leen de gold." },
+          { title: "Gold · Con las reglas de tu empresa", desc: "Mapeo de sociedades, plan de cuentas, dimensiones operativas, contraparte y divisa. Konsolidator, las pantallas de análisis y cualquier BI leen de gold." },
         ],
         listTitle: "Por qué un warehouse",
         list: [
@@ -225,13 +236,14 @@ const es = {
   },
   footer: {
     ...LEGACY.es.footer,
+    tagline: "Gestión de datos financieros y operativos. Del sistema de origen al análisis y el reporting, sin un Excel de por medio.",
     columns: [
       {
         title: "Productos",
         links: [
-          { label: "Next Reporting", to: "/productos#next-reporting" },
-          { label: "Next Data", to: "/productos#next-data" },
-          { label: "Next Management", to: "/productos#next-management" },
+          { label: "Atebiz Data", to: "/productos#next-data" },
+          { label: "Atebiz Reporting", to: "/productos#next-reporting" },
+          { label: "Atebiz Management", to: "/productos#next-management" },
           { label: "Velocidad", to: "/velocidad" },
         ],
       },
@@ -252,32 +264,32 @@ const es = {
 
 const enProducts = [
   {
-    key: "next-reporting",
-    name: "Next Reporting",
+    key: "next-data",
+    name: "Atebiz Data",
     status: "Available",
-    category: "Financial reporting",
-    audience: "Group finance teams",
-    headline: "Close the group in hours, not days.",
+    category: "Financial and operational data management",
+    audience: "Finance, operations and data teams",
+    headline: "Every system, every company, one source of data.",
     desc:
-      "It takes each company's accounts, balances them, converts them to the group currency and hands them back as reports, KPIs and board presentations. No spreadsheet in between.",
-    features: ["From consolidated figure to journal entry", "ECB exchange rates, automatically", "Board-ready presentations"],
-    cta: "See Next Reporting",
+      "It reads your ERPs and operational systems, keeps a clean history of every record and delivers data ready to analyse, report and consolidate: balanced, reconciled and traceable. In your own cloud.",
+    features: ["Bronze, silver and gold in your cloud", "Read-only connectors", "AI-proposed mappings"],
+    cta: "See Atebiz Data",
   },
   {
-    key: "next-data",
-    name: "Next Data",
+    key: "next-reporting",
+    name: "Atebiz Reporting",
     status: "Available",
-    category: "Financial data warehouse",
-    audience: "Finance and data teams",
-    headline: "Every company, every ERP, one ledger.",
+    category: "Analytics and reporting",
+    audience: "Finance and operations leaders",
+    headline: "Close the group in hours, not days.",
     desc:
-      "It reads your ERPs, keeps a clean history of every entry and hands Konsolidator data ready to consolidate: balanced, reconciled and traceable. In your own cloud.",
-    features: ["Bronze, silver and gold in your cloud", "Read-only connectors", "AI-proposed mappings"],
-    cta: "See Next Data",
+      "It takes the prepared data, balances it, converts it to the group currency and turns it into reports, KPIs and management presentations, financial and operational. No spreadsheet in between.",
+    features: ["From consolidated figure to journal entry", "ECB exchange rates, automatically", "Board-ready presentations"],
+    cta: "See Atebiz Reporting",
   },
   {
     key: "next-management",
-    name: "Next Management",
+    name: "Atebiz Management",
     status: "Demo on request",
     category: "Services firm operations",
     audience: "Consultancies and services firms",
@@ -299,24 +311,24 @@ const en = {
     entrar: "Sign in",
     demo: "Book a demo",
     entrarTitle: "Go to your product",
-    prueba: "Next Reporting trial",
+    prueba: "Atebiz Reporting trial",
     pruebaSub: "Start with no commitment",
-    appSub: { "next-reporting": "Group reports and KPIs", "next-data": "Next Data sign-in" },
+    appSub: { "next-reporting": "Group reports and KPIs", "next-data": "Atebiz Data sign-in" },
   },
   hero: {
     badge: "Atebiz",
-    pill2: "Financial software · The Next family",
-    title1: "Financial intelligence",
-    titleHighlight: "at the speed of thought.",
+    pill2: "Data management · The Atebiz family",
+    title1: "Financial and operational data,",
+    titleHighlight: "in one trusted place.",
     lead: "Software for teams that no longer want to depend on broken spreadsheets.",
     desc:
-      "Atebiz is a financial software company building an ecosystem of products for demanding finance teams: reporting, data and management, with the speed and precision of an institutional engine.",
+      "Atebiz is a financial and operational data management company. The Atebiz family connects your systems, prepares the data and puts it in the hands of the people who analyse it, report on it and run the business with it.",
     verProductos: "See products",
     hablarEquipo: "Talk to our team",
     note: "We reply in under 24 h. No commitment.",
     stats: LEGACY.en.hero.stats,
     panel: {
-      title: "The Next family",
+      title: "The Atebiz family",
       tag: "in production",
       erps: "Your ERPs",
       erpsSub: "Business Central · SQL",
@@ -332,21 +344,21 @@ const en = {
     },
   },
   ecosystem: {
-    tag: "The Next family",
+    tag: "The Atebiz family",
     title: "Three products. One way of working.",
     desc:
-      "Each product solves a critical part of the cycle: every company's data, the group's reporting and the day-to-day running of firms that sell hours. All share design, security and team.",
+      "Each product covers part of the data cycle: managing financial and operational data, analysing and reporting on it, and running firms that sell hours. All share design, security and team.",
     products: enProducts,
     flowTitle: "How they fit",
     flow:
-      "Next Data reads the ERPs and prepares the data. Konsolidator consolidates. Next Reporting turns it into reports for management. Next Management runs services firms, from the first contact to the invoice.",
+      "Atebiz Data connects your ERPs and operational systems and prepares the data. Konsolidator consolidates the group's financials. Atebiz Reporting analyses and reports on it for management. Atebiz Management runs services firms, from the first contact to the invoice.",
     verDetalle: "See in detail",
     paraQuien: "For",
   },
   showcase: {
     tag: "In action",
     title1: "This is what",
-    titleHighlight: "financial intelligence",
+    titleHighlight: "data management",
     title2: "in motion looks like.",
     desc: "From executive reports to audit control, this is what Atebiz puts in your team's hands.",
     items: LEGACY.en.showcase.items,
@@ -356,29 +368,40 @@ const en = {
     ...LEGACY.en.cta,
     pillars: [
       LEGACY.en.cta.pillars[0],
-      { title: "One single ecosystem", desc: "Reporting, data and management with the same design, the same security and the same team behind them." },
+      { title: "One single ecosystem", desc: "Data, reporting and management with the same design, the same security and the same team behind them." },
       LEGACY.en.cta.pillars[2],
     ],
   },
   about: {
     ...LEGACY.en.about,
+    title1: "We build the infrastructure for your company's",
+    titleHighlight: "financial and operational data",
+    title2: ".",
+    p1:
+      "Atebiz was born in Valencia from a simple conviction: a company's data, financial and operational, should never be scattered or opaque. Since those early days we have grown to establish our headquarters in Madrid, where we now coordinate international operations.",
     p3:
-      "We are not a single product: we are a financial software company building the Next family (reporting, data and management) under the same brand, the same design and the same standards.",
+      "We are not a single product: we are a data management company building the Atebiz family (data, reporting and management) under the same brand, the same design and the same standards.",
     ofrecemosDesc:
-      "Atebiz builds specialized financial software. Three products that solve a critical part of the cycle: reporting, data and management. All share the same philosophy of speed and clarity.",
+      "Atebiz manages your company's financial and operational data so your team can analyse and report on it. Three products: data, reporting and management, sharing the same philosophy of speed and clarity.",
+    highlights: [
+      LEGACY.en.about.highlights[0],
+      LEGACY.en.about.highlights[1],
+      LEGACY.en.about.highlights[2],
+      { title: "+30 years of experience", desc: "A management team with more than three decades in finance, data and operations." },
+    ],
     productLine: enProducts.map((p) => ({ name: p.name, status: p.status, desc: p.desc })),
     verFicha: "See product",
   },
   velocity: {
     ...LEGACY.en.velocity,
-    ctaDesc: "Next Reporting was the first product in the Next family and already closes whole groups' months. Next Data and Next Management follow the same path.",
+    ctaDesc: "Atebiz Reporting was the first product in the Atebiz family and already closes whole groups' months. Atebiz Data and Atebiz Management follow the same path.",
   },
   productsPage: {
     tag: "Products",
-    title: "The Next family,",
-    rotate: ["inside.", "Next Reporting.", "Next Data.", "Next Management."],
+    title: "The Atebiz family,",
+    rotate: ["inside.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Management."],
     desc:
-      "Three products with the same design, the same security and the same team behind them. Pick the one that fits your team, or combine them.",
+      "Financial and operational data management, analytics and reporting, and operations. Three products with the same design, the same security and the same team behind them.",
     jump: "Jump to",
     demo: "Book a demo",
     web: "Visit the product site",
@@ -408,7 +431,7 @@ const en = {
         flow: [
           { title: "Bronze · As the ERP delivered it", desc: "Stores exactly what each ERP delivered, with the date of every load. Any past figure can be rebuilt." },
           { title: "Silver · Clean and checked", desc: "Types, duplicates, debits equal credits, every row counted. What doesn't fit is set aside with its reason; nothing is silently deleted." },
-          { title: "Gold · With your group's rules", desc: "Company mapping, chart of accounts, dimensions, counterparty and currency. Konsolidator, the analysis screens and any BI read from gold." },
+          { title: "Gold · With your company's rules", desc: "Company mapping, chart of accounts, operational dimensions, counterparty and currency. Konsolidator, the analysis screens and any BI read from gold." },
         ],
         listTitle: "Why a warehouse",
         list: [
@@ -457,13 +480,14 @@ const en = {
   },
   footer: {
     ...LEGACY.en.footer,
+    tagline: "Financial and operational data management. From source system to analysis and reporting, with no spreadsheets in between.",
     columns: [
       {
         title: "Products",
         links: [
-          { label: "Next Reporting", to: "/productos#next-reporting" },
-          { label: "Next Data", to: "/productos#next-data" },
-          { label: "Next Management", to: "/productos#next-management" },
+          { label: "Atebiz Data", to: "/productos#next-data" },
+          { label: "Atebiz Reporting", to: "/productos#next-reporting" },
+          { label: "Atebiz Management", to: "/productos#next-management" },
           { label: "Speed", to: "/velocidad" },
         ],
       },

@@ -155,7 +155,7 @@ export default function NextReportingScrollTunnel({ depth = 0 }) {
           {depth < 0.15 && (
             <>
               <ChevronUp size={14} className="animate-bounce" />
-              <span>Scroll para entrar en Next Reporting</span>
+              <span>Scroll para entrar en Atebiz Reporting</span>
             </>
           )}
           {depth >= 0.15 && depth < 0.6 && (

@@ -8,8 +8,8 @@ import { Wordmark } from "./ui";
 export default function Footer() {
   const { t } = useI18n();
   const sites = [
-    ["Next Reporting", PRODUCT_LINKS["next-reporting"].web],
-    ["Next Data", PRODUCT_LINKS["next-data"].web],
+    ["Atebiz Reporting", PRODUCT_LINKS["next-reporting"].web],
+    ["Atebiz Data", PRODUCT_LINKS["next-data"].web],
   ];
 
   return (

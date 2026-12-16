@@ -61,7 +61,7 @@ export default function NextReportingFullscreen({ open, onClose, revealDelay = 0
 
       <div className="relative max-w-5xl mx-auto px-6 py-24 sm:py-28">
         <div className="relative aspect-[16/8] rounded-3xl overflow-hidden mb-14 animate-content-rise" style={{ animationDelay: `${revealDelay + 200}ms` }}>
-          <Image src={IMG} alt="Next Reporting" fittingType="fill" className="w-full h-full" />
+          <Image src={IMG} alt="Atebiz Reporting" fittingType="fill" className="w-full h-full" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
           <div className="absolute bottom-0 left-0 p-8 sm:p-12 max-w-3xl">
             <div className="flex items-center gap-2 mb-4">

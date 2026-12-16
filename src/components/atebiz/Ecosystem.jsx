@@ -52,18 +52,18 @@ function FlowStrip() {
           <div className="flex flex-wrap items-center gap-2.5">
             {node(p.erps)}
             {arrow}
-            {node("Next Data", true)}
+            {node("Atebiz Data", true)}
             {arrow}
             {node(p.konso)}
             {arrow}
-            {node("Next Reporting", true)}
+            {node("Atebiz Reporting", true)}
             {arrow}
             {node(p.board)}
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             {node(p.firm)}
             {arrow}
-            {node("Next Management", true)}
+            {node("Atebiz Management", true)}
           </div>
         </div>
       </div>

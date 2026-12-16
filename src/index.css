@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /*
-  Sistema visual Atebiz — alineado con Next Reporting y Next Data.
+  Sistema visual Atebiz — alineado con Atebiz Reporting y Atebiz Data.
   Fondo claro con rejilla, titulares Inter 900, etiquetas JetBrains Mono,
   verdes esmeralda y paneles oscuros de producto. Tema oscuro con la clase .dark.
 */
@@ -668,4 +668,127 @@
     .nx-scene .nx-lead { margin-top: 0.75rem; }
     .nx-scene td { padding-top: 0.5rem; padding-bottom: 0.5rem; }
   }
+}
+
+/* Titular de la home: siempre dos filas (la frase rotatoria nunca salta de línea) */
+.nx-hero-title { font-size: clamp(32px, 9vw, 52px); max-width: none; }
+html, body { overflow-x: clip; }
+.nx-hero-title > span { white-space: nowrap; }
+.nx-hero-rot { min-height: 1.05em; }
+@media (max-width: 639px) {
+  .nx-hero-title > span { white-space: normal; }
+  .nx-hero-rot { min-height: 2.1em; }
+}
+@media (min-width: 640px) {
+  .nx-hero-title { font-size: min(84px, calc((min(100vw, 1240px) - 48px) / 14.2)); }
+}
+
+/* Formulario y botón de demo del hero: bien visibles */
+.nx-hero-form {
+  background: color-mix(in srgb, var(--nx-card) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--nx-accent) 45%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--nx-accent) 8%, transparent), 0 24px 60px -24px color-mix(in srgb, var(--nx-accent) 45%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.nx-hero-form:focus-within { border-color: var(--nx-accent); }
+.nx-hero-cta {
+  position: relative;
+  font-size: 16.5px;
+  font-weight: 650;
+  padding: 16px 28px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--nx-accent) 60%, transparent), 0 12px 40px -8px color-mix(in srgb, var(--nx-accent) 70%, transparent);
+}
+.nx-hero-cta::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid var(--nx-accent);
+  opacity: 0;
+  animation: nx-cta-ping 2.6s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes nx-cta-ping {
+  0% { opacity: 0.55; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.12, 1.35); }
+}
+@media (prefers-reduced-motion: reduce) { .nx-hero-cta::after { animation: none; } }
+
+/* Entradilla del hero: dos líneas equilibradas en escritorio */
+.nx-hero-lead { max-width: 760px !important; text-wrap: balance; }
+
+/* ------------------------------------------------------------------
+   Paneles de producto con la estética de la app real (Atebiz Data):
+   fondo claro con brillo lima, tarjetas blancas y verdes vivos.
+   Se ven igual en tema claro y oscuro de la web.
+------------------------------------------------------------------- */
+.nx-panel {
+  --nx-panel-fg: #0F2A1E;
+  --nx-panel-fg-2: #3E5A4C;
+  --nx-panel-fg-3: #7D9186;
+  --nx-panel-line: rgba(15, 42, 30, 0.08);
+  --nx-panel-block: rgba(255, 255, 255, 0.92);
+  --nx-panel-block-line: rgba(15, 42, 30, 0.06);
+  --nx-app-green: #2F9E4F;
+  --nx-app-deep: #0E3B26;
+  --nx-app-lime: #C8F07A;
+  --nx-app-orange: #F2763A;
+  --nx-app-red: #E5484D;
+  --nx-app-blue: #2563EB;
+  background:
+    radial-gradient(70% 60% at 12% 0%, rgba(200, 240, 122, 0.55), transparent 60%),
+    radial-gradient(60% 50% at 100% 100%, rgba(167, 225, 190, 0.45), transparent 60%),
+    linear-gradient(180deg, #F6F9F2, #EDF3E9) !important;
+  color: var(--nx-panel-fg);
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 40px 90px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(15, 42, 30, 0.06);
+}
+.nx-panel .nx-pb {
+  background: var(--nx-panel-block);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(15, 42, 30, 0.04), 0 10px 28px -14px rgba(20, 70, 35, 0.18);
+}
+.nx-panel .nx-lbl { color: var(--nx-panel-fg-3); }
+.nx-panel .nx-big { font-family: var(--font-sans, inherit); font-weight: 500; letter-spacing: -0.03em; color: var(--nx-panel-fg); }
+.nx-panel .nx-chip { background: rgba(47, 158, 79, 0.12); color: #1E7A3A; border-radius: 999px; padding: 5px 10px; font-family: inherit; font-weight: 600; }
+.nx-panel .nx-chip-dim { background: rgba(255, 255, 255, 0.85); color: var(--nx-panel-fg-2); box-shadow: 0 0 0 1px rgba(15, 42, 30, 0.07); }
+.nx-panel .nx-chip-amber { background: #FFE7D6; color: #C2410C; }
+.nx-panel .nx-chip-red { background: #FDE2E2; color: #C42B31; }
+.nx-panel .nx-bar { background: rgba(15, 42, 30, 0.07); }
+.nx-panel .nx-bar > i { background: linear-gradient(90deg, #2F9E4F, #9BDB5E); }
+.nx-panel .nx-panel-tag { color: var(--nx-panel-fg-2); background: rgba(255, 255, 255, 0.85); border: 0; box-shadow: 0 0 0 1px rgba(15, 42, 30, 0.07); border-radius: 999px; padding: 6px 10px; }
+.nx-panel .nx-live::before { background: #3FB65C; box-shadow: 0 0 0 3px rgba(63, 182, 92, 0.2); }
+.nx-app-hero {
+  background: radial-gradient(90% 80% at 20% 10%, #E6FA9C 0%, #7DD66A 38%, #2FA557 75%, #1E8A45 100%);
+  color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 16px 40px -18px rgba(30, 138, 69, 0.7);
+}
+.nx-app-deep {
+  background: radial-gradient(80% 90% at 90% 10%, #2E7D4A 0%, #0E3B26 55%, #0A2C1C 100%);
+  color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 44px -18px rgba(10, 44, 28, 0.8);
+}
+.nx-app-ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: #E8F7D2; color: #2F9E4F; flex-shrink: 0; }
+
+/* Movimiento continuo dentro de los paneles de la app */
+@keyframes nx-dash { to { stroke-dashoffset: -24; } }
+.nx-flow-line { stroke-dasharray: 4 8; animation: nx-dash 0.9s linear infinite; }
+@keyframes nx-ping-soft { 0% { transform: scale(1); opacity: .65; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+.nx-ping { position: relative; }
+.nx-ping::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: nx-ping-soft 1.8s ease-out infinite; }
+@keyframes nx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.nx-float { animation: nx-float 4s ease-in-out infinite; }
+@keyframes nx-spin { to { transform: rotate(360deg); } }
+.nx-spin-slow { animation: nx-spin 3.2s linear infinite; }
+.nx-spin-ring { animation: nx-spin 40s linear infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes nx-shimmer { 0% { background-position: -150% 0; } 100% { background-position: 250% 0; } }
+.nx-shimmer { background-image: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.75) 50%, transparent 70%) !important; background-size: 60% 100%; background-repeat: no-repeat; animation: nx-shimmer 2.4s ease-in-out infinite; }
+@keyframes nx-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.nx-blink { animation: nx-blink 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nx-flow-line, .nx-ping::after, .nx-float, .nx-spin-slow, .nx-spin-ring, .nx-shimmer, .nx-blink { animation: none; }
 }

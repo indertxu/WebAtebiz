@@ -97,36 +97,36 @@ const es = {
     ofrecemosDesc:
       "Atebiz vende software financiero especializado. Tres productos que resuelven una parte crítica del ciclo financiero: reporting, datos y gestión. Todos comparten la misma filosofía de velocidad y claridad.",
     productLine: [
-      { name: "Next Reporting", status: "Disponible", desc: "Análisis y reporting financiero con IA. Los reportes y auditorías que antes tardaban días ahora salen en segundos." },
+      { name: "Atebiz Reporting", status: "Disponible", desc: "Análisis y reporting financiero con IA. Los reportes y auditorías que antes tardaban días ahora salen en segundos." },
       { name: "Dataworkhouse", status: "Próximamente", desc: "Almacén de datos financieros con una claridad de números exquisita. Una única fuente de verdad para todo el grupo." },
-      { name: "Next Management", status: "Próximamente", desc: "Reporting de gestión y cuadros de mando para ayudar al equipo directivo en la toma de decisiones diaria." },
+      { name: "Atebiz Management", status: "Próximamente", desc: "Reporting de gestión y cuadros de mando para ayudar al equipo directivo en la toma de decisiones diaria." },
     ],
     verTodos: "Ver todos los productos",
     hablarEquipo: "Hablar con el equipo",
   },
   velocity: {
-    tag: "Velocity Engine · Next Reporting",
+    tag: "Velocity Engine · Atebiz Reporting",
     title1: "La rapidez no es una promesa. Es una",
     titleHighlight: "métrica medible",
     title2: ".",
     desc: (
-      "Next Reporting es el motor que devuelve al equipo financiero algo que se creía perdido: tiempo. " +
+      "Atebiz Reporting es el motor que devuelve al equipo financiero algo que se creía perdido: tiempo. " +
       "Cada cuadrante demuestra cuán rápido se transforma un dato consolidado en decisión ejecutiva."
     ),
     metrics: [
-      { val: "4.2s", title: "Auditoría completa", desc: "Un análisis financiero profundo que antes tomaba días, ahora en segundos. Next Reporting devuelve tu auditoría lista para revisar en cuestión de un café." },
+      { val: "4.2s", title: "Auditoría completa", desc: "Un análisis financiero profundo que antes tomaba días, ahora en segundos. Atebiz Reporting devuelve tu auditoría lista para revisar en cuestión de un café." },
       { val: "0.01%", title: "Margen de error", desc: "Precisión institucional con doble validación algorítmica. Cada KPI y cada cifra del board pack pasa por controles de coherencia automáticos." },
       { val: "3x", title: "Velocidad de reporte", desc: "Reportes ejecutivos generados tres veces más rápido que el método manual. Menos horas cerrando el mes, más horas decidiendo sobre él." },
-      { val: "24/7", title: "Sincronización en vivo", desc: "Los datos consolidados de tu grupo llegan a Next Reporting de forma continua. Al abrir la plataforma, tus KPIs siempre están al día." },
+      { val: "24/7", title: "Sincronización en vivo", desc: "Los datos consolidados de tu grupo llegan a Atebiz Reporting de forma continua. Al abrir la plataforma, tus KPIs siempre están al día." },
     ],
-    ayudaTag: "En qué te ayuda Next Reporting",
+    ayudaTag: "En qué te ayuda Atebiz Reporting",
     ayudaTitle1: "Un producto, muchos",
     ayudaHighlight: "momentos",
     ayudaTitle2: "del ciclo financiero.",
     ayudaDesc:
-      "Next Reporting no se limita a generar reportes. Facilita al cliente cada una de las etapas donde el equipo financiero pierde más tiempo — del cierre a la reunión con dirección.",
+      "Atebiz Reporting no se limita a generar reportes. Facilita al cliente cada una de las etapas donde el equipo financiero pierde más tiempo — del cierre a la reunión con dirección.",
     helps: [
-      { title: "Cierre mensual", desc: "El cierre financiero se convierte en un proceso de minutos, no de semanas. Next Reporting encadena consolidado → análisis → board pack sin fricción." },
+      { title: "Cierre mensual", desc: "El cierre financiero se convierte en un proceso de minutos, no de semanas. Atebiz Reporting encadena consolidado → análisis → board pack sin fricción." },
       { title: "Board packs y consejos", desc: "Genera el pack ejecutivo para el consejo de administración con la misma plantilla, actualizado hasta el último minuto." },
       { title: "Análisis con IA", desc: "La IA lee tus estados, detecta desviaciones frente a presupuesto, señala anomalías y sugiere comentarios ejecutivos automáticamente." },
       { title: "Preparación de reuniones", desc: "Prepara reuniones con inversores, dirección o auditores en horas en vez de días. La información está lista y validada al momento." },
@@ -135,25 +135,25 @@ const es = {
     ],
     ctaTag: "DISPONIBLE HOY",
     ctaTitle: "Empieza por el módulo que ya cambia cierres enteros.",
-    ctaDesc: "Next Reporting es el primero de los tres productos del ecosistema Atebiz — y ya está en producción.",
-    explorar: "Explorar Next Reporting",
+    ctaDesc: "Atebiz Reporting es el primero de los tres productos del ecosistema Atebiz — y ya está en producción.",
+    explorar: "Explorar Atebiz Reporting",
     solicitar: "Solicitar demo",
   },
   products: {
     tag: "Cockpit de utilidad",
     title1: "Elige un producto.",
-    titleHighlight: "Next Reporting",
+    titleHighlight: "Atebiz Reporting",
     title2: "ya está disponible.",
     disponible: "Disponible",
     proximamente: "Próximamente",
     disponibleVer: "Disponible · Ver ficha",
-    chipIrProducto: "Ir a Next Reporting (producto)",
-    irWeb: "Ir a Next Reporting (web)",
+    chipIrProducto: "Ir a Atebiz Reporting (producto)",
+    irWeb: "Ir a Atebiz Reporting (web)",
     verFicha: "Ver ficha completa",
     proxDesc: "Este módulo estará disponible próximamente. Mantente atento a los próximos anuncios.",
     products: [
       {
-        name: "Next Reporting",
+        name: "Atebiz Reporting",
         description: "Genera reportes financieros ejecutivos en segundos con plantillas inteligentes que se adaptan a tu estructura contable. El único módulo de Atebiz disponible hoy.",
         features: ["Reportes en 4.2 segundos", "Plantillas adaptativas", "Exportación multi-formato"],
       },
@@ -163,7 +163,7 @@ const es = {
         features: ["Fuente única de verdad", "Modelo de datos financiero", "Integración multi-origen"],
       },
       {
-        name: "Next Management",
+        name: "Atebiz Management",
         description: "Reporting de gestión y control presupuestario con visión ejecutiva integrada.",
         features: ["Control presupuestario", "Reporting de gestión", "Cuadros de mando"],
       },
@@ -171,14 +171,14 @@ const es = {
   },
   fullscreen: {
     volverInicio: "Volver a inicio",
-    irWebTop: "Ir a Next Reporting (web)",
+    irWebTop: "Ir a Atebiz Reporting (web)",
     badge: "DISPONIBLE",
     heroTag: "REPORTE Y ANÁLISIS · CON IA",
     heroTitle1: "Reporting y análisis financiero",
     heroHighlight: "con IA",
     heroTitle2: ".",
     heroDesc:
-      "Next Reporting se conecta a Konsolidator y transforma los datos consolidados de tu grupo en KPIs, análisis por dimensión y board packs listos para dirección.",
+      "Atebiz Reporting se conecta a Konsolidator y transforma los datos consolidados de tu grupo en KPIs, análisis por dimensión y board packs listos para dirección.",
     stats: [
       { value: "Real-time", label: "Reporting siempre al día" },
       { value: "IA", label: "Análisis automáticos" },
@@ -199,7 +199,7 @@ const es = {
     stepsHighlight: "board pack",
     stepsTitle2: "en 3 pasos.",
     steps: [
-      { title: "Conecta Konsolidator", desc: "Next Reporting se alimenta directamente de los datos ya consolidados en Konsolidator." },
+      { title: "Conecta Konsolidator", desc: "Atebiz Reporting se alimenta directamente de los datos ya consolidados en Konsolidator." },
       { title: "Analiza con IA", desc: "La IA cruza cifras, identifica insights y prepara los comentarios ejecutivos." },
       { title: "Board pack listo", desc: "Recibes reportes y board packs listos para presentar en el consejo o a inversores." },
     ],
@@ -207,13 +207,13 @@ const es = {
     targets: ["Grupos multi-entidad", "Direcciones financieras", "Consejos de administración"],
     finalTag: "EXPLORA EL PRODUCTO COMPLETO",
     finalTitle1: "Esto es solo el principio.",
-    finalHighlight: "Descubre Next Reporting",
+    finalHighlight: "Descubre Atebiz Reporting",
     finalTitle2: "por dentro.",
     finalDesc:
       "Accede al sitio completo para ver casos de uso reales, capturas de la plataforma, precios y comenzar tu demo con nuestro equipo.",
-    irWeb: "Ir a Next Reporting (web)",
+    irWeb: "Ir a Atebiz Reporting (web)",
     volverAtebiz: "Volver a Atebiz",
-    footerTag: "NEXT REPORTING · BY ATEBIZ · MÓDULO DISPONIBLE HOY",
+    footerTag: "ATEBIZ REPORTING · BY ATEBIZ · MÓDULO DISPONIBLE HOY",
   },
   contacto: {
     tag: "Contacto",
@@ -249,7 +249,7 @@ const es = {
       {
         title: "Productos",
         links: [
-          { label: "Next Reporting", to: "/productos" },
+          { label: "Atebiz Reporting", to: "/productos" },
           { label: "Velocidad", to: "/velocidad" },
           { label: "Precios", to: "/contacto" },
         ],
@@ -381,36 +381,36 @@ const en = {
     ofrecemosDesc:
       "Atebiz builds specialized financial software. Three products that solve a critical part of the financial cycle: reporting, data and management. All share the same philosophy of speed and clarity.",
     productLine: [
-      { name: "Next Reporting", status: "Available", desc: "AI-powered financial reporting and analytics. Reports and audits that used to take days now come out in seconds." },
+      { name: "Atebiz Reporting", status: "Available", desc: "AI-powered financial reporting and analytics. Reports and audits that used to take days now come out in seconds." },
       { name: "Dataworkhouse", status: "Coming soon", desc: "Financial data warehouse with exquisite number clarity. A single source of truth for the entire group." },
-      { name: "Next Management", status: "Coming soon", desc: "Management reporting and dashboards to help executive teams in day-to-day decisions." },
+      { name: "Atebiz Management", status: "Coming soon", desc: "Management reporting and dashboards to help executive teams in day-to-day decisions." },
     ],
     verTodos: "See all products",
     hablarEquipo: "Talk to our team",
   },
   velocity: {
-    tag: "Velocity Engine · Next Reporting",
+    tag: "Velocity Engine · Atebiz Reporting",
     title1: "Speed is not a promise. It's a",
     titleHighlight: "measurable metric",
     title2: ".",
     desc: (
-      "Next Reporting is the engine that gives finance teams back something they thought was lost: time. " +
+      "Atebiz Reporting is the engine that gives finance teams back something they thought was lost: time. " +
       "Every quadrant shows how fast a consolidated data point turns into an executive decision."
     ),
     metrics: [
-      { val: "4.2s", title: "Complete audit", desc: "A deep financial analysis that used to take days, now in seconds. Next Reporting delivers your audit ready to review over a cup of coffee." },
+      { val: "4.2s", title: "Complete audit", desc: "A deep financial analysis that used to take days, now in seconds. Atebiz Reporting delivers your audit ready to review over a cup of coffee." },
       { val: "0.01%", title: "Margin of error", desc: "Institutional precision with double algorithmic validation. Every KPI and every board pack figure passes automatic consistency checks." },
       { val: "3x", title: "Reporting speed", desc: "Executive reports generated three times faster than the manual method. Fewer hours closing the month, more hours deciding about it." },
-      { val: "24/7", title: "Live sync", desc: "Your group's consolidated data flows continuously to Next Reporting. When you open the platform, your KPIs are always up to date." },
+      { val: "24/7", title: "Live sync", desc: "Your group's consolidated data flows continuously to Atebiz Reporting. When you open the platform, your KPIs are always up to date." },
     ],
-    ayudaTag: "How Next Reporting helps you",
+    ayudaTag: "How Atebiz Reporting helps you",
     ayudaTitle1: "One product, many",
     ayudaHighlight: "moments",
     ayudaTitle2: "of the financial cycle.",
     ayudaDesc:
-      "Next Reporting does not just generate reports. It helps clients in every step where finance teams lose the most time — from close to board meeting.",
+      "Atebiz Reporting does not just generate reports. It helps clients in every step where finance teams lose the most time — from close to board meeting.",
     helps: [
-      { title: "Monthly close", desc: "The financial close becomes a matter of minutes, not weeks. Next Reporting chains consolidation → analysis → board pack without friction." },
+      { title: "Monthly close", desc: "The financial close becomes a matter of minutes, not weeks. Atebiz Reporting chains consolidation → analysis → board pack without friction." },
       { title: "Board packs & councils", desc: "Generate the executive pack for the board with the same template, updated to the last minute." },
       { title: "AI-powered analysis", desc: "AI reads your statements, detects deviations vs. budget, flags anomalies and automatically suggests executive comments." },
       { title: "Meeting prep", desc: "Prepare investor, executive or audit meetings in hours instead of days. Information is ready and validated instantly." },
@@ -419,25 +419,25 @@ const en = {
     ],
     ctaTag: "AVAILABLE TODAY",
     ctaTitle: "Start with the module that already changes entire close cycles.",
-    ctaDesc: "Next Reporting is the first of the three products in the Atebiz ecosystem — and it's already in production.",
-    explorar: "Explore Next Reporting",
+    ctaDesc: "Atebiz Reporting is the first of the three products in the Atebiz ecosystem — and it's already in production.",
+    explorar: "Explore Atebiz Reporting",
     solicitar: "Request a demo",
   },
   products: {
     tag: "Utility cockpit",
     title1: "Pick a product.",
-    titleHighlight: "Next Reporting",
+    titleHighlight: "Atebiz Reporting",
     title2: "is already available.",
     disponible: "Available",
     proximamente: "Coming soon",
     disponibleVer: "Available · See details",
-    chipIrProducto: "Go to Next Reporting (product)",
-    irWeb: "Go to Next Reporting (web)",
+    chipIrProducto: "Go to Atebiz Reporting (product)",
+    irWeb: "Go to Atebiz Reporting (web)",
     verFicha: "See full details",
     proxDesc: "This module will be available soon. Stay tuned for upcoming announcements.",
     products: [
       {
-        name: "Next Reporting",
+        name: "Atebiz Reporting",
         description: "Generate executive financial reports in seconds with smart templates that adapt to your accounting structure. The only Atebiz module available today.",
         features: ["Reports in 4.2 seconds", "Adaptive templates", "Multi-format export"],
       },
@@ -447,7 +447,7 @@ const en = {
         features: ["Single source of truth", "Financial data model", "Multi-source integration"],
       },
       {
-        name: "Next Management",
+        name: "Atebiz Management",
         description: "Management reporting and budget control with integrated executive vision.",
         features: ["Budget control", "Management reporting", "Executive dashboards"],
       },
@@ -455,14 +455,14 @@ const en = {
   },
   fullscreen: {
     volverInicio: "Back to home",
-    irWebTop: "Go to Next Reporting (web)",
+    irWebTop: "Go to Atebiz Reporting (web)",
     badge: "AVAILABLE",
     heroTag: "REPORTING & ANALYTICS · WITH AI",
     heroTitle1: "AI-powered financial",
     heroHighlight: "reporting & analytics",
     heroTitle2: ".",
     heroDesc:
-      "Next Reporting connects to Konsolidator and turns your group's consolidated data into KPIs, dimensional analysis and board-ready packs.",
+      "Atebiz Reporting connects to Konsolidator and turns your group's consolidated data into KPIs, dimensional analysis and board-ready packs.",
     stats: [
       { value: "Real-time", label: "Always up-to-date reporting" },
       { value: "AI", label: "Automatic analytics" },
@@ -483,7 +483,7 @@ const en = {
     stepsHighlight: "board pack",
     stepsTitle2: "in 3 steps.",
     steps: [
-      { title: "Connect Konsolidator", desc: "Next Reporting pulls data directly from what's already consolidated in Konsolidator." },
+      { title: "Connect Konsolidator", desc: "Atebiz Reporting pulls data directly from what's already consolidated in Konsolidator." },
       { title: "Analyse with AI", desc: "AI cross-checks figures, identifies insights and drafts executive comments." },
       { title: "Board pack ready", desc: "You receive reports and board packs ready to present to the board or investors." },
     ],
@@ -491,13 +491,13 @@ const en = {
     targets: ["Multi-entity groups", "Finance leaders", "Boards of directors"],
     finalTag: "EXPLORE THE FULL PRODUCT",
     finalTitle1: "This is just the beginning.",
-    finalHighlight: "Discover Next Reporting",
+    finalHighlight: "Discover Atebiz Reporting",
     finalTitle2: "from the inside.",
     finalDesc:
       "Visit the full site to see real use cases, platform screenshots, pricing and start a demo with our team.",
-    irWeb: "Go to Next Reporting (web)",
+    irWeb: "Go to Atebiz Reporting (web)",
     volverAtebiz: "Back to Atebiz",
-    footerTag: "NEXT REPORTING · BY ATEBIZ · MODULE AVAILABLE TODAY",
+    footerTag: "ATEBIZ REPORTING · BY ATEBIZ · MODULE AVAILABLE TODAY",
   },
   contacto: {
     tag: "Contact",
@@ -533,7 +533,7 @@ const en = {
       {
         title: "Products",
         links: [
-          { label: "Next Reporting", to: "/productos" },
+          { label: "Atebiz Reporting", to: "/productos" },
           { label: "Speed", to: "/velocidad" },
           { label: "Pricing", to: "/contacto" },
         ],

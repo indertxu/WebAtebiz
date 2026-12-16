@@ -31,7 +31,7 @@ export default function ComingSoonModal({ open, onClose, product }) {
         finalTag: "STAY IN THE LOOP",
         finalTitle: "Be the first to know when it's live.",
         finalDesc:
-          "Get in touch with our team and we'll notify you as soon as this module is available. In the meantime, you can already explore Next Reporting, our first module in production.",
+          "Get in touch with our team and we'll notify you as soon as this module is available. In the meantime, you can already explore Atebiz Reporting, our first module in production.",
         notify: "Get notified",
         back: "Back to Atebiz",
         whatItSolves: "WHAT IT SOLVES",
@@ -48,7 +48,7 @@ export default function ComingSoonModal({ open, onClose, product }) {
         finalTag: "MANTENTE AL DÍA",
         finalTitle: "Sé el primero en saber cuándo llega.",
         finalDesc:
-          "Ponte en contacto con nuestro equipo y te avisaremos en cuanto este módulo esté disponible. Mientras tanto, ya puedes explorar Next Reporting, nuestro primer módulo en producción.",
+          "Ponte en contacto con nuestro equipo y te avisaremos en cuanto este módulo esté disponible. Mientras tanto, ya puedes explorar Atebiz Reporting, nuestro primer módulo en producción.",
         notify: "Avisarme cuando esté disponible",
         back: "Volver a Atebiz",
         whatItSolves: "QUÉ RESUELVE",

@@ -4,9 +4,9 @@ import { EASE } from "./fx";
 
 /*
   El cubo Atebiz en SVG, con cada cara como un producto:
-  - arriba (flecha de tendencia) → Next Reporting
-  - derecha (barras)             → Next Data
-  - izquierda (N)                → Next Management
+  - arriba (flecha de tendencia) → Atebiz Reporting
+  - derecha (barras)             → Atebiz Data
+  - izquierda (A de Atebiz)      → Atebiz Management
   Las caras llegan volando y se ensamblan; la activa se separa del cubo.
 */
 
@@ -136,7 +136,7 @@ export default function Cube({ active, onFace, className = "", label, faceLabels
         "left",
         <g transform="matrix(1.9,0.96,0,2.46,90,186)">
           <motion.path
-            d="M30,74 L30,28 L66,76 L66,30"
+            d="M28,77 L48,27 L68,77 M35.5,60 L60.5,60"
             fill="none"
             stroke="#FFFFFF"
             strokeWidth="11"

@@ -12,7 +12,7 @@ import { SectionMark } from "./SectionMark";
 
 const DURATION = 8000;
 
-/* Tarjeta explicativa que se superpone a la pantalla, como en "Así se ve" de Next Reporting */
+/* Tarjeta explicativa que se superpone a la pantalla, como en "Así se ve" de Atebiz Reporting */
 function Caption({ p, idx, total, f }) {
   const app = PRODUCT_LINKS[p.key]?.app;
   return (

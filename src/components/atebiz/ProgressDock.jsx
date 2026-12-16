@@ -5,7 +5,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { EASE } from "./fx";
 
-/* Dock flotante como el de Next Reporting: paso actual, puntos y siguiente sección */
+/* Dock flotante como el de Atebiz Reporting: paso actual, puntos y siguiente sección */
 export default function ProgressDock({ ids }) {
   const { t } = useI18n();
   const reduce = useReducedMotion();

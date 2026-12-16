@@ -1,45 +1,48 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  BarChart3, Briefcase, CalendarDays, Database, FileText, Home, Layers, LifeBuoy, LineChart, Settings, Users,
+  Activity, ArrowLeftRight, BarChart3, Briefcase, CalendarDays, Check, FileText, Gauge, Home, Layers, LifeBuoy, LineChart, Plug, Radio, Scale, Send, Settings, TrendingUp, Users,
 } from "lucide-react";
-import { CountUp, EASE, GrowBar } from "./fx";
+import { CountUp, EASE, GrowBar, LiveNumber } from "./fx";
 
-/* ---------- Marco de aplicación (como "Así se ve, tal cual" de Next Reporting) ---------- */
+/* ---------- Marco de aplicación, como la app real ---------- */
 
 const SIDEBAR = {
   "next-reporting": [Home, BarChart3, LineChart, Layers, FileText, Settings],
-  "next-data": [Home, Database, Layers, LineChart, LifeBuoy, Settings],
+  "next-data": [Home, Plug, Scale, Radio, Activity, Send],
   "next-management": [Home, Users, Briefcase, CalendarDays, LifeBuoy, Settings],
 };
 
 export function AppFrame({ product, crumbs, right, children, className = "" }) {
   const icons = SIDEBAR[product] || SIDEBAR["next-reporting"];
+  const title = crumbs[crumbs.length - 1];
+  const ctx = crumbs.slice(0, -1).join(" · ");
   return (
-    <div className={`nx-panel !rounded-[22px] flex min-w-0 ${className}`}>
-      <aside className="hidden sm:flex flex-col items-center gap-2 py-4 px-2.5 shrink-0" style={{ borderRight: "1px solid var(--nx-panel-block-line)" }} aria-hidden="true">
-        <img src="/logo.png" alt="" width="26" height="26" className="mb-3" />
+    <div className={`flex min-w-0 h-full gap-3 p-3 ${className}`}>
+      <aside className="hidden sm:flex flex-col items-center gap-1.5 py-3 px-1.5 shrink-0 rounded-[18px]" style={{ background: "rgba(255,255,255,.7)", boxShadow: "0 0 0 1px rgba(15,42,30,.05)" }} aria-hidden="true">
+        <img src="/logo.png" alt="" width="26" height="26" className="mb-2" />
         {icons.map((Icon, i) => (
           <span
             key={i}
-            className="w-9 h-9 grid place-items-center rounded-[10px]"
-            style={i === 0 ? { background: "rgba(16,185,129,.18)", color: "#6EE7B7" } : { color: "var(--nx-panel-fg-3)" }}
+            className="w-9 h-9 grid place-items-center rounded-[11px]"
+            style={i === 0 ? { background: "#0E3B26", color: "#fff", boxShadow: "0 6px 14px -6px rgba(14,59,38,.7)" } : { color: "#5E7568" }}
           >
             <Icon size={16} />
           </span>
         ))}
       </aside>
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 px-4 sm:px-5 py-3.5 text-[13px]" style={{ borderBottom: "1px solid var(--nx-panel-block-line)" }}>
-          {crumbs.map((c, i) => (
-            <React.Fragment key={c}>
-              {i > 0 && <span style={{ color: "var(--nx-panel-fg-3)" }}>/</span>}
-              <span className={i === crumbs.length - 1 ? "font-semibold" : ""} style={{ color: i === crumbs.length - 1 ? "var(--nx-panel-fg)" : "var(--nx-panel-fg-3)" }}>{c}</span>
-            </React.Fragment>
-          ))}
+      <div className="flex-1 min-w-0 flex flex-col">
+        <div className="flex items-center gap-3 px-1 pt-1 pb-3 min-w-0">
+          <span className="text-[clamp(18px,2vw,26px)] font-medium tracking-[-0.03em] truncate" style={{ color: "var(--nx-panel-fg)" }}>{title}</span>
+          {ctx && (
+            <span className="hidden md:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] whitespace-nowrap" style={{ background: "rgba(255,255,255,.85)", color: "var(--nx-panel-fg-2)", boxShadow: "0 0 0 1px rgba(15,42,30,.06)" }}>
+              <i className="w-1.5 h-1.5 rounded-full" style={{ background: "#3FB65C" }} />
+              {ctx}
+            </span>
+          )}
           <span className="ml-auto flex items-center gap-1.5">{right}</span>
         </div>
-        <div className="p-3 sm:p-5">{children}</div>
+        <div className="flex-1 min-h-0">{children}</div>
       </div>
     </div>
   );
@@ -79,7 +82,7 @@ function AreaChart({ a, b, months, height = 170 }) {
     <div>
       <svg viewBox={`0 0 ${w} ${height}`} preserveAspectRatio="none" className="w-full" style={{ height }} aria-hidden="true">
         {[0.25, 0.5, 0.75].map((y) => (
-          <line key={y} x1="0" x2={w} y1={height * y} y2={height * y} stroke="rgba(255,255,255,.06)" />
+          <line key={y} x1="0" x2={w} y1={height * y} y2={height * y} stroke="rgba(15,42,30,.07)" />
         ))}
         <motion.path
           d={`${path(pa)} L${w},${height} L0,${height} Z`}
@@ -90,14 +93,14 @@ function AreaChart({ a, b, months, height = 170 }) {
         />
         <defs>
           <linearGradient id="nrArea" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#34D399" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
+            <stop offset="0%" stopColor="#5DBB63" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#5DBB63" stopOpacity="0" />
           </linearGradient>
         </defs>
         <motion.path
           d={path(pb)}
           fill="none"
-          stroke="#82A69A"
+          stroke="#A9BDB2"
           strokeWidth="1.6"
           strokeDasharray="5 5"
           vectorEffect="non-scaling-stroke"
@@ -108,18 +111,24 @@ function AreaChart({ a, b, months, height = 170 }) {
         <motion.path
           d={path(pa)}
           fill="none"
-          stroke="#34D399"
+          stroke="#2F9E4F"
           strokeWidth="2.4"
           vectorEffect="non-scaling-stroke"
           initial={reduce ? false : { pathLength: 0 }}
           animate={{ pathLength: 1 }}
           transition={{ duration: 1.6, ease: EASE, delay: 0.15 }}
         />
+        {!reduce && (
+          <circle cx={last[0] - 4} cy={last[1]} r="5" fill="#2F9E4F" opacity="0.35">
+            <animate attributeName="r" values="5;14;5" dur="2s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values=".35;0;.35" dur="2s" repeatCount="indefinite" />
+          </circle>
+        )}
         <motion.circle
           cx={last[0] - 4}
           cy={last[1]}
           r="5"
-          fill="#34D399"
+          fill="#2F9E4F"
           initial={reduce ? false : { scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ delay: 1.6, type: "spring", stiffness: 380, damping: 14 }}
@@ -139,7 +148,7 @@ const MONTHS = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
 };
 
-/* ---------- Next Reporting · el mes del grupo ---------- */
+/* ---------- Atebiz Reporting · el mes del grupo ---------- */
 
 export function ReportingScreen({ lang = "es" }) {
   const en = lang === "en";
@@ -171,8 +180,8 @@ export function ReportingScreen({ lang = "es" }) {
           <div className="flex items-center justify-between gap-2 mb-3">
             <span className="text-[13px] font-semibold" style={{ color: "var(--nx-panel-fg)" }}>{L.chart}</span>
             <span className="flex items-center gap-3 font-mono text-[10.5px]" style={{ color: "var(--nx-panel-fg-3)" }}>
-              <span className="flex items-center gap-1.5"><i className="w-3 h-0.5 rounded" style={{ background: "#34D399" }} />2025</span>
-              <span className="flex items-center gap-1.5"><i className="w-3 h-0.5 rounded" style={{ background: "#82A69A" }} />2024</span>
+              <span className="flex items-center gap-1.5"><i className="w-3 h-0.5 rounded" style={{ background: "#2F9E4F" }} />2025</span>
+              <span className="flex items-center gap-1.5"><i className="w-3 h-0.5 rounded" style={{ background: "#A9BDB2" }} />2024</span>
             </span>
           </div>
           <AreaChart
@@ -198,101 +207,309 @@ export function ReportingScreen({ lang = "es" }) {
   );
 }
 
-/* ---------- Next Data · cierre de octubre ---------- */
+/* ---------- Atebiz Data · inicio (como la app real, con un grupo inventado) ---------- */
 
-const IC = ["HOLD", "IBE", "UK", "MEX", "RET", "INC"];
-const IC_BAD = new Set(["1-3", "3-1", "2-4", "4-2"]);
+function CardHead({ icon: Icon, title, right }) {
+  return (
+    <div className="flex items-center gap-2 min-w-0">
+      {Icon && (
+        <span className="nx-app-ico">
+          <Icon size={15} />
+        </span>
+      )}
+      <span className="text-[14px] font-semibold tracking-[-0.01em] truncate" style={{ color: "var(--nx-panel-fg)" }}>{title}</span>
+      {right && <span className="ml-auto flex items-center gap-1.5 shrink-0">{right}</span>}
+    </div>
+  );
+}
+
+/* Filas cargadas: curva suave con un pico y su etiqueta */
+function LoadChart({ tip }) {
+  const reduce = useReducedMotion();
+  const w = 400;
+  const h = 110;
+  const ys = [96, 95, 94, 95, 93, 90, 84, 70, 30, 12, 46, 82, 90, 88];
+  const pts = ys.map((y, i) => [(i / (ys.length - 1)) * w, y]);
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1];
+    const [x1, y1] = pts[i];
+    const cx = (x0 + x1) / 2;
+    d += ` C${cx},${y0} ${cx},${y1} ${x1},${y1}`;
+  }
+  const peak = pts[9];
+  return (
+    <div className="relative">
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="w-full" style={{ height: h }} aria-hidden="true">
+        <defs>
+          <linearGradient id="ndLoad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#5DBB63" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#5DBB63" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {[0.3, 0.6].map((y) => (
+          <line key={y} x1="0" x2={w} y1={h * y} y2={h * y} stroke="rgba(15,42,30,.07)" />
+        ))}
+        <line x1={peak[0]} x2={peak[0]} y1={peak[1]} y2={h} stroke="#2F9E4F" strokeDasharray="2 3" opacity="0.5" />
+        <motion.path d={`${d} L${w},${h} L0,${h} Z`} fill="url(#ndLoad)" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.8 }} />
+        <motion.path d={d} fill="none" stroke="#1E7A3A" strokeWidth="2.4" vectorEffect="non-scaling-stroke" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.5, ease: EASE }} />
+        {!reduce && (
+          <circle r="3.5" fill="#9BDB5E" stroke="#1E7A3A" strokeWidth="1.5">
+            <animateMotion dur="5s" begin="1.6s" repeatCount="indefinite" path={d} />
+          </circle>
+        )}
+      </svg>
+      <motion.span
+        className="absolute w-3 h-3 rounded-full -ml-1.5 -mt-1.5 nx-ping"
+        style={{ left: `${(peak[0] / w) * 100}%`, top: peak[1], background: "#fff", border: "2.5px solid #1E7A3A" }}
+        initial={reduce ? false : { scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ delay: 1.3, type: "spring", stiffness: 380, damping: 14 }}
+      />
+      <motion.span
+        className="absolute -translate-x-1/2 -translate-y-full -mt-3 rounded-[8px] px-2 py-1 font-mono text-[10.5px] whitespace-nowrap"
+        style={{ left: `${(peak[0] / w) * 100}%`, top: peak[1], background: "#0E3B26", color: "#C8F07A" }}
+        initial={reduce ? false : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.5, duration: 0.4 }}
+      >
+        {tip}
+      </motion.span>
+    </div>
+  );
+}
+
+/* Red de parejas intercompañía */
+const NET = [
+  ["IBE", 150, 16], ["UK", 236, 38], ["MEX", 262, 86], ["RET", 230, 132], ["DK", 150, 152], ["INC", 70, 132], ["LOG", 38, 86], ["HOLD", 64, 38],
+];
+function ICNetwork() {
+  const reduce = useReducedMotion();
+  const lines = [];
+  for (let i = 0; i < NET.length; i++) for (let j = i + 1; j < NET.length; j++) if ((i + j) % 3 !== 1) lines.push([i, j]);
+  return (
+    <svg viewBox="0 0 300 170" className="w-full h-full" aria-hidden="true">
+      {lines.map(([i, j], k) => (
+        <motion.line
+          key={k}
+          x1={NET[i][1]} y1={NET[i][2]} x2={NET[j][1]} y2={NET[j][2]}
+          stroke="#9BB8A4" strokeWidth="0.8"
+          initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 0.8 }}
+          transition={{ delay: 0.2 + k * 0.02, duration: 0.6 }}
+        />
+      ))}
+      {!reduce &&
+        [[7, 2], [6, 3], [5, 1], [4, 0], [2, 5]].map(([i, j], k) => (
+          <circle key={k} r="2.6" fill="#3FA24F">
+            <animateMotion dur={`${2.2 + k * 0.4}s`} begin={`${k * 0.5}s`} repeatCount="indefinite" path={`M${NET[i][1]} ${NET[i][2]} L${NET[j][1]} ${NET[j][2]}`} />
+          </circle>
+        ))}
+      <line x1={NET[0][1]} y1={NET[0][2]} x2={NET[1][1]} y2={NET[1][2]} stroke="#E5484D" strokeWidth="2.4" className="nx-flow-line" />
+      <rect x="168" y="17" width="42" height="15" rx="7.5" fill="#FDE2E2" />
+      <text x="189" y="28" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#C42B31" fontFamily="var(--font-mono)">21,0k</text>
+      {NET.map(([c, x, y], i) => (
+        <g key={c}>
+          <rect x={x - 18} y={y - 9} width="36" height="18" rx="9" fill="#fff" stroke={i < 2 ? "#E5484D" : "#B9CDBF"} strokeWidth={i < 2 ? 1.6 : 1} />
+          <text x={x} y={y + 3.2} textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#0F2A1E" fontFamily="var(--font-mono)">{c}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function CloseSteps({ L }) {
+  const st = [
+    { n: L.s1, s: L.done, k: "ok" },
+    { n: L.s2, s: L.done, k: "ok" },
+    { n: L.s3, s: L.now, k: "now", v: 3 },
+    { n: L.s4, s: L.next, k: "next", v: 4 },
+  ];
+  return (
+    <div className="relative grid grid-cols-4 items-start h-full content-center">
+      <span className="absolute left-[12.5%] right-[12.5%] top-[calc(50%-26px)] h-[2px]" style={{ background: "linear-gradient(90deg,#8FD16A 0 66%, #DDE7DF 66%)" }} />
+      {st.map((x, i) => (
+        <motion.div key={x.n} className="relative grid justify-items-center text-center gap-1.5" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + i * 0.12 }}>
+          <span
+            className="w-[46px] h-[46px] rounded-full grid place-items-center font-semibold text-[16px]"
+            style={
+              x.k === "ok"
+                ? { background: "radial-gradient(circle at 35% 30%, #D9F7A6, #8FD16A)", color: "#1E7A3A", boxShadow: "0 8px 18px -8px rgba(47,158,79,.7)" }
+                : x.k === "now"
+                ? { background: "#fff", color: "#0F2A1E", boxShadow: "0 0 0 3px #E5484D, 0 0 0 9px rgba(229,72,77,.12)", animation: "nx-blink 1.8s ease-in-out infinite" }
+                : { background: "#fff", color: "#0F2A1E", boxShadow: "0 0 0 3px #E4EDE6" }
+            }
+          >
+            {x.k === "ok" ? <Check size={18} /> : x.v}
+          </span>
+          <span className="text-[12.5px] font-semibold mt-1" style={{ color: "var(--nx-panel-fg)" }}>{x.n}</span>
+          <span className="text-[11px]" style={{ color: x.k === "now" ? "#E5484D" : "var(--nx-panel-fg-3)" }}>{x.s}</span>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+function UsageGauge({ pct, label }) {
+  const reduce = useReducedMotion();
+  const r = 62;
+  const c = Math.PI * r;
+  return (
+    <div className="relative grid place-items-center">
+      <svg viewBox="0 0 160 92" className="w-[78%]" aria-hidden="true">
+        <path d={`M18 84 A${r} ${r} 0 0 1 142 84`} fill="none" stroke="#E4EDE6" strokeWidth="12" strokeLinecap="round" />
+        <motion.path
+          d={`M18 84 A${r} ${r} 0 0 1 142 84`}
+          fill="none" stroke="#3FA24F" strokeWidth="12" strokeLinecap="round"
+          strokeDasharray={c}
+          initial={reduce ? false : { strokeDashoffset: c }}
+          animate={{ strokeDashoffset: c * (1 - pct / 100) }}
+          transition={{ duration: 1.4, ease: EASE, delay: 0.3 }}
+        />
+        <circle cx="80" cy="22" r="6" fill="#fff" stroke="#F2763A" strokeWidth="3" />
+      </svg>
+      <div className="absolute bottom-0 text-center">
+        <div className="text-[28px] font-medium tracking-[-0.04em] leading-none" style={{ color: "var(--nx-panel-fg)" }}>
+          <CountUp to={pct} duration={1.4} suffix=" %" />
+        </div>
+        <div className="text-[10.5px] mt-1" style={{ color: "var(--nx-panel-fg-3)" }}>{label}</div>
+      </div>
+    </div>
+  );
+}
 
 export function DataScreen({ lang = "es" }) {
   const en = lang === "en";
+  const locale = en ? "en-GB" : "es-ES";
   const L = en
-    ? { crumb: "October close", ready: "Ready for the close", of: "companies", ic: "Intercompany · who matches whom", ok: "Matches", rev: "Review", trail: "Data trail", sent: "Sent to Konsolidator", pending: "mapping pending" }
-    : { crumb: "Cierre de octubre", ready: "Listas para el cierre", of: "sociedades", ic: "Intercompañía · quién cuadra con quién", ok: "Cuadra", rev: "Revisar", trail: "Rastro del dato", sent: "Enviado a Konsolidator", pending: "mapeo pendiente" };
-  const trail = en
-    ? [["Consolidated · Revenue", "€67.9M"], ["Norvia Iberia", "€25.8M"], ["7050000 · Sales", "€1.2M"], ["Entry 184223", "€12,500"]]
-    : [["Consolidado · Ingresos", "67,9 M €"], ["Norvia Iberia", "25,8 M €"], ["7050000 · Ventas", "1,2 M €"], ["Asiento 184223", "12.500 €"]];
+    ? {
+        hello: "Good morning, Laura", date: "Tue 8 Dec · Week 50", close: "November close", days: "working days left · deadline Mon, 21 Dec", past: "26 of 36 working days gone",
+        rows: "Rows loaded", rowsSub: "Last load 2 h ago · Grupo Norvia", delta: "↗ +18 % vs previous", erp: "ERPs", files: "Operational systems", tip: "3.2M · Wed, 2 Dec", d14: "14 days", d30: "30 days",
+        needs: "Needs you", needsSub: "1 to review · 1 heads-up", n1: "1 intercompany pair doesn't match", n1s: "Controller · to review", n1b: "See detail", n2: "Mapping pending · Norvia México", n2s: "Accounts · heads-up", n2b: "Review", ok: "Connectors: nothing pending",
+        ic: "Intercompany", icChip: "1 pair off", icOk: "21 of 22 pairs match", icDiff: "difference in 1 pair",
+        path: "Road to close", pathChip: "2 of 4 done", s1: "Sources", s2: "Accounts", s3: "Intercompany", s4: "Deadline", done: "Done", now: "In progress", next: "Up next",
+        lim: "Limits · Dec", limChip: "Within limits", use: "of usage limit", eom: "End of month ≈ 61 %", alert: "Alert 80 %",
+      }
+    : {
+        hello: "Buenos días, Laura", date: "mar 8 diciembre · Semana 50", close: "Cierre de noviembre", days: "días hábiles quedan · fecha límite lun, 21 dic", past: "26 de 36 días hábiles pasados",
+        rows: "Filas cargadas", rowsSub: "Última carga hace 2 h · Grupo Norvia", delta: "↗ +18 % frente al anterior", erp: "ERPs", files: "Sistemas operativos", tip: "3,2M · mié, 2 dic", d14: "14 días", d30: "30 días",
+        needs: "Te necesita", needsSub: "1 por revisar · 1 aviso", n1: "1 pareja intercompañía no cuadra", n1s: "Controller · por revisar", n1b: "Ver el detalle", n2: "Mapeo pendiente · Norvia México", n2s: "Cuentas · aviso", n2b: "Revisar", ok: "Conectores: nada pendiente",
+        ic: "Intercompañía", icChip: "1 pareja de diferencia", icOk: "21 de 22 parejas cuadran", icDiff: "de diferencia en 1 pareja",
+        path: "Camino al cierre", pathChip: "2 de 4 hechos", s1: "Fuentes", s2: "Cuentas", s3: "Intercompañía", s4: "Fecha límite", done: "Hecho", now: "En curso", next: "Lo siguiente",
+        lim: "Límites · dic", limChip: "Dentro de los límites", use: "del límite de uso", eom: "Fin de mes ≈ 61 %", alert: "Alerta 80 %",
+      };
+  const ticks = Array.from({ length: 36 });
   return (
-    <AppFrame
-      product="next-data"
-      crumbs={["Grupo Norvia", L.crumb]}
-      right={<span className="nx-chip nx-live">gold · oct 2026</span>}
-    >
-      <div className="grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-2.5">
-        <div className="nx-pb grid gap-2.5 content-start">
-          <div className="nx-lbl">{L.ready}</div>
-          <div className="nx-big">
-            <CountUp to={6} duration={1.2} /> <span className="text-[15px]" style={{ color: "var(--nx-panel-fg-3)" }}>/ 8 {L.of}</span>
+    <AppFrame product="next-data" crumbs={[L.date, L.hello]}>
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)_minmax(0,1fr)] grid-rows-2 gap-3 h-full">
+        {/* Cierre */}
+        <div className="nx-app-hero p-4 flex flex-col min-w-0">
+          <div className="flex items-center justify-between">
+            <span className="text-[14px] font-semibold" style={{ color: "#0E3B26" }}>{L.close}</span>
+            <span className="w-7 h-7 rounded-full grid place-items-center text-[13px]" style={{ background: "rgba(255,255,255,.35)", color: "#0E3B26" }}>↗</span>
           </div>
-          <GrowBar pct={75} delay={0.3} />
-          <ul className="grid gap-1.5 mt-1 text-[12.5px]" style={{ color: "var(--nx-panel-fg-2)" }}>
-            {[["Norvia Iberia", true], ["Norvia UK", true], ["Norvia México", false], ["Norvia Retail", true]].map(([n, ok]) => (
-              <li key={n} className="flex items-center justify-between gap-2">
-                <span>{n}</span>
-                <span className={`nx-chip ${ok ? "" : "nx-chip-amber"}`}>{ok ? "✓" : L.pending}</span>
-              </li>
+          <div className="mt-auto text-[clamp(48px,6vw,84px)] font-medium leading-none tracking-[-0.05em]"><CountUp to={9} duration={1.2} /></div>
+          <div className="text-[11.5px] mt-2 opacity-90">{L.days}</div>
+          <div className="flex items-end gap-[2px] h-7 mt-3">
+            {ticks.map((_, i) => (
+              <motion.i
+                key={i}
+                className={`flex-1 rounded-[2px] ${i === 25 ? "nx-blink" : ""}`}
+                style={{ background: i < 26 ? "rgba(255,255,255,.92)" : i === 35 ? "#0E3B26" : "rgba(255,255,255,.35)", height: i === 25 ? "100%" : i === 35 ? "100%" : "62%" }}
+                initial={{ scaleY: 0 }}
+                animate={{ scaleY: 1 }}
+                transition={{ delay: 0.2 + i * 0.015 }}
+              />
             ))}
-          </ul>
+          </div>
+          <div className="text-[10px] mt-1.5 opacity-85 truncate">{L.past}</div>
         </div>
-        <div className="nx-pb">
-          <div className="text-[12.5px] font-semibold mb-2.5" style={{ color: "var(--nx-panel-fg)" }}>{L.ic}</div>
-          <div className="grid gap-1" style={{ gridTemplateColumns: `34px repeat(${IC.length}, minmax(0,1fr))` }}>
-            <span />
-            {IC.map((c) => (
-              <span key={c} className="font-mono text-[9px] text-center" style={{ color: "var(--nx-panel-fg-3)" }}>{c}</span>
-            ))}
-            {IC.map((r, i) => (
-              <React.Fragment key={r}>
-                <span className="font-mono text-[9px] self-center" style={{ color: "var(--nx-panel-fg-3)" }}>{r}</span>
-                {IC.map((c, j) => {
-                  const self = i === j;
-                  const bad = IC_BAD.has(`${i}-${j}`);
-                  return (
-                    <motion.span
-                      key={c}
-                      className="aspect-square rounded-[5px]"
-                      style={{ background: self ? "rgba(255,255,255,.04)" : bad ? "rgba(245,158,11,.55)" : "rgba(16,185,129,.45)" }}
-                      initial={{ opacity: 0, scale: 0.4 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.2 + (i + j) * 0.04, duration: 0.35 }}
-                    />
-                  );
-                })}
-              </React.Fragment>
-            ))}
+
+        {/* Filas cargadas */}
+        <div className="nx-pb !p-4 flex flex-col min-w-0">
+          <div className="flex items-start gap-3">
+            <div className="min-w-0">
+              <div className="text-[14px] font-semibold" style={{ color: "var(--nx-panel-fg)" }}>{L.rows}</div>
+              <div className="text-[11px] truncate" style={{ color: "var(--nx-panel-fg-3)" }}>{L.rowsSub}</div>
+            </div>
+            <span className="ml-auto inline-flex rounded-full p-0.5 text-[10.5px] font-semibold" style={{ background: "#EEF3EC" }}>
+              <span className="rounded-full px-2.5 py-1" style={{ background: "#0E3B26", color: "#fff" }}>{L.d14}</span>
+              <span className="px-2.5 py-1" style={{ color: "var(--nx-panel-fg-2)" }}>{L.d30}</span>
+            </span>
           </div>
-          <div className="flex gap-4 mt-2.5 font-mono text-[10px]" style={{ color: "var(--nx-panel-fg-3)" }}>
-            <span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-sm" style={{ background: "rgba(16,185,129,.6)" }} />{L.ok}</span>
-            <span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-sm" style={{ background: "rgba(245,158,11,.7)" }} />{L.rev}</span>
+          <div className="flex items-center gap-3 mt-1.5 flex-wrap">
+            <span className="text-[clamp(30px,3.6vw,46px)] font-medium tracking-[-0.045em] leading-none" style={{ color: "var(--nx-panel-fg)" }}>
+              <LiveNumber start={12.4} step={[0.002, 0.009]} every={420} decimals={2} suffix="M" locale={locale} />
+            </span>
+            <span className="nx-chip">{L.delta}</span>
+            <span className="ml-auto hidden md:flex items-center gap-3 text-[11px]" style={{ color: "var(--nx-panel-fg-3)" }}>
+              <span><i className="inline-block w-2 h-2 rounded-full mr-1" style={{ background: "#3FB65C" }} /><b className="text-[13px]" style={{ color: "var(--nx-panel-fg)" }}>8,1M</b> {L.erp}</span>
+              <span><i className="inline-block w-2 h-2 rounded-full mr-1" style={{ background: "#2563EB" }} /><b className="text-[13px]" style={{ color: "var(--nx-panel-fg)" }}>4,3M</b> {L.files}</span>
+            </span>
           </div>
+          <div className="mt-auto pt-2"><LoadChart tip={L.tip} /></div>
         </div>
-      </div>
-      <div className="nx-pb mt-2.5">
-        <div className="text-[12.5px] font-semibold mb-2.5" style={{ color: "var(--nx-panel-fg)" }}>{L.trail}</div>
-        <div className="grid sm:grid-cols-4 gap-2">
-          {trail.map(([k, v], i) => (
-            <motion.div
-              key={k}
-              className="rounded-[10px] px-3 py-2.5 relative"
-              style={{ background: i === trail.length - 1 ? "rgba(16,185,129,.16)" : "rgba(255,255,255,.04)", border: "1px solid var(--nx-panel-block-line)" }}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5 + i * 0.15, duration: 0.45, ease: EASE }}
-            >
-              <div className="text-[11.5px] truncate" style={{ color: "var(--nx-panel-fg-3)" }}>{k}</div>
-              <div className="font-mono text-[14px] mt-0.5" style={{ color: "var(--nx-panel-fg)" }}>{v}</div>
+
+        {/* Te necesita */}
+        <div className="nx-pb !p-4 flex flex-col gap-2 min-w-0">
+          <div className="flex items-start">
+            <div className="min-w-0">
+              <div className="text-[14px] font-semibold" style={{ color: "var(--nx-panel-fg)" }}>{L.needs}</div>
+              <div className="text-[11px]" style={{ color: "var(--nx-panel-fg-3)" }}>{L.needsSub}</div>
+            </div>
+            <span className="ml-auto text-[30px] font-medium leading-none" style={{ color: "var(--nx-panel-fg)" }}>2</span>
+          </div>
+          {[[L.n1, L.n1s, L.n1b, "#FFF1E7", "#F2763A"], [L.n2, L.n2s, L.n2b, "#EAF1FF", "#2563EB"]].map(([a, b, c, bg, fg], i) => (
+            <motion.div key={a} className="rounded-[14px] p-2.5 flex items-center gap-2" style={{ background: bg }} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 + i * 0.15 }}>
+              <div className="min-w-0">
+                <div className="text-[11.5px] font-semibold leading-snug" style={{ color: "var(--nx-panel-fg)" }}>{a}</div>
+                <div className="text-[10px] truncate" style={{ color: "var(--nx-panel-fg-3)" }}>{b}</div>
+              </div>
+              <span className="ml-auto shrink-0 rounded-full px-2 py-1 text-[9.5px] font-semibold text-white nx-ping" style={{ background: fg }}>{c}</span>
             </motion.div>
           ))}
+          <div className="mt-auto text-[10.5px] flex items-center gap-1.5" style={{ color: "var(--nx-panel-fg-2)" }}>
+            <Check size={12} style={{ color: "#2F9E4F" }} /> {L.ok}
+          </div>
         </div>
-        <div className="flex items-center justify-between gap-3 mt-3 text-[12px]" style={{ color: "var(--nx-panel-fg-2)" }}>
-          <span>{L.sent}</span>
-          <span className="font-mono" style={{ color: "#6EE7B7" }}>8 · 307.272</span>
+
+        {/* Intercompañía */}
+        <div className="nx-pb !p-4 flex flex-col min-w-0">
+          <CardHead icon={ArrowLeftRight} title={L.ic} right={<span className="nx-chip nx-chip-red hidden xl:inline-flex !text-[10px]">{L.icChip}</span>} />
+          <div className="flex-1 min-h-0 py-1"><ICNetwork /></div>
+          <div className="flex items-end justify-between gap-2">
+            <div>
+              <div className="text-[26px] font-medium leading-none tracking-[-0.04em]" style={{ color: "var(--nx-panel-fg)" }}><CountUp to={95} duration={1.3} suffix=" %" /></div>
+              <div className="text-[10px] mt-1" style={{ color: "var(--nx-panel-fg-3)" }}>{L.icOk}</div>
+            </div>
+            <div className="text-right">
+              <div className="text-[15px] font-semibold" style={{ color: "#C42B31" }}>21,0k EUR</div>
+              <div className="text-[10px]" style={{ color: "var(--nx-panel-fg-3)" }}>{L.icDiff}</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Camino al cierre */}
+        <div className="nx-pb !p-4 flex flex-col min-w-0">
+          <CardHead icon={TrendingUp} title={L.path} right={<span className="nx-chip nx-chip-dim !text-[10.5px]">{L.pathChip}</span>} />
+          <div className="flex-1"><CloseSteps L={L} /></div>
+        </div>
+
+        {/* Límites */}
+        <div className="nx-pb !p-4 flex flex-col min-w-0">
+          <CardHead icon={Gauge} title={L.lim} />
+          <div className="flex-1 grid place-items-center"><UsageGauge pct={18} label={L.use} /></div>
+          <div className="flex justify-between text-[10px]" style={{ color: "var(--nx-panel-fg-3)" }}>
+            <span>{L.eom}</span>
+            <span style={{ color: "#F2763A" }}>{L.alert}</span>
+          </div>
         </div>
       </div>
     </AppFrame>
   );
 }
 
-/* ---------- Next Management · embudo y cliente ---------- */
+/* ---------- Atebiz Management · embudo y cliente ---------- */
 
 export function ManagementScreen({ lang = "es" }) {
   const en = lang === "en";
@@ -327,8 +544,8 @@ export function ManagementScreen({ lang = "es" }) {
                 key={n}
                 className="rounded-[9px] px-2.5 py-2 text-[11.5px]"
                 style={{
-                  background: hl ? "rgba(16,185,129,.16)" : "rgba(255,255,255,.05)",
-                  border: `1px solid ${hl ? "#34D399" : "var(--nx-panel-block-line)"}`,
+                  background: hl ? "#ECF8DD" : "#F6F9F3",
+                  border: `1px solid ${hl ? "#8FD16A" : "rgba(15,42,30,.06)"}`,
                   color: "var(--nx-panel-fg-2)",
                 }}
                 initial={{ opacity: 0, y: 10 }}

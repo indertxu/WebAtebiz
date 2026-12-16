@@ -63,7 +63,7 @@ const I18N = {
     docs: {
       terms: {
         title: "General Terms and Conditions of Subscription",
-        desc: "Subscription terms for Next Data, Next Reporting and Data Warehouse (SaaS): scope, data, liability, fees and termination.",
+        desc: "Subscription terms for Atebiz Data, Atebiz Reporting and Data Warehouse (SaaS): scope, data, liability, fees and termination.",
         updated: "Aug 2026",
       },
       services: {
@@ -73,7 +73,7 @@ const I18N = {
       },
       sla: {
         title: "Service Level Agreement (SLA)",
-        desc: "Availability, support, incident management and maintenance commitments for Next Data, Next Reporting and Data Warehouse.",
+        desc: "Availability, support, incident management and maintenance commitments for Atebiz Data, Atebiz Reporting and Data Warehouse.",
         updated: "Dec 2026",
       },
       privacy: {
@@ -141,7 +141,7 @@ const I18N = {
     docs: {
       terms: {
         title: "Términos y Condiciones Generales de Suscripción",
-        desc: "Condiciones de suscripción a Next Data, Next Reporting y Data Warehouse (SaaS): alcance, datos, responsabilidad, tarifas y terminación.",
+        desc: "Condiciones de suscripción a Atebiz Data, Atebiz Reporting y Data Warehouse (SaaS): alcance, datos, responsabilidad, tarifas y terminación.",
         updated: "Ago 2026",
       },
       services: {
@@ -151,7 +151,7 @@ const I18N = {
       },
       sla: {
         title: "Acuerdo de Nivel de Servicio (SLA)",
-        desc: "Compromisos de disponibilidad, soporte, gestión de incidencias y mantenimiento para Next Data, Next Reporting y Data Warehouse.",
+        desc: "Compromisos de disponibilidad, soporte, gestión de incidencias y mantenimiento para Atebiz Data, Atebiz Reporting y Data Warehouse.",
         updated: "Dic 2026",
       },
       privacy: {

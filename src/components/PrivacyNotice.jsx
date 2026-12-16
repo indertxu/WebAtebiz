@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Cookie } from "lucide-react";
-import { getConsent, saveConsent, trackVisit } from "@/lib/consent";
+import { getConsent, saveConsent, trackVisit } from "@/lib/privacy-prefs";
 import { useI18n } from "@/lib/i18n";
 
-export default function CookieBanner() {
+export default function PrivacyNotice() {
   const { t } = useI18n();
   const [visible, setVisible] = useState(false);
 

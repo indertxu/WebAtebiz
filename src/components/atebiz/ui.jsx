@@ -96,7 +96,7 @@ export function NextReportingVisual({ lang = "es", compact = false }) {
   return (
     <div className="nx-panel">
       <div className="nx-panel-bar">
-        <span style={{ color: "var(--nx-panel-fg-3)", fontWeight: 500 }}>Next Reporting /</span> Grupo Norvia
+        <span style={{ color: "var(--nx-panel-fg-3)", fontWeight: 500 }}>Atebiz Reporting /</span> Grupo Norvia
         <span className="nx-panel-tag">{L.ex}</span>
       </div>
       <div className="p-4 sm:p-5 grid gap-3">
@@ -149,7 +149,7 @@ export function NextDataVisual({ lang = "es", compact = false }) {
   return (
     <div className="nx-panel">
       <div className="nx-panel-bar">
-        <span style={{ color: "var(--nx-panel-fg-3)", fontWeight: 500 }}>Next Data /</span> {lang === "en" ? "Load" : "Carga"} · oct 2026
+        <span style={{ color: "var(--nx-panel-fg-3)", fontWeight: 500 }}>Atebiz Data /</span> {lang === "en" ? "Load" : "Carga"} · oct 2026
         <span className="nx-panel-tag nx-live">{L.ex}</span>
       </div>
       <div className="p-4 sm:p-5 grid gap-2.5">

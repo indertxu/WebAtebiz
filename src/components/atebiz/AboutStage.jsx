@@ -104,7 +104,9 @@ export default function AboutStage() {
               <motion.div style={{ scale: hS, transformOrigin: "0% 0%" }}>
                 <div className="nx-eyebrow"><b>{a.tag}</b></div>
                 <h1 className="nx-h1 mt-4 !text-[clamp(32px,4.8vw,64px)]">
-                  {a.title1} <span className="nx-grad">{a.titleHighlight}</span> {a.title2}
+                  {a.title1} <span className="nx-grad">{a.titleHighlight}</span>
+                  {/^[.,;:!?]/.test(a.title2) ? "" : " "}
+                  {a.title2}
                 </h1>
               </motion.div>
               <div className="relative mt-2 lg:mt-0 h-[150px] lg:h-[200px]">

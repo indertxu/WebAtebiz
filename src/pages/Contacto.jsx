@@ -105,7 +105,7 @@ function buildClientHtml({ name, email, message, fecha }) {
     '<tr><td style="padding:24px 40px 8px 40px;">',
     '<p style="margin:0 0 6px 0;font-size:15px;color:#e5f5ec;line-height:1.55;">Un cordial saludo,</p>',
     '<p style="margin:0;font-size:15px;color:#ffffff;font-weight:600;">El equipo de Atebiz</p>',
-    '<p style="margin:4px 0 0 0;font-size:13px;color:#7fa895;">Inteligencia financiera a la velocidad del pensamiento.</p>',
+    '<p style="margin:4px 0 0 0;font-size:13px;color:#7fa895;">Gestión de datos financieros y operativos.</p>',
     '</td></tr>',
 
     // Footer
