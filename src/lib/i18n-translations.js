@@ -98,7 +98,7 @@ const es = {
   },
   hero: {
     badge: "Atebiz",
-    pill2: "Soluciones de datos",
+    pill2: "La solución financiera completa, de principio a fin",
     title1: "Your success,",
     titleHighlight: "our business.",
     lead: "Software para equipos que no quieren depender de hojas de cálculo rotas.",
@@ -124,13 +124,13 @@ const es = {
   },
   ecosystem: {
     tag: "La familia Atebiz",
-    title: "Cinco productos. Una misma forma de trabajar.",
+    title: "La solución financiera completa, de principio a fin.",
     desc:
       "Cada producto resuelve una parte del ciclo del dato: gestionar los datos financieros y operativos, analizarlos y reportarlos, planificar el negocio, llevar la operación de las firmas que venden horas y cumplir las normas IFRS. Todos comparten diseño, seguridad y equipo.",
     products: esProducts,
     flowTitle: "Cómo encajan",
     flow:
-      "Atebiz Data conecta tus ERPs y sistemas operativos y prepara los datos. Atebiz Reporting los analiza y los reporta para dirección. Atebiz Planning hace el presupuesto y el forecast sobre ese mismo dato. Atebiz Management lleva la operación de las firmas de servicios, del primer contacto a la factura. Atebiz IFRS calcula IFRS 15, 16 y 18.",
+      "Atebiz Data conecta tus ERPs y sistemas operativos y prepara los datos. Konsolidator consolida la parte financiera del grupo. Atebiz Reporting los analiza y los reporta para dirección. Atebiz Planning hace el presupuesto y el forecast sobre ese mismo dato. Atebiz Management lleva la operación de las firmas de servicios, del primer contacto a la factura. Atebiz IFRS calcula IFRS 15, 16 y 18.",
     verDetalle: "Ver en detalle",
     paraQuien: "Para",
   },
@@ -162,10 +162,11 @@ const es = {
     p3:
       "No somos un único producto: somos una compañía de gestión de datos que desarrolla la familia Atebiz (datos, reporting, planificación, gestión e IFRS) bajo la misma marca, el mismo diseño y la misma exigencia.",
     ofrecemosDesc:
-      "Atebiz gestiona los datos financieros y operativos de tu empresa para que tu equipo pueda analizarlos y reportarlos. Cinco productos: datos, reporting, planificación, gestión e IFRS, con la misma filosofía de velocidad y claridad.",
+      "Una solución financiera completa, de principio a fin: conectamos los datos de tu empresa, los consolidamos, los reportamos y planificamos sobre ellos. Cinco productos: datos, reporting, planificación, gestión e IFRS, con la misma filosofía de velocidad y claridad.",
     highlights: [
       LEGACY.es.about.highlights[0],
       LEGACY.es.about.highlights[1],
+      LEGACY.es.about.highlights[2],
       { title: "+30 años de experiencia", desc: "Un equipo directivo con más de tres décadas en finanzas, datos y operaciones." },
     ],
     productLine: esProducts.map((p) => ({ name: p.name, status: p.status, desc: p.desc })),
@@ -180,7 +181,7 @@ const es = {
     title: "La familia Atebiz,",
     rotate: ["por dentro.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Planning.", "Atebiz Management.", "Atebiz IFRS."],
     desc:
-      "Gestión de datos financieros y operativos, análisis y reporting, planificación (FP&A), operación y normas IFRS. Cinco productos con el mismo diseño, la misma seguridad y el mismo equipo detrás.",
+      "La solución financiera completa, de principio a fin: datos, consolidación, reporting, planificación (FP&A), operación y normas IFRS. Cinco productos con el mismo diseño, la misma seguridad y el mismo equipo detrás.",
     jump: "Ir a",
     demo: "Pide una demo",
     web: "Ver la web del producto",
@@ -202,7 +203,7 @@ const es = {
           "Queda registrado quién cargó, cuándo, desde qué archivo y con qué resultado.",
         ],
         chipsTitle: "Por dónde entran los datos",
-        chips: ["Atebiz Data", "Excel o CSV", "API", "Data Warehouse"],
+        chips: ["Atebiz Data", "Konsolidator", "Excel o CSV", "API", "Data Warehouse"],
         plans: "Tres planes, Base, Pro y Enterprise, según de dónde entren tus datos. Los informes son los mismos en todos.",
       },
       "next-data": {
@@ -210,7 +211,7 @@ const es = {
         flow: [
           { title: "Bronze · Tal como lo dio el ERP", desc: "Guarda exactamente lo que entregó cada ERP, con la fecha de cada carga. Cualquier cifra pasada se puede reconstruir." },
           { title: "Silver · Limpio y comprobado", desc: "Tipos, duplicados, debe igual a haber, cada fila contada. Lo que no encaja se aparta con su motivo; nunca se borra en silencio." },
-          { title: "Gold · Con las reglas de tu empresa", desc: "Mapeo de sociedades, plan de cuentas, dimensiones operativas, contraparte y divisa. Atebiz Reporting, Atebiz IFRS y cualquier BI leen de gold." },
+          { title: "Gold · Con las reglas de tu empresa", desc: "Mapeo de sociedades, plan de cuentas, dimensiones operativas, contraparte y divisa. Konsolidator, Atebiz Reporting, Atebiz IFRS y cualquier BI leen de gold." },
         ],
         listTitle: "Por qué un warehouse",
         list: [
@@ -299,7 +300,7 @@ const es = {
   },
   footer: {
     ...LEGACY.es.footer,
-    tagline: "Gestión de datos financieros y operativos. Del sistema de origen al análisis y el reporting, sin un Excel de por medio.",
+    tagline: "La solución financiera completa, de principio a fin. Del sistema de origen a la decisión, sin un Excel de por medio.",
     columns: [
       {
         title: "Productos",
@@ -406,7 +407,7 @@ const en = {
   },
   hero: {
     badge: "Atebiz",
-    pill2: "Data solutions",
+    pill2: "The complete financial solution, end to end",
     title1: "Your success,",
     titleHighlight: "our business.",
     lead: "Software for teams that no longer want to depend on broken spreadsheets.",
@@ -432,13 +433,13 @@ const en = {
   },
   ecosystem: {
     tag: "The Atebiz family",
-    title: "Five products. One way of working.",
+    title: "The complete financial solution, end to end.",
     desc:
       "Each product covers part of the data cycle: managing financial and operational data, analysing and reporting on it, planning the business, running firms that sell hours, and complying with IFRS. All share design, security and team.",
     products: enProducts,
     flowTitle: "How they fit",
     flow:
-      "Atebiz Data connects your ERPs and operational systems and prepares the data. Atebiz Reporting analyses and reports on it for management. Atebiz Planning builds the budget and forecast on that same data. Atebiz Management runs services firms, from the first contact to the invoice. Atebiz IFRS calculates IFRS 15, 16 and 18.",
+      "Atebiz Data connects your ERPs and operational systems and prepares the data. Konsolidator consolidates the group's financials. Atebiz Reporting analyses and reports on it for management. Atebiz Planning builds the budget and forecast on that same data. Atebiz Management runs services firms, from the first contact to the invoice. Atebiz IFRS calculates IFRS 15, 16 and 18.",
     verDetalle: "See in detail",
     paraQuien: "For",
   },
@@ -469,10 +470,11 @@ const en = {
     p3:
       "We are not a single product: we are a data management company building the Atebiz family (data, reporting and management) under the same brand, the same design and the same standards.",
     ofrecemosDesc:
-      "Atebiz manages your company's financial and operational data so your team can analyse and report on it. Five products: data, reporting, planning, management and IFRS, sharing the same philosophy of speed and clarity.",
+      "A complete financial solution, end to end: we connect your company's data, consolidate it, report on it and plan with it. Five products: data, reporting, planning, management and IFRS, sharing the same philosophy of speed and clarity.",
     highlights: [
       LEGACY.en.about.highlights[0],
       LEGACY.en.about.highlights[1],
+      LEGACY.en.about.highlights[2],
       { title: "+30 years of experience", desc: "A management team with more than three decades in finance, data and operations." },
     ],
     productLine: enProducts.map((p) => ({ name: p.name, status: p.status, desc: p.desc })),
@@ -487,7 +489,7 @@ const en = {
     title: "The Atebiz family,",
     rotate: ["inside.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Planning.", "Atebiz Management.", "Atebiz IFRS."],
     desc:
-      "Financial and operational data management, analytics and reporting, planning (FP&A), operations and IFRS. Five products with the same design, the same security and the same team behind them.",
+      "The complete financial solution, end to end: data, consolidation, reporting, planning (FP&A), operations and IFRS. Five products with the same design, the same security and the same team behind them.",
     jump: "Jump to",
     demo: "Book a demo",
     web: "Visit the product site",
@@ -509,7 +511,7 @@ const en = {
           "Who loaded, when, from which file and with what result is all recorded.",
         ],
         chipsTitle: "Where the data comes in",
-        chips: ["Atebiz Data", "Excel or CSV", "API", "Data Warehouse"],
+        chips: ["Atebiz Data", "Konsolidator", "Excel or CSV", "API", "Data Warehouse"],
         plans: "Three plans, Base, Pro and Enterprise, depending on where your data comes from. The reports are the same in all of them.",
       },
       "next-data": {
@@ -517,7 +519,7 @@ const en = {
         flow: [
           { title: "Bronze · As the ERP delivered it", desc: "Stores exactly what each ERP delivered, with the date of every load. Any past figure can be rebuilt." },
           { title: "Silver · Clean and checked", desc: "Types, duplicates, debits equal credits, every row counted. What doesn't fit is set aside with its reason; nothing is silently deleted." },
-          { title: "Gold · With your company's rules", desc: "Company mapping, chart of accounts, operational dimensions, counterparty and currency. Atebiz Reporting, Atebiz IFRS and any BI read from gold." },
+          { title: "Gold · With your company's rules", desc: "Company mapping, chart of accounts, operational dimensions, counterparty and currency. Konsolidator, Atebiz Reporting, Atebiz IFRS and any BI read from gold." },
         ],
         listTitle: "Why a warehouse",
         list: [
@@ -606,7 +608,7 @@ const en = {
   },
   footer: {
     ...LEGACY.en.footer,
-    tagline: "Financial and operational data management. From source system to analysis and reporting, with no spreadsheets in between.",
+    tagline: "The complete financial solution, end to end. From source system to decision, with no spreadsheets in between.",
     columns: [
       {
         title: "Products",

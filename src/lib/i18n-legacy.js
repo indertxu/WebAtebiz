@@ -58,7 +58,7 @@ const es = {
     ],
     trust: [
       "+30 años de experiencia financiera",
-      "Datos financieros y operativos",
+      "Partner tecnológico: Konsolidator",
       "IA integrada nativa",
     ],
     finalTag: "¿Listo para dar el paso?",
@@ -75,13 +75,13 @@ const es = {
     p1:
       "Atebiz nació en Valencia de una convicción simple: el análisis financiero no debería ser lento ni opaco. Desde aquellos primeros días, hemos crecido hasta establecer nuestras oficinas principales en Madrid, donde hoy coordinamos operaciones a nivel internacional.",
     p2:
-      "Combinamos ingeniería de primer nivel con un equipo directivo que acumula más de 30 años de experiencia en el mercado financiero.",
+      "De la mano de nuestro partner tecnológico Konsolidator, con sede en Dinamarca y referente europeo en consolidación financiera, combinamos ingeniería de primer nivel con un equipo directivo que acumula más de 30 años de experiencia en el mercado financiero.",
     p3:
       "No somos un único producto: somos una compañía de software financiero que desarrolla un ecosistema completo para el CFO moderno — reporting, datos y gestión — unificado bajo la misma marca y el mismo motor.",
     highlights: [
       { title: "Nacida en Valencia", desc: "Atebiz fue fundada en Valencia, donde arrancó nuestra visión." },
       { title: "Sede en Madrid", desc: "Nuestras oficinas principales se encuentran en Madrid." },
-      { title: "Cinco productos", desc: "Atebiz Data, Atebiz Reporting, Atebiz Planning, Atebiz Management y Atebiz IFRS." },
+      { title: "Partner: Konsolidator", desc: "Alianza tecnológica con Konsolidator, líder danés de consolidación financiera." },
       { title: "+30 años de experiencia", desc: "Un equipo directivo con más de tres décadas en el mercado financiero." },
     ],
     values: [
@@ -91,7 +91,7 @@ const es = {
       { title: "Seguridad", desc: "Cifrado de nivel bancario y cumplimiento normativo." },
     ],
     ofrecemosTag: "Qué ofrecemos",
-    ofrecemosTitle1: "Un ecosistema completo para el",
+    ofrecemosTitle1: "La solución financiera completa para el",
     ofrecemosHighlight: "CFO moderno",
     ofrecemosTitle2: ".",
     ofrecemosDesc:
@@ -178,7 +178,7 @@ const es = {
     heroHighlight: "con IA",
     heroTitle2: ".",
     heroDesc:
-      "Atebiz Reporting se alimenta de Atebiz Data y transforma los datos de tu grupo en KPIs, análisis por dimensión y board packs listos para dirección.",
+      "Atebiz Reporting se conecta a Konsolidator y transforma los datos consolidados de tu grupo en KPIs, análisis por dimensión y board packs listos para dirección.",
     stats: [
       { value: "Real-time", label: "Reporting siempre al día" },
       { value: "IA", label: "Análisis automáticos" },
@@ -199,7 +199,7 @@ const es = {
     stepsHighlight: "board pack",
     stepsTitle2: "en 3 pasos.",
     steps: [
-      { title: "Conecta tus datos", desc: "Atebiz Reporting se alimenta directamente de los datos ya preparados en Atebiz Data." },
+      { title: "Conecta Konsolidator", desc: "Atebiz Reporting se alimenta directamente de los datos ya consolidados en Konsolidator." },
       { title: "Analiza con IA", desc: "La IA cruza cifras, identifica insights y prepara los comentarios ejecutivos." },
       { title: "Board pack listo", desc: "Recibes reportes y board packs listos para presentar en el consejo o a inversores." },
     ],
@@ -342,7 +342,7 @@ const en = {
     ],
     trust: [
       "+30 years of financial experience",
-      "Financial and operational data",
+      "Technology partner: Konsolidator",
       "Native integrated AI",
     ],
     finalTag: "Ready to take the leap?",
@@ -359,13 +359,13 @@ const en = {
     p1:
       "Atebiz was born in Valencia from a simple conviction: financial analysis should not be slow or opaque. Since those early days, we have grown to establish our headquarters in Madrid, where we now coordinate international operations.",
     p2:
-      "We combine top-tier engineering with a management team accumulating over 30 years of financial market experience.",
+      "Together with our technology partner Konsolidator, based in Denmark and a European reference in financial consolidation, we combine top-tier engineering with a management team accumulating over 30 years of financial market experience.",
     p3:
       "We are not a single product: we are a financial software company building a complete ecosystem for the modern CFO — reporting, data and management — unified under the same brand and the same engine.",
     highlights: [
       { title: "Born in Valencia", desc: "Atebiz was founded in Valencia, where our vision began." },
       { title: "Headquartered in Madrid", desc: "Our main offices are located in Madrid." },
-      { title: "Five products", desc: "Atebiz Data, Atebiz Reporting, Atebiz Planning, Atebiz Management and Atebiz IFRS." },
+      { title: "Partner: Konsolidator", desc: "Technology alliance with Konsolidator, Danish leader in financial consolidation." },
       { title: "+30 years of experience", desc: "A management team with more than three decades in the financial market." },
     ],
     values: [
@@ -375,7 +375,7 @@ const en = {
       { title: "Security", desc: "Bank-grade encryption and regulatory compliance." },
     ],
     ofrecemosTag: "What we offer",
-    ofrecemosTitle1: "A complete ecosystem for the",
+    ofrecemosTitle1: "The complete financial solution for the",
     ofrecemosHighlight: "modern CFO",
     ofrecemosTitle2: ".",
     ofrecemosDesc:
@@ -462,7 +462,7 @@ const en = {
     heroHighlight: "reporting & analytics",
     heroTitle2: ".",
     heroDesc:
-      "Atebiz Reporting is fed by Atebiz Data and turns your group's data into KPIs, dimensional analysis and board-ready packs.",
+      "Atebiz Reporting connects to Konsolidator and turns your group's consolidated data into KPIs, dimensional analysis and board-ready packs.",
     stats: [
       { value: "Real-time", label: "Always up-to-date reporting" },
       { value: "AI", label: "Automatic analytics" },
@@ -483,7 +483,7 @@ const en = {
     stepsHighlight: "board pack",
     stepsTitle2: "in 3 steps.",
     steps: [
-      { title: "Connect your data", desc: "Atebiz Reporting pulls data directly from what's already prepared in Atebiz Data." },
+      { title: "Connect Konsolidator", desc: "Atebiz Reporting pulls data directly from what's already consolidated in Konsolidator." },
       { title: "Analyse with AI", desc: "AI cross-checks figures, identifies insights and drafts executive comments." },
       { title: "Board pack ready", desc: "You receive reports and board packs ready to present to the board or investors." },
     ],

@@ -4,9 +4,13 @@ import { Eyebrow } from "./ui";
 import { Reveal, Stagger, StaggerItem } from "./fx";
 import { FinalBand } from "./CTA";
 import ProductTour from "./ProductTour";
+import { Words } from "./kinetic";
+import { ACCENT, MINIS } from "./Minis";
 
 function ProductSection({ product, detail }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const Mini = MINIS[product.key];
+  const acc = ACCENT[product.key];
 
   return (
     <section id={product.key} className="py-14 lg:py-20" style={{ borderTop: "1px solid var(--nx-line)" }}>
@@ -17,16 +21,21 @@ function ProductSection({ product, detail }) {
               <span className="nx-pill">{product.category}</span>
               <span className={`nx-pill ${product.key === "next-management" ? "nx-pill-warn" : ""}`}>{product.status}</span>
             </div>
-            <h2 className="nx-h2 mt-4">{product.name}</h2>
+            <Words className="nx-h2 mt-4" parts={[["Atebiz"], [product.name.replace(/^Atebiz /, ""), true]]} />
             {detail.problem && (
               <p className="nx-body mt-4 text-[15.5px] max-w-[70ch] pl-4" style={{ borderLeft: "2px solid var(--nx-warn)" }}>
                 {detail.problem}
               </p>
             )}
           </div>
-          <p className="text-[14px] nx-muted">
-            {t.ecosystem.paraQuien}: <b style={{ color: "var(--nx-fg)" }}>{product.audience}</b>
-          </p>
+          <div className="w-full lg:w-[380px]">
+            <div className="h-[148px] rounded-[22px] overflow-hidden nx-family-mini" style={{ "--acc": acc.c, boxShadow: `0 0 0 6px ${acc.soft}` }} aria-hidden="true">
+              <Mini en={lang === "en"} locale={lang === "en" ? "en-GB" : "es-ES"} />
+            </div>
+            <p className="text-[14px] nx-muted mt-4">
+              {t.ecosystem.paraQuien}: <b style={{ color: "var(--nx-fg)" }}>{product.audience}</b>
+            </p>
+          </div>
         </Reveal>
 
         <div className="mt-10">
@@ -50,11 +59,13 @@ function ProductSection({ product, detail }) {
             >
               {detail.flow.map((s, i) => (
                 <StaggerItem as="li" key={s.title} className="nx-card p-5 grid gap-2 content-start transition-transform hover:-translate-y-1">
-                  <span
-                    className="w-8 h-8 rounded-[10px] grid place-items-center font-mono text-[12px] font-medium"
-                    style={{ background: "var(--nx-btn)", color: "var(--nx-btn-fg)" }}
-                  >
-                    {String(i + 1).padStart(2, "0")}
+                  <span className="flex items-center gap-3" aria-hidden="true">
+                    <span className="w-9 h-9 shrink-0 rounded-full grid place-items-center text-[14px] font-bold nx-step-on" style={{ background: acc.c, color: "#06140D", fontFamily: "var(--font-heading)", animationDelay: `${i * 0.9}s`, animationDuration: `${detail.flow.length * 0.9 + 0.8}s` }}>
+                      {i + 1}
+                    </span>
+                    <span className="relative flex-1 h-[2px] rounded-full" style={{ background: "var(--nx-line-2)" }}>
+                      {i < detail.flow.length - 1 && <i className="nx-step-dot" style={{ background: acc.c, animationDelay: `${i * 0.9}s`, animationDuration: `${detail.flow.length * 0.9 + 0.8}s` }} />}
+                    </span>
                   </span>
                   <h3 className="font-bold text-[16.5px] tracking-tight mt-1" style={{ color: "var(--nx-fg)" }}>{s.title}</h3>
                   <p className="nx-body text-[14.5px]">{s.desc}</p>

@@ -40,12 +40,11 @@ function Switcher({ products, active, onPick, p }) {
             role="tab"
             aria-selected={active === i}
             onClick={() => onPick(i)}
-            className="relative nx-focus rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12.5px] sm:text-[13px] whitespace-nowrap font-semibold transition-colors"
+            className="relative nx-focus rounded-full px-2.5 sm:px-3 py-1.5 text-[12.5px] sm:text-[13px] whitespace-nowrap font-semibold transition-colors"
             style={{ color: active === i ? "var(--nx-btn-fg)" : "var(--nx-fg-2)" }}
           >
             {active === i && <motion.span layoutId="tour-pill" className="absolute inset-0 rounded-full" style={{ background: "var(--nx-btn)" }} transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-            <span className="relative sm:hidden">{pr.name.replace(/^Atebiz /, "")}</span>
-            <span className="relative hidden sm:inline">{pr.name}</span>
+            <span className="relative"><span className="sr-only">Atebiz </span>{pr.name.replace(/^Atebiz /, "")}</span>
           </button>
         ))}
       </div>
@@ -68,7 +67,7 @@ function ProductText({ pr, pp, active, desktop }) {
           <div className={`text-[12.5px] font-semibold ${pr.key === "next-management" ? "" : "nx-live"}`} style={{ color: pr.key === "next-management" ? "var(--nx-warn)" : "var(--nx-accent)" }}>{pr.status}</div>
         </div>
       </div>
-      <h2 className="nx-h2 mt-4 !text-[clamp(28px,3.6vw,50px)]">{pr.headline}</h2>
+      <h2 className="nx-h2 mt-4 !text-[clamp(27px,3.2vw,46px)]">{pr.headline}</h2>
       <p className="nx-lead mt-3 sm:mt-4 !text-[15.5px] sm:!text-[16.5px] !max-w-[46ch]">{pr.desc}</p>
       {desktop && (
         <ul className="mt-5 grid gap-2 text-[14.5px]">

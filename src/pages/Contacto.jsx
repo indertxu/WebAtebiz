@@ -3,6 +3,9 @@ import { Mail, Check, ArrowRight, Loader2, AlertCircle } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import { LOGO_DATA_URI } from "@/lib/logo-data";
 import { useI18n } from "@/lib/i18n";
+import { motion } from "framer-motion";
+import { Words } from "@/components/atebiz/kinetic";
+import FormTrail from "@/components/atebiz/FormTrail";
 
 // EmailJS config — se lee del .env
 const SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -199,10 +202,7 @@ export default function Contacto() {
       <div className="nx-wrap grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 lg:gap-16 items-start">
         <div className="min-w-0">
           <div className="nx-eyebrow"><b>{tr.tag}</b></div>
-          <h1 className="nx-h1 mt-5 !text-[clamp(38px,5.6vw,70px)]">
-            {tr.title1} <span className="nx-grad">{tr.titleHighlight}</span>
-            {tr.title2}
-          </h1>
+<Words as="h1" now className="nx-h1 mt-5 !text-[clamp(38px,5.6vw,76px)]" parts={[[tr.title1], [tr.titleHighlight, true], [tr.title2]]} />
           <p className="nx-lead mt-6">{tr.desc}</p>
 
           <div className="mt-10 grid gap-3">
@@ -221,8 +221,9 @@ export default function Contacto() {
           </div>
         </div>
 
-        <div className="nx-card p-6 sm:p-9 min-w-0">
-          <h2 className="font-semibold text-[26px] tracking-[-0.03em]" style={{ color: "var(--nx-fg)" }}>{tr.formTitle}</h2>
+        <motion.div className="nx-card p-6 sm:p-9 min-w-0" initial={{ opacity: 0, x: 40, skewX: -3 }} animate={{ opacity: 1, x: 0, skewX: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}>
+          <h2 className="nx-h3">{tr.formTitle}</h2>
+          <FormTrail done={[form.name.trim().length > 1, /.+@.+\..+/.test(form.email), form.message.trim().length > 5]} sent={status === "sent"} sending={status === "sending"} />
           {status === "sent" ? (
             <div className="mt-6 rounded-[14px] p-5 grid gap-2" style={{ background: "var(--nx-pill-bg)" }}>
               <div className="flex items-center gap-2 font-semibold" style={{ color: "var(--nx-pill-fg)" }}>
@@ -291,7 +292,7 @@ export default function Contacto() {
               </div>
             </form>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

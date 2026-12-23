@@ -8,6 +8,8 @@ import { DataScreen, ReportingScreen } from "./AppScreens";
 import DataField from "./DataField";
 import { LiveNumber } from "./fx";
 import BrandLogo from "./BrandLogo";
+import { ACCENT, MINIS } from "./Minis";
+import { Words } from "./kinetic";
 import { Fit, Wipe, useMedia } from "./morph";
 
 /*
@@ -21,7 +23,7 @@ import { Fit, Wipe, useMedia } from "./morph";
 
 const S0 = 0.16;
 const S1 = 0.8;
-const STEPS = 4;
+const STEPS = 5;
 const SEG = (S1 - S0) / STEPS;
 const seg = (i) => [S0 + i * SEG, S0 + (i + 1) * SEG];
 
@@ -264,6 +266,100 @@ function StepData({ t, en, locale }) {
   );
 }
 
+/* Consolidación: las operaciones entre sociedades se eliminan y el grupo queda en una sola cifra */
+const COMPANIES = [["IBE", "€"], ["UK", "£"], ["MEX", "$"], ["RET", "€"], ["INC", "$"], ["DK", "kr"]];
+const CX = 350, CY = 165;
+const SPOT = COMPANIES.map((_, i) => {
+  const a = (i / COMPANIES.length) * Math.PI * 2 - Math.PI / 2;
+  return [CX + Math.cos(a) * 250, CY + Math.sin(a) * 118];
+});
+const DEALS = [[0, 2], [1, 3], [2, 4], [3, 5], [4, 0], [5, 1], [0, 1], [3, 4]];
+
+function Deal({ t, i, a, b }) {
+  const at = 0.14 + i * 0.045;
+  const [x1, y1] = SPOT[a], [x2, y2] = SPOT[b];
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  const d = `M${x1} ${y1} L${x2} ${y2}`;
+  const o = useTransform(t, [at, at + 0.08], [1, 0]);
+  const flash = useTransform(t, [at, at + 0.03, at + 0.12, at + 0.17], [0, 1, 1, 0]);
+  const pop = useTransform(t, [at, at + 0.05], [0.4, 1]);
+  return (
+    <g>
+      <motion.g style={{ opacity: o }}>
+        <path d={d} fill="none" stroke="#F2763A" strokeOpacity=".45" strokeWidth="1.8" strokeDasharray="4 5" />
+        <circle r="4" fill="#F2763A"><animateMotion dur={`${1.8 + (i % 3) * 0.4}s`} begin={`${i * 0.2}s`} repeatCount="indefinite" path={d} /></circle>
+      </motion.g>
+      <g transform={`translate(${mx} ${my})`}>
+        <motion.g style={{ opacity: flash, scale: pop }}>
+          <circle r="13" fill="#0E3B26" />
+          <path d="M-5 -5L5 5M5 -5L-5 5" stroke="#C8F07A" strokeWidth="2.6" strokeLinecap="round" />
+        </motion.g>
+      </g>
+    </g>
+  );
+}
+
+function Company({ t, i }) {
+  const [code, cur] = COMPANIES[i];
+  const [x0, y0] = SPOT[i];
+  const x = useTransform(t, [0.56, 0.76], [0, CX - x0]);
+  const y = useTransform(t, [0.56, 0.76], [0, CY - y0]);
+  const opacity = useTransform(t, [0.68, 0.77], [1, 0]);
+  const own = useTransform(t, [0.44, 0.5], [1, 0]);
+  const eur = useTransform(t, [0.5, 0.56], [0, 1]);
+  return (
+    <motion.g style={{ x, y, opacity }}>
+      <circle cx={x0} cy={y0} r="31" fill="#fff" stroke="#9BDB5E" strokeWidth="2.5" />
+      <text x={x0} y={y0 + 5} textAnchor="middle" fontSize="14.5" fontWeight="700" fill="#0F2A1E">{code}</text>
+      <circle cx={x0 + 25} cy={y0 - 23} r="13" fill="#0E3B26" />
+      <motion.text x={x0 + 25} y={y0 - 18} textAnchor="middle" fontSize="13" fontWeight="700" fill="#C8F07A" style={{ opacity: own }}>{cur}</motion.text>
+      <motion.text x={x0 + 25} y={y0 - 18} textAnchor="middle" fontSize="13" fontWeight="700" fill="#C8F07A" style={{ opacity: eur }}>€</motion.text>
+    </motion.g>
+  );
+}
+
+function StepKonso({ t, en }) {
+  const core = useTransform(t, [0.68, 0.82], [0.4, 1]);
+  const coreO = useTransform(t, [0.68, 0.76], [0, 1]);
+  const elim = useScrubNumber(useTransform(t, [0.14, 0.52], [0, 1]), 14);
+  const tag = useTransform(t, [0.53, 0.59], [1, 0]);
+  return (
+    <div className="h-full flex flex-col">
+      <PanelHead title="Konsolidator" tag={en ? "consolidation" : "consolidación"} />
+      <div className="relative flex-1 min-h-[220px]">
+        <svg viewBox="0 0 700 330" className="absolute inset-0 w-full h-full" aria-hidden="true">
+          <ellipse cx={CX} cy={CY} rx="250" ry="118" fill="none" stroke="#B9CDBF" strokeDasharray="3 7" className="nx-flow-line" />
+          {DEALS.map(([a, b], i) => <Deal key={i} t={t} i={i} a={a} b={b} />)}
+          {COMPANIES.map((c, i) => <Company key={c[0]} t={t} i={i} />)}
+        </svg>
+        <motion.div className="absolute left-1/2 top-1/2 w-[200px] -ml-[100px] -mt-[34px] text-center" style={{ opacity: tag }}>
+          <motion.div className="text-[34px] font-semibold tracking-[-0.04em] leading-none" style={{ color: "#0F2A1E" }}>{elim}</motion.div>
+          <div className="inline-block text-[11.5px] font-medium mt-1 rounded-full px-2 py-0.5" style={{ background: "#F1F6EC", color: "#3E5A4C" }}>{en ? "intercompany eliminations" : "eliminaciones intragrupo"}</div>
+        </motion.div>
+        <motion.div className="absolute left-1/2 top-1/2 -ml-[140px] -mt-[66px] nx-app-deep p-5 text-center w-[280px]" style={{ scale: core, opacity: coreO }}>
+          <div className="text-[13px] font-medium opacity-80">{en ? "Group, consolidated" : "Grupo consolidado"}</div>
+          <div className="text-[36px] font-medium tracking-[-0.04em] leading-tight" style={{ color: "#C8F07A" }}>{en ? "67.9" : "67,9"} M €</div>
+          <div className="text-[12.5px] mt-1 opacity-85">{en ? "6 companies · 14 eliminations" : "6 sociedades · 14 eliminaciones"}</div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+/* De principio a fin: el punto del logo recorre todas las etapas */
+function Chain({ items }) {
+  return (
+    <ol className="nx-chain mt-3 sm:mt-5 mx-auto flex flex-wrap lg:flex-nowrap items-center justify-center gap-x-2 gap-y-1.5 max-w-[900px]" style={{ "--n": items.length }}>
+      {items.map((x, i) => (
+        <li key={x} className="flex items-center gap-2 lg:flex-1 last:flex-none">
+          <span className="nx-chain-name text-[13px] sm:text-[15px] font-semibold whitespace-nowrap rounded-full px-2.5 py-1" style={{ "--i": i }}>{x}</span>
+          {i < items.length - 1 && <span className="hidden lg:block relative flex-1 h-[2px] rounded-full" style={{ background: "var(--nx-line-2)" }} aria-hidden="true"><i className="nx-chain-dot" style={{ "--i": i }} /></span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function StepReporting({ t, lang }) {
   // El dashboard real; el gráfico y los KPIs ya se animan solos al entrar
   const scale = useTransform(t, [0, 1], [0.98, 1]);
@@ -330,166 +426,20 @@ function StepText({ p, i, step, n }) {
           {step.k} · {i + 1}/{n}
         </span>
       </div>
-      <h2 className="nx-h2 mt-4 !text-[clamp(30px,3.8vw,52px)]">{step.title}</h2>
+      <h2 className="nx-h2 mt-4 !text-[clamp(30px,3.4vw,46px)]">{step.title}</h2>
       <p className="nx-lead mt-3 sm:mt-4 !text-[15px] sm:!text-[16.5px] !max-w-[46ch] line-clamp-3 lg:line-clamp-none">{step.desc}</p>
     </motion.div>
   );
 }
 
 /* Tarjeta de producto en la que se divide el marco */
-/* ---------- Tarjetas de la familia: cada una con su color y una mini vista viva ---------- */
-
-const ACCENT = {
-  "next-data": { c: "#9BDB5E", soft: "rgba(155,219,94,.14)", n: "01" },
-  "next-reporting": { c: "#34D399", soft: "rgba(52,211,153,.14)", n: "02" },
-  "atebiz-planning": { c: "#B794F6", soft: "rgba(183,148,246,.14)", n: "03" },
-  "next-management": { c: "#F2B53A", soft: "rgba(242,181,58,.14)", n: "04" },
-  "atebiz-ifrs": { c: "#8FA8FF", soft: "rgba(143,168,255,.14)", n: "05" },
-};
-
-function MiniData() {
-  const logos = ["microsoft", "supabase", "hubspot"];
-  return (
-    <div className="h-full grid grid-cols-[auto_1fr_auto] items-center gap-2 px-4">
-      <div className="grid gap-1.5">
-        {logos.map((l) => (
-          <span key={l} className="w-7 h-7 rounded-[8px] grid place-items-center bg-white" style={{ boxShadow: "0 0 0 1px rgba(15,42,30,.07)" }}>
-            <BrandLogo name={l} size={15} />
-          </span>
-        ))}
-      </div>
-      <svg viewBox="0 0 100 90" preserveAspectRatio="none" className="w-full h-[90px]" style={{ overflow: "visible" }} aria-hidden="true">
-        {[14, 45, 76].map((y, i) => {
-          const d = `M0 ${y} C50 ${y} 50 45 100 45`;
-          return (
-            <g key={y}>
-              <path d={d} fill="none" stroke="#9BDB5E" strokeOpacity=".35" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
-              <circle r="2.6" fill="#2F9E4F">
-                <animateMotion dur={`${1.4 + i * 0.25}s`} begin={`${i * 0.3}s`} repeatCount="indefinite" path={d} />
-              </circle>
-            </g>
-          );
-        })}
-      </svg>
-      <div className="grid gap-1 w-[74px]">
-        {[["Gold", "#C99A22", 88], ["Silver", "#7E8C99", 70], ["Bronze", "#C9773F", 100]].map(([l, c, w]) => (
-          <div key={l}>
-            <div className="text-[8.5px] font-semibold" style={{ color: c }}>{l}</div>
-            <div className="h-[5px] rounded-full overflow-hidden" style={{ background: "rgba(15,42,30,.07)" }}>
-              <i className="block h-full rounded-full relative overflow-hidden" style={{ width: `${w}%`, background: c }}>
-                <span className="absolute inset-0 nx-shimmer" />
-              </i>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function MiniReporting({ locale }) {
-  const d = "M0 62 C14 58 22 50 34 52 C48 54 56 38 70 36 C84 34 90 22 100 14";
-  return (
-    <div className="h-full flex flex-col justify-between px-4 py-3">
-      <div className="flex items-center justify-between">
-        <div>
-          <div className="text-[8.5px] font-mono uppercase tracking-[0.08em]" style={{ color: "#7D9186" }}>EBITDA · YTD</div>
-          <div className="text-[19px] font-medium tracking-[-0.03em]" style={{ color: "#0F2A1E" }}>
-            <LiveNumber start={11.2} step={[0.001, 0.004]} every={600} decimals={2} suffix=" M €" locale={locale} />
-          </div>
-        </div>
-        <span className="rounded-full px-2 py-1 text-[9.5px] font-semibold" style={{ background: "#E6F6DF", color: "#1E7A3A" }}>↗ +13 %</span>
-      </div>
-      <svg viewBox="0 0 100 70" preserveAspectRatio="none" className="w-full h-[54px]" style={{ overflow: "visible" }} aria-hidden="true">
-        <path d={`${d} L100 70 L0 70 Z`} fill="#34D399" opacity=".16" />
-        <path d={d} fill="none" stroke="#1E9E6A" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        <circle cx="100" cy="14" r="3" fill="#1E9E6A">
-          <animate attributeName="r" values="3;6;3" dur="1.8s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="1;.4;1" dur="1.8s" repeatCount="indefinite" />
-        </circle>
-      </svg>
-    </div>
-  );
-}
-
-function MiniPlanning({ en }) {
-  const budget = "M0 58 L100 22";
-  const actual = "M0 60 C12 56 20 50 30 49 C40 48 48 40 58 37";
-  const fc = "M58 37 C70 33 82 26 100 18";
-  return (
-    <div className="h-full flex flex-col justify-between px-4 py-3">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div className="text-[8.5px] font-mono uppercase tracking-[0.08em] whitespace-nowrap" style={{ color: "#7D9186" }}>{en ? "Forecast vs budget" : "Forecast vs ppto."}</div>
-          <div className="text-[19px] font-medium tracking-[-0.03em] whitespace-nowrap" style={{ color: "#0F2A1E" }}>{en ? "+4.2 %" : "+4,2 %"}</div>
-        </div>
-        <span className="rounded-full px-2 py-1 text-[9.5px] font-semibold whitespace-nowrap" style={{ background: "#EFE9FC", color: "#6B4FC4" }}>{en ? "Base · 2027" : "Base · 2027"}</span>
-      </div>
-      <svg viewBox="0 0 100 70" preserveAspectRatio="none" className="w-full h-[54px]" style={{ overflow: "visible" }} aria-hidden="true">
-        <path d={budget} fill="none" stroke="#9AA9A0" strokeWidth="1.4" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
-        <path d={actual} fill="none" stroke="#7C5CD6" strokeWidth="2.2" vectorEffect="non-scaling-stroke" />
-        <path d={fc} fill="none" stroke="#B794F6" strokeWidth="2" strokeDasharray="4 3" vectorEffect="non-scaling-stroke">
-          <animate attributeName="stroke-dashoffset" values="14;0" dur="1.2s" repeatCount="indefinite" />
-        </path>
-        <circle cx="58" cy="37" r="3" fill="#7C5CD6">
-          <animate attributeName="r" values="3;6;3" dur="1.8s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="1;.4;1" dur="1.8s" repeatCount="indefinite" />
-        </circle>
-      </svg>
-    </div>
-  );
-}
-
-function MiniManagement({ en }) {
-  const cols = en ? ["Lead", "Proposal", "Won"] : ["Lead", "Propuesta", "Ganado"];
-  return (
-    <div className="h-full grid grid-cols-3 gap-2 px-3 py-3">
-      {cols.map((c, i) => (
-        <div key={c} className="rounded-[10px] p-1.5 grid content-start gap-1.5" style={{ background: "rgba(255,255,255,.7)" }}>
-          <div className="text-[8.5px] font-semibold uppercase tracking-[0.06em]" style={{ color: "#7D9186" }}>{c}</div>
-          {[0, 1].slice(0, i === 2 ? 1 : 2).map((k) => (
-            <div key={k} className="rounded-[7px] bg-white p-1.5" style={{ boxShadow: "0 1px 3px rgba(15,42,30,.08)" }}>
-              <i className="block h-1.5 w-4/5 rounded-full" style={{ background: "#E4EDE6" }} />
-              <i className="block h-1.5 w-1/2 rounded-full mt-1" style={{ background: i === 2 ? "#F2B53A" : "#E4EDE6" }} />
-            </div>
-          ))}
-          {i === 1 && (
-            <div className="rounded-[7px] bg-white p-1.5 nx-mgmt-move" style={{ boxShadow: "0 6px 14px -6px rgba(242,181,58,.7)", outline: "1.5px solid #F2B53A" }}>
-              <i className="block h-1.5 w-3/4 rounded-full" style={{ background: "#F7D58A" }} />
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function MiniIfrs() {
-  const items = [["IFRS 15", 78], ["IFRS 16", 64], ["IFRS 18", 52]];
-  return (
-    <div className="h-full flex flex-col justify-center gap-2 px-4">
-      {items.map(([l, w], i) => (
-        <div key={l} className="flex items-center gap-2">
-          <span className="w-[54px] text-[10px] font-mono font-semibold" style={{ color: "#3B55B8" }}>{l}</span>
-          <div className="flex-1 h-[7px] rounded-full overflow-hidden" style={{ background: "rgba(15,42,30,.07)" }}>
-            <i className="block h-full rounded-full relative overflow-hidden" style={{ width: `${w}%`, background: "linear-gradient(90deg,#4D6FE0,#8FA8FF)" }}>
-              <span className="absolute inset-0 nx-shimmer" style={{ animationDelay: `${i * 0.4}s` }} />
-            </i>
-          </div>
-          <span className="w-4 h-4 rounded-full grid place-items-center nx-ping" style={{ background: "#E6F6DF", color: "#2F9E4F" }}><Check size={10} /></span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function ProductCard({ p, i, n, product, f, en, locale, desktop }) {
   const x = useTransform(p, [0.8, 0.9], [desktop ? `${((n - 1) / 2 - i) * 104}%` : "0%", "0%"]);
   const scale = useTransform(p, [0.8, 0.9], [0.7, 1]);
   const opacity = useTransform(p, [0.79, 0.84], [0, 1]);
   const web = PRODUCT_LINKS[product.key]?.web;
   const a = ACCENT[product.key];
-  const Mini = { "next-data": MiniData, "next-reporting": MiniReporting, "atebiz-planning": MiniPlanning, "next-management": MiniManagement, "atebiz-ifrs": MiniIfrs }[product.key] || MiniData;
+  const Mini = MINIS[product.key];
   return (
     <motion.article
       className="nx-family-card group relative flex flex-col min-w-0 rounded-[22px] overflow-hidden w-[80%] sm:w-[46%] lg:w-[31%] xl:w-auto shrink-0 snap-center"
@@ -562,18 +512,23 @@ export default function Journey() {
 
   // Alto de la ventana, para centrar el marco junto al texto
   const [vh, setVh] = useState(() => (typeof window !== "undefined" ? window.innerHeight : 900));
+  const [vw, setVw] = useState(() => (typeof window !== "undefined" ? window.innerWidth : 1440));
   useEffect(() => {
-    const on = () => setVh(window.innerHeight);
+    const on = () => {
+      setVh(window.innerHeight);
+      setVw(window.innerWidth);
+    };
     window.addEventListener("resize", on);
     return () => window.removeEventListener("resize", on);
   }, []);
   const frameHpx = desktop ? Math.min(600, vh * 0.66) : Math.min(420, vh * 0.52);
+  const side = vw < 1200 ? "22%" : vw < 1400 ? "24%" : "26%"; // que el marco nunca toque el borde
   const SS = 0.66; // escala del marco durante los pasos
   const centerY = vh / 2 - (frameHpx * SS) / 2 - 76;
 
   // Marco: trayectoria continua por toda la escena
   const pts = [0, 0.1, 0.16, S1, 0.9];
-  const frameX = useTransform(p, pts, desktop ? ["0%", "0%", "25%", "25%", "0%"] : ["0%", "0%", "0%", "0%", "0%"]);
+  const frameX = useTransform(p, pts, desktop ? ["0%", "0%", side, side, "0%"] : ["0%", "0%", "0%", "0%", "0%"]);
   const frameY = useTransform(p, pts, desktop ? [vh * 0.62, vh * 0.04, centerY, centerY, vh * 0.1] : [vh * 0.58, vh * 0.26, vh * 0.26, vh * 0.26, vh * 0.26]);
   const frameS = useTransform(p, pts, desktop ? [0.92, 1, SS, SS, 0.4] : [0.95, 1, 1, 1, 0.5]);
   const frameRX = useTransform(p, [0, 0.1], [reduce ? 0 : 26, 0]);
@@ -591,7 +546,8 @@ export default function Journey() {
   const t1 = useTransform(p, seg(1), [0, 1]);
   const t2 = useTransform(p, seg(2), [0, 1]);
   const t3 = useTransform(p, seg(3), [0, 1]);
-  const tl = [t0, t1, t2, t3];
+  const t4 = useTransform(p, seg(4), [0, 1]);
+  const tl = [t0, t1, t2, t3, t4];
 
   // Texto lateral
   const textO = useTransform(p, [0.1, 0.15, S1 - 0.02, S1 + 0.02], [0, 1, 1, 0]);
@@ -628,12 +584,19 @@ export default function Journey() {
         >
           <div className="nx-wrap text-center">
             <div className="nx-eyebrow justify-center mb-5">
-              <i className="w-2 h-2 rounded-full" style={{ background: "#D4F25F", boxShadow: "0 0 0 4px rgba(212,242,95,.16)" }} />
-              <b>{h.pill2}</b>
+              <i className="w-2 h-2 rounded-full shrink-0" style={{ background: "#D4F25F", boxShadow: "0 0 0 4px rgba(212,242,95,.16)" }} />
+              <b className="text-[clamp(12px,3.35vw,14px)] sm:text-[18px] !tracking-[0] sm:!tracking-[0.01em] whitespace-nowrap !font-semibold">{h.pill2}</b>
             </div>
             <h1 className="nx-h1 nx-hero-title mx-auto">
-              <span className="block">{h.title1}</span>
-              <span className="block nx-grad">{h.titleHighlight}</span>
+              <Words as="span" className="block" now delay={0.1} parts={[[h.title1]]} />
+              <motion.span
+                className="block nx-grad nx-grad-live"
+                initial={reduce ? false : { opacity: 0, y: "0.4em", skewX: -12 }}
+                animate={{ opacity: 1, y: 0, skewX: 0 }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.38 }}
+              >
+                {h.titleHighlight}
+              </motion.span>
             </h1>
             <p className="nx-lead nx-hero-lead mx-auto mt-5">{t.home.hero.short}</p>
             <form onSubmit={submit} className="nx-hero-form mt-8 mx-auto max-w-[620px] flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-[28px] sm:rounded-full p-2">
@@ -662,12 +625,12 @@ export default function Journey() {
           style={{ opacity: textO }}
         >
           <div className="nx-wrap w-full">
-            <div className="relative lg:w-[38%] h-[200px] lg:h-[340px]">
+            <div className="relative lg:w-[34%] h-[200px] lg:h-[340px]">
               {steps.map((s, i) => (
                 <StepText key={s.k} p={p} i={i} step={s} n={steps.length} />
               ))}
             </div>
-            <div className="hidden lg:block lg:w-[38%] mt-4 h-1 rounded-full overflow-hidden" style={{ background: "var(--nx-line)" }}>
+            <div className="hidden lg:block lg:w-[34%] mt-4 h-1 rounded-full overflow-hidden" style={{ background: "var(--nx-line)" }}>
               <motion.div className="h-full rounded-full" style={{ width: stepsBar, background: "var(--nx-btn)" }} />
             </div>
           </div>
@@ -698,17 +661,19 @@ export default function Journey() {
             </Wipe>
             <Wipe p={p} range={seg(0)}><Fit k={fk}><StepErp t={tl[0]} en={en} /></Fit></Wipe>
             <Wipe p={p} range={seg(1)}><Fit k={fk}><StepData t={tl[1]} en={en} locale={locale} /></Fit></Wipe>
-            <Wipe p={p} range={seg(2)}><Fit k={desktop ? 1 : 2.1}><StepReporting t={tl[2]} lang={lang} /></Fit></Wipe>
-            <Wipe p={p} range={seg(3)} last><Fit k={fk}><StepBoard t={tl[3]} en={en} /></Fit></Wipe>
+            <Wipe p={p} range={seg(2)}><Fit k={desktop ? fk : 1.5}><StepKonso t={tl[2]} en={en} /></Fit></Wipe>
+            <Wipe p={p} range={seg(3)}><Fit k={desktop ? 1 : 2.1}><StepReporting t={tl[3]} lang={lang} /></Fit></Wipe>
+            <Wipe p={p} range={seg(4)} last><Fit k={fk}><StepBoard t={tl[4]} en={en} /></Fit></Wipe>
           </motion.div>
         </div>
 
         {/* El marco se divide en los tres productos */}
-        <motion.div className="absolute inset-0 z-30 flex flex-col justify-center pt-[72px] lg:pt-0 pointer-events-none" style={{ opacity: famO, y: famY }}>
+        <motion.div className="absolute inset-0 z-30 flex flex-col justify-center pt-[72px] pointer-events-none nx-fam" style={{ opacity: famO, y: famY }}>
           <div className="nx-wrap w-full" style={{ pointerEvents: famLive ? "auto" : "none" }} aria-hidden={!famLive}>
-            <div className="text-center mb-4 sm:mb-8">
+            <div className="text-center mb-4 sm:mb-8 nx-fam-head">
               <div className="nx-eyebrow justify-center"><b>{t.home.family.tag}</b></div>
-              <h2 className="nx-h2 mt-3 mx-auto !text-[clamp(26px,4vw,52px)]">{t.home.family.title}</h2>
+              <h2 className="nx-h2 mt-3 mx-auto !text-[clamp(26px,3.5vw,46px)]">{t.home.family.title}</h2>
+              <Chain items={t.home.family.chain} />
             </div>
             <div className="flex xl:grid xl:grid-cols-5 gap-3 sm:gap-4 overflow-x-auto xl:overflow-visible snap-x snap-mandatory -mx-4 px-4 xl:mx-0 xl:px-0 pb-2 xl:pb-0 [scrollbar-width:none]">
               {products.map((pr, i) => (

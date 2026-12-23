@@ -151,7 +151,7 @@ export default function Navbar() {
   ];
 
   const linkClass = ({ isActive }) =>
-    `nx-focus relative text-[13.5px] font-medium px-3.5 py-1.5 rounded-full transition-colors ${isActive ? "" : "hover:text-[var(--nx-fg)]"}`;
+    `nx-focus relative text-[13.5px] font-medium px-2.5 xl:px-3.5 py-1.5 rounded-full transition-colors ${isActive ? "" : "hover:text-[var(--nx-fg)]"}`;
   const linkStyle = ({ isActive }) => (isActive ? { color: "var(--nx-fg)", background: "var(--nx-line-2)" } : { color: "var(--nx-fg-2)" });
 
   return (
@@ -170,7 +170,7 @@ export default function Navbar() {
             <Wordmark />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-0.5 absolute left-1/2 -translate-x-1/2 nx-glass rounded-full p-1" aria-label="Principal">
+          <nav className="hidden lg:flex items-center gap-0.5 ml-auto nx-glass rounded-full p-1" aria-label="Principal">
             {links.map((l) => (
               <NavLink key={l.to} to={l.to} className={linkClass} style={linkStyle}>
                 {l.label}
@@ -178,7 +178,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 ml-auto">
+          <div className="flex items-center gap-2 ml-auto lg:ml-0">
             <div className="hidden md:block"><LangSwitch /></div>
             <ThemeButton />
             <div className="hidden sm:block"><SignInMenu /></div>

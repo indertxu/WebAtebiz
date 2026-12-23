@@ -1,12 +1,11 @@
 import React from "react";
-import { ArrowUpRight, Brain, Clock, FileBarChart, LayoutTemplate, Sparkles, Zap } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { PRODUCT_LINKS } from "@/lib/i18n-translations";
-import { SectionHead } from "./ui";
+import HelpArt from "./HelpArt";
+import { Words } from "./kinetic";
 import { Reveal, Stagger, StaggerItem } from "./fx";
 import VelocityStage from "./VelocityStage";
-
-const HELP_ICONS = [FileBarChart, LayoutTemplate, Brain, Sparkles, Clock, Zap];
 
 export default function Velocity() {
   const { t } = useI18n();
@@ -18,26 +17,17 @@ export default function Velocity() {
 
       <section className="py-14 lg:py-20">
         <div className="nx-wrap">
-          <SectionHead
-            tag={v.ayudaTag}
-            title={
-              <>
-                {v.ayudaTitle1} <span className="nx-grad">{v.ayudaHighlight}</span> {v.ayudaTitle2}
-              </>
-            }
-            desc={v.ayudaDesc}
-          />
-          <Stagger className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {v.helps.map((h, i) => {
-              const Icon = HELP_ICONS[i];
-              return (
-                <StaggerItem key={h.title} className="nx-card p-6 transition-transform hover:-translate-y-1">
-                  <div className="nx-icon"><Icon size={19} /></div>
-                  <h3 className="font-bold text-[17.5px] tracking-tight mt-4" style={{ color: "var(--nx-fg)" }}>{h.title}</h3>
-                  <p className="nx-body text-[15px] mt-1.5">{h.desc}</p>
-                </StaggerItem>
-              );
-            })}
+          <div className="nx-eyebrow"><b>{v.ayudaTag}</b></div>
+          <Words className="nx-h2 mt-4 max-w-[20ch]" parts={[[v.ayudaTitle1], [v.ayudaHighlight, true], [v.ayudaTitle2]]} />
+          <p className="nx-lead mt-5">{v.ayudaDesc}</p>
+          <Stagger className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10">
+            {v.helps.map((h, i) => (
+              <StaggerItem key={h.title} className="group">
+                <div className="rounded-[22px] px-4 py-6 transition-transform duration-500 group-hover:-translate-y-1" style={{ background: "var(--nx-card)" }}><HelpArt i={i} /></div>
+                <h3 className="font-semibold text-[20px] tracking-[-0.025em] mt-4" style={{ color: "var(--nx-fg)" }}>{h.title}</h3>
+                <p className="nx-body text-[15px] mt-1.5">{h.desc}</p>
+              </StaggerItem>
+            ))}
           </Stagger>
         </div>
       </section>

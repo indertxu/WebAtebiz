@@ -853,7 +853,7 @@ html, body { overflow-x: clip; }
   --nx-line: rgba(0, 0, 0, 0.09);
   --nx-line-2: rgba(0, 0, 0, 0.16);
   --nx-grid: rgba(10, 53, 39, 0.045);
-  --nx-nav: rgba(255, 255, 255, 0.8);
+  --nx-nav: rgba(255, 255, 255, 0.95);
   --nx-ghost: rgba(0, 0, 0, 0.03);
   --nx-pill-bg: rgba(10, 53, 39, 0.08);
   --nx-pill-fg: #0A3527;
@@ -885,7 +885,7 @@ html, body { overflow-x: clip; }
   --nx-line: rgba(255, 255, 255, 0.09);
   --nx-line-2: rgba(255, 255, 255, 0.16);
   --nx-grid: rgba(255, 255, 255, 0.035);
-  --nx-nav: rgba(12, 12, 12, 0.74);
+  --nx-nav: rgba(12, 12, 12, 0.9);
   --nx-ghost: rgba(255, 255, 255, 0.04);
   --nx-pill-bg: rgba(212, 242, 95, 0.1);
   --nx-pill-fg: #D4F25F;
@@ -932,4 +932,153 @@ body { font-family: var(--font-body); }
 .nx-hero-title { font-size: clamp(40px, 11.5vw, 60px); }
 @media (min-width: 640px) {
   .nx-hero-title { font-size: min(118px, calc((min(100vw, 1240px) - 48px) / 7.4)); }
+}
+
+
+/* ==================================================================
+   MOVIMIENTO DE MARCA (diciembre 2026)
+   ================================================================== */
+
+/* Texto con degradado: el fondo se pinta solo dentro de la caja, así que la caja
+   tiene que abarcar los rabos de g, j, p, q, y y el final inclinado de la palabra.
+   El margen negativo devuelve el espacio y la línea no se mueve. */
+.nx-grad {
+  padding: 0.14em 0.08em 0.28em 0.05em;
+  margin: -0.14em -0.08em -0.28em -0.05em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.nx-hero-title .nx-grad { padding: 0.14em 0.08em 0.28em; margin: -0.14em -0.08em -0.28em; }
+.nx-grad-live { background-size: 220% 100%; animation: nx-grad-pan 7s ease-in-out infinite alternate; }
+@keyframes nx-grad-pan { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+.nx-h1 { line-height: 1.02; }
+.nx-h2 { line-height: 1.06; }
+.nx-clip-x { overflow-x: clip; }
+
+/* Bloques de color a sangre */
+.nx-field { --nx-fg: #FFFFFF; --nx-fg-2: #D5E0DA; --nx-fg-3: #A9BDB3; --nx-pill-fg: #D4F25F; --nx-line: rgba(255,255,255,.14); --nx-line-2: rgba(255,255,255,.24); color: #fff; }
+.nx-field-bosque { background: #0A3527; }
+.nx-field-black { background: #000; }
+.dark .nx-field-black { background: #0B0B0B; }
+.nx-field + footer { margin-top: 0; }
+
+/* Hojas de papel de "Los pasos que desaparecen" */
+.nx-sheet { background: #fff; color: #000; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 22px 44px -26px rgba(0,0,0,.45); overflow: hidden; }
+.nx-sheet-cells { height: 34%; background-image: linear-gradient(#E3E6DF 1px, transparent 1px), linear-gradient(90deg, #E3E6DF 1px, transparent 1px); background-size: 100% 22px, 72px 100%; }
+.nx-app-fill { background: radial-gradient(70% 60% at 12% 0%, rgba(200,240,122,.55), transparent 60%), radial-gradient(60% 50% at 100% 100%, rgba(167,225,190,.45), transparent 60%), linear-gradient(180deg,#F6F9F2,#EDF3E9); }
+
+/* Conectores: ondas del centro */
+.nx-hub-ring { position: absolute; inset: 0; border-radius: 24%; border: 2px solid #D4F25F; animation: nx-hub 2.6s ease-out infinite; }
+@keyframes nx-hub { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.75); opacity: 0; } }
+
+/* Métricas */
+.nx-tile { --ins: #0C875F; --ins-bg: #F1F3EE; }
+.nx-tile-black { background: #000; color: #fff; --ins: #D4F25F; --ins-bg: #000; }
+.dark .nx-tile-black { background: #141414; --ins-bg: #141414; }
+.nx-tile-light { background: #EEF1EA; color: #000; --ins: #0C875F; --ins-bg: #EEF1EA; }
+.nx-tile-lima { background: #D4F25F; color: #000; --ins: #0A3527; --ins-bg: #D4F25F; }
+.nx-tile-bosque { background: #0A3527; color: #fff; --ins: #D4F25F; --ins-bg: #0A3527; }
+.nx-ins-page { --ins: var(--nx-accent); --ins-bg: var(--nx-bg); }
+
+/* Manifiesto */
+.nx-pillart { border-radius: 999px; background: #1C1F1C; font-size: 16px; overflow: hidden; }
+.dark .nx-pillart { background: #1D211D; }
+[data-live="0"] .nx-pillart * { animation-play-state: paused !important; }
+.nx-cells i { border-radius: 3px; background: #6E766F; animation: nx-cell 5s ease-in-out infinite; }
+.nx-cells i.is-keep { background: #D4F25F; animation: none; }
+@keyframes nx-cell { 0%, 12% { opacity: 1; transform: none; } 30%, 78% { opacity: 0; transform: scale(.2) skewX(-12deg); } 92%, 100% { opacity: 1; transform: none; } }
+.nx-think { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nx-think 4.4s cubic-bezier(.6,0,.2,1) infinite; }
+@keyframes nx-think { 0%, 12% { stroke-dashoffset: 1; opacity: 1; } 52%, 84% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.nx-glide-track { display: block; animation: nx-glide 3.4s cubic-bezier(.65,0,.35,1) infinite alternate; }
+.nx-glide-track { container-type: size; }
+.nx-glide { position: absolute; top: 50%; left: 8px; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%; background: #D4F25F; box-shadow: -14px 0 24px -4px rgba(212,242,95,.5), 14px 0 24px -4px rgba(212,242,95,.5); animation: nx-glide 2.8s cubic-bezier(.65,0,.35,1) infinite alternate; }
+.nx-glide-track { animation: none; }
+@keyframes nx-glide { from { transform: translateX(0); } to { transform: translateX(calc(100cqw - 34px)); } }
+@media (max-width: 640px) { .nx-glide { width: 22px; height: 22px; margin-top: -11px; } }
+
+/* Mapa */
+.nx-city-ping { transform-box: fill-box; transform-origin: center; animation: nx-hub 2.2s ease-out infinite; }
+
+/* Miniaturas de Velocidad */
+.ha-day { animation: ha-day 4.6s ease-in-out infinite both; }
+@keyframes ha-day { 0% { opacity: 0; } 8%, 84% { opacity: 1; } 94%, 100% { opacity: 0; } }
+.ha-slide { transform-box: fill-box; transform-origin: 50% 100%; animation: ha-slide 5.4s cubic-bezier(.5,0,.2,1) infinite; }
+.ha-slide-0 { --r: 0deg; --x: 0px; } .ha-slide-1 { --r: 11deg; --x: 34px; } .ha-slide-2 { --r: -11deg; --x: -34px; }
+@keyframes ha-slide { 0%, 10% { transform: none; } 34%, 78% { transform: translateX(var(--x)) rotate(var(--r)); } 100% { transform: none; } }
+.ha-draw { stroke-dasharray: 1; animation: ha-draw 4.8s ease-in-out infinite both; }
+@keyframes ha-draw { 0% { stroke-dashoffset: 1; } 45%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.ha-pop { transform-box: fill-box; transform-origin: center; animation: ha-pop 4.8s cubic-bezier(.3,1.5,.5,1) infinite both; }
+@keyframes ha-pop { 0%, 40% { transform: scale(0); opacity: 0; } 50%, 90% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.ha-ring { transform-box: fill-box; transform-origin: center; animation: ha-ring 4.8s ease-out infinite both; }
+@keyframes ha-ring { 0%, 48% { transform: scale(1); opacity: 0; } 50% { opacity: .8; } 74%, 100% { transform: scale(3); opacity: 0; } }
+.ha-tick { transform-box: fill-box; transform-origin: center; animation: ha-tick 5s cubic-bezier(.3,1.5,.5,1) infinite both; }
+@keyframes ha-tick { 0% { transform: scale(0); } 9%, 76% { transform: scale(1); opacity: 1; } 84%, 100% { transform: scale(1); opacity: 0; } }
+.ha-shrink, .ha-grow { transform-box: fill-box; transform-origin: left; }
+.ha-shrink { animation: ha-shrink 5s cubic-bezier(.6,0,.2,1) infinite alternate; }
+.ha-grow { animation: ha-grow 5s cubic-bezier(.6,0,.2,1) infinite alternate; }
+@keyframes ha-shrink { 0%, 15% { transform: scaleX(1); } 70%, 100% { transform: scaleX(.16); } }
+@keyframes ha-grow { 0%, 15% { transform: scaleX(.14); } 70%, 100% { transform: scaleX(1); } }
+.ha-ask { animation: ha-ask 4s ease infinite both; }
+@keyframes ha-ask { 0% { opacity: 0; transform: translateY(10px); } 10%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.ha-ans { transform-box: fill-box; transform-origin: 100% 0; animation: ha-ans 4s cubic-bezier(.3,1.4,.5,1) infinite both; }
+@keyframes ha-ans { 0%, 22% { opacity: 0; transform: scale(.5); } 34%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* Valores de Empresa */
+.va-dash { stroke-dasharray: .34 1; animation: va-dash 1.8s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes va-dash { from { stroke-dashoffset: .34; } to { stroke-dashoffset: -1; } }
+.va-sort { animation: va-sort 5s cubic-bezier(.6,0,.2,1) infinite alternate both; }
+@keyframes va-sort { 0%, 18% { transform: translate(var(--dx), var(--dy)); } 62%, 100% { transform: none; } }
+.va-left { animation: va-left 4s cubic-bezier(.5,0,.2,1) infinite alternate; }
+.va-right { animation: va-right 4s cubic-bezier(.5,0,.2,1) infinite alternate; }
+@keyframes va-left { 0%, 15% { transform: translateX(-34px); } 55%, 100% { transform: none; } }
+@keyframes va-right { 0%, 15% { transform: translateX(34px); } 55%, 100% { transform: none; } }
+.va-pin { stroke-dasharray: 1; animation: va-pin 4s ease-in-out infinite alternate; }
+@keyframes va-pin { 0%, 50% { stroke-dashoffset: 1; opacity: 0; } 55% { opacity: 1; } 75%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+.va-shackle { animation: va-shackle 3s cubic-bezier(.5,1.6,.5,1) infinite alternate; }
+@keyframes va-shackle { 0%, 25% { transform: translateY(-16px); } 55%, 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-grad-live, .nx-hub-ring, .nx-cells i, .nx-think, .nx-glide, .nx-city-ping, [class*="ha-"], [class*="va-"] { animation: none !important; }
+  .nx-think, .ha-draw, .va-pin { stroke-dashoffset: 0; }
+  .nx-cells i:not(.is-keep) { opacity: .15; }
+  .nx-hub-ring, .ha-ring { opacity: 0; }
+}
+
+/* Sitio para la barra flotante al pie de cada escena de la home */
+@media (min-width: 1024px) { .nx-scene { padding-top: 88px; padding-bottom: 84px; } }
+
+/* Fichas de producto: el dato recorre los pasos uno detrás de otro */
+.nx-step-dot { position: absolute; top: 50%; left: 0; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; box-shadow: 0 0 0 2px var(--nx-card); opacity: 0; animation: nx-step-dot 4s linear infinite; }
+@keyframes nx-step-dot { 0% { left: 0; opacity: 0; } 3% { opacity: 1; } 22% { left: calc(100% - 12px); opacity: 1; } 25%, 100% { left: calc(100% - 12px); opacity: 0; } }
+.nx-step-on { animation: nx-step-on 4s ease-out infinite; }
+@keyframes nx-step-on { 0% { transform: scale(1); } 4% { transform: scale(1.22); } 12%, 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .nx-step-dot, .nx-step-on { animation: none; } }
+
+/* La barra flotante solo sale cuando hay sitio para no tapar nada */
+.nx-dock { display: none; }
+@media (min-width: 1200px) and (min-height: 800px) { .nx-dock { display: block; } }
+@media (min-width: 1024px) and (max-height: 799px) {
+  .nx-scene { padding-bottom: 40px; }
+  .nx-fam-head { margin-bottom: 14px; }
+  .nx-fam-head .nx-h2 { margin-top: 4px; font-size: 38px !important; }
+  .nx-fam .nx-family-mini { height: 92px; }
+  .nx-fam .nx-family-card .nx-body { display: none; }
+}
+
+/* De principio a fin: recorrido por las seis etapas */
+.nx-chain-name { color: var(--nx-fg); animation: nx-chain-on calc(var(--n) * 1s) linear infinite; animation-delay: calc(var(--i) * 1s); }
+@keyframes nx-chain-on { 0%, 12% { background: #D4F25F; color: #000; } 20%, 100% { background: transparent; color: var(--nx-fg); } }
+.nx-chain-dot { position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #D4F25F; box-shadow: 0 0 0 1.5px #0A3527; opacity: 0; animation: nx-chain-dot calc(var(--n) * 1s) linear infinite; animation-delay: calc(var(--i) * 1s); }
+@keyframes nx-chain-dot { 0%, 5% { left: 0; opacity: 0; } 6% { left: 0; opacity: 1; } 16% { left: calc(100% - 10px); opacity: 1; } 16.6%, 100% { left: calc(100% - 10px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nx-chain-name, .nx-chain-dot { animation: none; } }
+@media (min-width: 1024px) and (max-height: 799px) { .nx-fam-head .nx-h2 { font-size: 34px !important; } .nx-fam-head .nx-chain { margin-top: 8px; } }
+
+/* En pantallas bajas el titular del hero encoge para que el email nunca pise la pantalla de la app */
+@media (min-width: 1024px) {
+  .nx-hero-title { font-size: clamp(60px, calc((62vh - 285px) / 2.04), min(118px, calc((min(100vw, 1240px) - 48px) / 7.4))); }
+}
+@media (max-width: 639px) and (max-height: 800px) {
+  .nx-hero-title { font-size: 38px; }
+  .nx-hero-lead { font-size: 14.5px; line-height: 1.5; margin-top: 12px; }
+  .nx-hero-form { margin-top: 16px; }
 }
