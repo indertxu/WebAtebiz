@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
@@ -16,14 +16,22 @@ import { Fit, ScrubText, Wipe, scrollStageTo, useActiveIndex, useMedia, useStage
     0.12–1.00  la pantalla se convierte en cada producto, con su texto al lado
 */
 const A = 0.12;
-const N = 4;
+const N = 5;
 const SEG = (1 - A) / N;
 const seg = (i) => [A + i * SEG, A + (i + 1) * SEG];
 
 function Switcher({ products, active, onPick, p }) {
   const bar = useTransform(p, [A, 1], ["0%", "100%"]);
+  const strip = useRef(null);
+  useEffect(() => {
+    const el = strip.current;
+    const btn = el?.querySelectorAll("button")[active];
+    if (!el || !btn || el.scrollWidth <= el.clientWidth) return;
+    el.scrollTo({ left: btn.offsetLeft - (el.clientWidth - btn.offsetWidth) / 2, behavior: "smooth" });
+  }, [active]);
   return (
     <div className="pointer-events-auto">
+      <div ref={strip} className="relative max-w-full overflow-x-auto [scrollbar-width:none] -mx-4 px-4 sm:mx-0 sm:px-0">
       <div className="inline-flex gap-1 p-1 rounded-full nx-glass" role="tablist">
         {products.map((pr, i) => (
           <button
@@ -32,7 +40,7 @@ function Switcher({ products, active, onPick, p }) {
             role="tab"
             aria-selected={active === i}
             onClick={() => onPick(i)}
-            className="relative nx-focus rounded-full px-3 sm:px-3.5 py-1.5 text-[12.5px] sm:text-[13px] font-semibold transition-colors"
+            className="relative nx-focus rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12.5px] sm:text-[13px] whitespace-nowrap font-semibold transition-colors"
             style={{ color: active === i ? "var(--nx-btn-fg)" : "var(--nx-fg-2)" }}
           >
             {active === i && <motion.span layoutId="tour-pill" className="absolute inset-0 rounded-full" style={{ background: "var(--nx-btn)" }} transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
@@ -40,6 +48,7 @@ function Switcher({ products, active, onPick, p }) {
             <span className="relative hidden sm:inline">{pr.name}</span>
           </button>
         ))}
+      </div>
       </div>
       <div className="hidden lg:block mt-4 h-1 w-[min(320px,80%)] rounded-full overflow-hidden" style={{ background: "var(--nx-line)" }}>
         <motion.div className="h-full rounded-full" style={{ width: bar, background: "var(--nx-btn)" }} />
@@ -115,7 +124,7 @@ export default function ProductTour() {
   const fy = useTransform(p, pts, desktop ? ["56vh", "12vh", "12vh"] : ["62vh", "49vh", "49vh"]);
   const fs = useTransform(p, pts, [0.94, 1, 1]);
   const frx = useTransform(p, [0, 0.1], [reduce ? 0 : 24, 0]);
-  const wob = useTransform(p, [A, A + SEG / 2, A + SEG * 1.5, A + SEG * 2.5, 1], desktop && !reduce ? [0, -6, 6, -6, 0] : [0, 0, 0, 0, 0]);
+  const wob = useTransform(p, [A, A + SEG / 2, A + SEG * 1.5, A + SEG * 2.5, A + SEG * 3.5, 1], desktop && !reduce ? [0, -6, 6, -6, 6, 0] : [0, 0, 0, 0, 0, 0]);
 
   const frameW = desktop ? "min(780px, 54vw)" : "92vw";
   const frameH = desktop ? "min(500px, 60vh)" : "min(300px, 34vh)";
@@ -124,7 +133,7 @@ export default function ProductTour() {
   const pick = (i) => scrollStageTo(ref.current, seg(i)[0] + SEG * 0.5);
 
   return (
-    <section ref={ref} className="relative -mt-[76px]" style={{ height: "520vh" }} aria-label={pp.tag}>
+    <section ref={ref} className="relative -mt-[76px]" style={{ height: "620vh" }} aria-label={pp.tag}>
       <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: "var(--nx-bg)" }}>
         <motion.div className="absolute inset-0 nx-hero-mask" style={{ opacity: 0.5 }} aria-hidden="true">
           <DataField />

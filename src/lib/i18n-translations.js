@@ -12,6 +12,7 @@ import { HOME } from "./i18n-home";
 export const PRODUCT_LINKS = {
   "next-reporting": { web: "https://nextreporting.atebiz.com/", app: "https://nextreport.atebiz.com/" },
   "next-data": { web: "https://nextdata.atebiz.com/", app: "https://nextdwh.atebiz.com/next" },
+  "atebiz-planning": { web: null },
   "next-management": { web: null },
   "atebiz-ifrs": { web: null },
 };
@@ -42,6 +43,18 @@ const esProducts = [
       "Toma los datos ya preparados, los cuadra, los pasa a la divisa del grupo y los convierte en informes, KPIs y presentaciones para dirección, financieros y operativos. Sin un Excel de por medio.",
     features: ["Del consolidado al asiento", "Tipos de cambio del BCE, solos", "Presentaciones listas para el consejo"],
     cta: "Ver Atebiz Reporting",
+  },
+  {
+    key: "atebiz-planning",
+    name: "Atebiz Planning",
+    status: "Demo bajo petición",
+    category: "Planificación financiera · FP&A",
+    audience: "Dirección financiera, control de gestión y FP&A",
+    headline: "Presupuesto, forecast y escenarios sobre el dato real.",
+    desc:
+      "Construye el presupuesto y el forecast del grupo sobre los datos reales de Atebiz Data, por sociedad, departamento y proyecto. Compara escenarios y sigue cada desviación mes a mes, sin consolidar hojas de cálculo.",
+    features: ["Presupuesto y forecast rolling por sociedad", "Escenarios y modelos por drivers", "Real contra presupuesto, cada mes"],
+    cta: "Pide una demo",
   },
   {
     key: "next-management",
@@ -111,13 +124,13 @@ const es = {
   },
   ecosystem: {
     tag: "La familia Atebiz",
-    title: "Cuatro productos. Una misma forma de trabajar.",
+    title: "Cinco productos. Una misma forma de trabajar.",
     desc:
-      "Cada producto resuelve una parte del ciclo del dato: gestionar los datos financieros y operativos, analizarlos y reportarlos, llevar la operación de las firmas que venden horas y cumplir las normas IFRS. Todos comparten diseño, seguridad y equipo.",
+      "Cada producto resuelve una parte del ciclo del dato: gestionar los datos financieros y operativos, analizarlos y reportarlos, planificar el negocio, llevar la operación de las firmas que venden horas y cumplir las normas IFRS. Todos comparten diseño, seguridad y equipo.",
     products: esProducts,
     flowTitle: "Cómo encajan",
     flow:
-      "Atebiz Data conecta tus ERPs y sistemas operativos y prepara los datos. Atebiz Reporting los analiza y los reporta para dirección. Atebiz Management lleva la operación de las firmas de servicios, del primer contacto a la factura. Atebiz IFRS calcula IFRS 15, 16 y 18.",
+      "Atebiz Data conecta tus ERPs y sistemas operativos y prepara los datos. Atebiz Reporting los analiza y los reporta para dirección. Atebiz Planning hace el presupuesto y el forecast sobre ese mismo dato. Atebiz Management lleva la operación de las firmas de servicios, del primer contacto a la factura. Atebiz IFRS calcula IFRS 15, 16 y 18.",
     verDetalle: "Ver en detalle",
     paraQuien: "Para",
   },
@@ -147,9 +160,9 @@ const es = {
     p1:
       "Atebiz nació en Valencia de una convicción simple: los datos de una empresa, financieros y operativos, no deberían estar dispersos ni ser opacos. Desde aquellos primeros días hemos crecido hasta establecer nuestras oficinas principales en Madrid, donde hoy coordinamos operaciones a nivel internacional.",
     p3:
-      "No somos un único producto: somos una compañía de gestión de datos que desarrolla la familia Atebiz (datos, reporting y gestión) bajo la misma marca, el mismo diseño y la misma exigencia.",
+      "No somos un único producto: somos una compañía de gestión de datos que desarrolla la familia Atebiz (datos, reporting, planificación, gestión e IFRS) bajo la misma marca, el mismo diseño y la misma exigencia.",
     ofrecemosDesc:
-      "Atebiz gestiona los datos financieros y operativos de tu empresa para que tu equipo pueda analizarlos y reportarlos. Cuatro productos: datos, reporting, gestión e IFRS, con la misma filosofía de velocidad y claridad.",
+      "Atebiz gestiona los datos financieros y operativos de tu empresa para que tu equipo pueda analizarlos y reportarlos. Cinco productos: datos, reporting, planificación, gestión e IFRS, con la misma filosofía de velocidad y claridad.",
     highlights: [
       LEGACY.es.about.highlights[0],
       LEGACY.es.about.highlights[1],
@@ -165,9 +178,9 @@ const es = {
   productsPage: {
     tag: "Productos",
     title: "La familia Atebiz,",
-    rotate: ["por dentro.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Management.", "Atebiz IFRS."],
+    rotate: ["por dentro.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Planning.", "Atebiz Management.", "Atebiz IFRS."],
     desc:
-      "Gestión de datos financieros y operativos, análisis y reporting, operación y normas IFRS. Cuatro productos con el mismo diseño, la misma seguridad y el mismo equipo detrás.",
+      "Gestión de datos financieros y operativos, análisis y reporting, planificación (FP&A), operación y normas IFRS. Cinco productos con el mismo diseño, la misma seguridad y el mismo equipo detrás.",
     jump: "Ir a",
     demo: "Pide una demo",
     web: "Ver la web del producto",
@@ -242,6 +255,26 @@ const es = {
         chipsMore: ["Calendario de Outlook", "Correo de Outlook", "Teams", "LinkedIn", "Excel y CSV", "IA"],
         plans: "Sustituye el mosaico habitual de CRM, hojas de cálculo para horas y facturación, buzón compartido y calendario.",
       },
+      "atebiz-planning": {
+        problem:
+          "El presupuesto se monta en decenas de hojas de cálculo que van y vienen por correo. Cuando por fin cuadra, el real ya ha cambiado, y cada revisión del forecast vuelve a empezar de cero.",
+        blocksTitle: "Del plan al real, en un mismo sitio",
+        flow: [
+          { title: "Presupuesto · Por sociedad y responsable", desc: "Cada responsable introduce su parte por departamento, proyecto o cuenta, con su flujo de aprobación. El grupo se consolida solo, en su divisa." },
+          { title: "Forecast · Siempre al día", desc: "Un forecast rolling que parte del último mes cerrado: los meses que pasan se sustituyen por el real y los que quedan se reestiman." },
+          { title: "Escenarios · Qué pasa si", desc: "Modelos por drivers (precio, volumen, plantilla, tipo de cambio) para comparar el escenario base, el optimista y el pesimista en segundos." },
+        ],
+        listTitle: "Lo que incluye",
+        list: [
+          "Real contra presupuesto y forecast, por sociedad, cuenta y dimensión.",
+          "Cuenta de resultados, balance y tesorería proyectados y enlazados.",
+          "Versiones del presupuesto con historial: quién cambió qué y cuándo.",
+          "Comentarios de las desviaciones listos para el comité de dirección.",
+        ],
+        chipsTitle: "Planifica",
+        chips: ["Presupuesto", "Forecast rolling", "Escenarios", "Plantilla", "Tesorería"],
+        plans: "Se alimenta del real de Atebiz Data y entrega el presupuesto y el forecast a Atebiz Reporting.",
+      },
       "atebiz-ifrs": {
         problem:
           "Cada contrato de venta y cada arrendamiento se calcula hoy en hojas de cálculo que solo entiende quien las hizo. Al cierre hay que rehacerlas, cuadrarlas con contabilidad y explicárselas al auditor. Y con la IFRS 18, obligatoria desde 2027, cambia además cómo se presenta la cuenta de resultados.",
@@ -273,6 +306,7 @@ const es = {
         links: [
           { label: "Atebiz Data", to: "/productos#next-data" },
           { label: "Atebiz Reporting", to: "/productos#next-reporting" },
+          { label: "Atebiz Planning", to: "/productos#atebiz-planning" },
           { label: "Atebiz Management", to: "/productos#next-management" },
           { label: "Atebiz IFRS", to: "/productos#atebiz-ifrs" },
           { label: "Velocidad", to: "/velocidad" },
@@ -317,6 +351,18 @@ const enProducts = [
       "It takes the prepared data, balances it, converts it to the group currency and turns it into reports, KPIs and management presentations, financial and operational. No spreadsheet in between.",
     features: ["From consolidated figure to journal entry", "ECB exchange rates, automatically", "Board-ready presentations"],
     cta: "See Atebiz Reporting",
+  },
+  {
+    key: "atebiz-planning",
+    name: "Atebiz Planning",
+    status: "Demo on request",
+    category: "Financial planning · FP&A",
+    audience: "Finance leaders, management control and FP&A",
+    headline: "Budget, forecast and scenarios on real data.",
+    desc:
+      "Build the group's budget and forecast on the actuals from Atebiz Data, by company, department and project. Compare scenarios and track every variance month by month, without consolidating spreadsheets.",
+    features: ["Budget and rolling forecast by company", "Scenarios and driver-based models", "Actual vs budget, every month"],
+    cta: "Book a demo",
   },
   {
     key: "next-management",
@@ -386,13 +432,13 @@ const en = {
   },
   ecosystem: {
     tag: "The Atebiz family",
-    title: "Four products. One way of working.",
+    title: "Five products. One way of working.",
     desc:
-      "Each product covers part of the data cycle: managing financial and operational data, analysing and reporting on it, running firms that sell hours, and complying with IFRS. All share design, security and team.",
+      "Each product covers part of the data cycle: managing financial and operational data, analysing and reporting on it, planning the business, running firms that sell hours, and complying with IFRS. All share design, security and team.",
     products: enProducts,
     flowTitle: "How they fit",
     flow:
-      "Atebiz Data connects your ERPs and operational systems and prepares the data. Atebiz Reporting analyses and reports on it for management. Atebiz Management runs services firms, from the first contact to the invoice. Atebiz IFRS calculates IFRS 15, 16 and 18.",
+      "Atebiz Data connects your ERPs and operational systems and prepares the data. Atebiz Reporting analyses and reports on it for management. Atebiz Planning builds the budget and forecast on that same data. Atebiz Management runs services firms, from the first contact to the invoice. Atebiz IFRS calculates IFRS 15, 16 and 18.",
     verDetalle: "See in detail",
     paraQuien: "For",
   },
@@ -423,7 +469,7 @@ const en = {
     p3:
       "We are not a single product: we are a data management company building the Atebiz family (data, reporting and management) under the same brand, the same design and the same standards.",
     ofrecemosDesc:
-      "Atebiz manages your company's financial and operational data so your team can analyse and report on it. Four products: data, reporting, management and IFRS, sharing the same philosophy of speed and clarity.",
+      "Atebiz manages your company's financial and operational data so your team can analyse and report on it. Five products: data, reporting, planning, management and IFRS, sharing the same philosophy of speed and clarity.",
     highlights: [
       LEGACY.en.about.highlights[0],
       LEGACY.en.about.highlights[1],
@@ -439,9 +485,9 @@ const en = {
   productsPage: {
     tag: "Products",
     title: "The Atebiz family,",
-    rotate: ["inside.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Management.", "Atebiz IFRS."],
+    rotate: ["inside.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Planning.", "Atebiz Management.", "Atebiz IFRS."],
     desc:
-      "Financial and operational data management, analytics and reporting, operations and IFRS. Four products with the same design, the same security and the same team behind them.",
+      "Financial and operational data management, analytics and reporting, planning (FP&A), operations and IFRS. Five products with the same design, the same security and the same team behind them.",
     jump: "Jump to",
     demo: "Book a demo",
     web: "Visit the product site",
@@ -516,6 +562,26 @@ const en = {
         chipsMore: ["Outlook calendar", "Outlook e-mail", "Teams", "LinkedIn", "Excel and CSV", "AI"],
         plans: "It replaces the usual patchwork of a CRM, spreadsheets for hours and billing, a shared inbox and a calendar.",
       },
+      "atebiz-planning": {
+        problem:
+          "The budget is built in dozens of spreadsheets passed back and forth by e-mail. By the time it finally adds up, the actuals have already changed, and every forecast review starts again from scratch.",
+        blocksTitle: "From plan to actual, in one place",
+        flow: [
+          { title: "Budget · By company and owner", desc: "Each owner enters their part by department, project or account, with its approval flow. The group consolidates on its own, in its currency." },
+          { title: "Forecast · Always up to date", desc: "A rolling forecast that starts from the last closed month: past months are replaced by actuals and the rest are re-estimated." },
+          { title: "Scenarios · What if", desc: "Driver-based models (price, volume, headcount, exchange rate) to compare base, upside and downside scenarios in seconds." },
+        ],
+        listTitle: "What's included",
+        list: [
+          "Actual vs budget and forecast, by company, account and dimension.",
+          "Projected income statement, balance sheet and cash flow, all linked.",
+          "Budget versions with history: who changed what and when.",
+          "Variance comments ready for the management committee.",
+        ],
+        chipsTitle: "Plan",
+        chips: ["Budget", "Rolling forecast", "Scenarios", "Headcount", "Cash"],
+        plans: "It is fed by actuals from Atebiz Data and delivers the budget and forecast to Atebiz Reporting.",
+      },
       "atebiz-ifrs": {
         problem:
           "Today every sales contract and every lease is calculated in spreadsheets only their author understands. At each close they have to be rebuilt, reconciled with the ledger and explained to the auditor. And with IFRS 18, mandatory from 2027, the way the income statement is presented changes too.",
@@ -547,6 +613,7 @@ const en = {
         links: [
           { label: "Atebiz Data", to: "/productos#next-data" },
           { label: "Atebiz Reporting", to: "/productos#next-reporting" },
+          { label: "Atebiz Planning", to: "/productos#atebiz-planning" },
           { label: "Atebiz Management", to: "/productos#next-management" },
           { label: "Atebiz IFRS", to: "/productos#atebiz-ifrs" },
           { label: "Speed", to: "/velocidad" },

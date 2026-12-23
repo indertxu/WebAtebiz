@@ -342,8 +342,9 @@ function StepText({ p, i, step, n }) {
 const ACCENT = {
   "next-data": { c: "#9BDB5E", soft: "rgba(155,219,94,.14)", n: "01" },
   "next-reporting": { c: "#34D399", soft: "rgba(52,211,153,.14)", n: "02" },
-  "next-management": { c: "#F2B53A", soft: "rgba(242,181,58,.14)", n: "03" },
-  "atebiz-ifrs": { c: "#8FA8FF", soft: "rgba(143,168,255,.14)", n: "04" },
+  "atebiz-planning": { c: "#B794F6", soft: "rgba(183,148,246,.14)", n: "03" },
+  "next-management": { c: "#F2B53A", soft: "rgba(242,181,58,.14)", n: "04" },
+  "atebiz-ifrs": { c: "#8FA8FF", soft: "rgba(143,168,255,.14)", n: "05" },
 };
 
 function MiniData() {
@@ -411,6 +412,34 @@ function MiniReporting({ locale }) {
   );
 }
 
+function MiniPlanning({ en }) {
+  const budget = "M0 58 L100 22";
+  const actual = "M0 60 C12 56 20 50 30 49 C40 48 48 40 58 37";
+  const fc = "M58 37 C70 33 82 26 100 18";
+  return (
+    <div className="h-full flex flex-col justify-between px-4 py-3">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <div className="text-[8.5px] font-mono uppercase tracking-[0.08em] whitespace-nowrap" style={{ color: "#7D9186" }}>{en ? "Forecast vs budget" : "Forecast vs ppto."}</div>
+          <div className="text-[19px] font-medium tracking-[-0.03em] whitespace-nowrap" style={{ color: "#0F2A1E" }}>{en ? "+4.2 %" : "+4,2 %"}</div>
+        </div>
+        <span className="rounded-full px-2 py-1 text-[9.5px] font-semibold whitespace-nowrap" style={{ background: "#EFE9FC", color: "#6B4FC4" }}>{en ? "Base · 2027" : "Base · 2027"}</span>
+      </div>
+      <svg viewBox="0 0 100 70" preserveAspectRatio="none" className="w-full h-[54px]" style={{ overflow: "visible" }} aria-hidden="true">
+        <path d={budget} fill="none" stroke="#9AA9A0" strokeWidth="1.4" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
+        <path d={actual} fill="none" stroke="#7C5CD6" strokeWidth="2.2" vectorEffect="non-scaling-stroke" />
+        <path d={fc} fill="none" stroke="#B794F6" strokeWidth="2" strokeDasharray="4 3" vectorEffect="non-scaling-stroke">
+          <animate attributeName="stroke-dashoffset" values="14;0" dur="1.2s" repeatCount="indefinite" />
+        </path>
+        <circle cx="58" cy="37" r="3" fill="#7C5CD6">
+          <animate attributeName="r" values="3;6;3" dur="1.8s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="1;.4;1" dur="1.8s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+    </div>
+  );
+}
+
 function MiniManagement({ en }) {
   const cols = en ? ["Lead", "Proposal", "Won"] : ["Lead", "Propuesta", "Ganado"];
   return (
@@ -454,16 +483,16 @@ function MiniIfrs() {
   );
 }
 
-function ProductCard({ p, i, product, f, en, locale, desktop }) {
-  const x = useTransform(p, [0.8, 0.9], [desktop ? `${(1.5 - i) * 104}%` : "0%", "0%"]);
+function ProductCard({ p, i, n, product, f, en, locale, desktop }) {
+  const x = useTransform(p, [0.8, 0.9], [desktop ? `${((n - 1) / 2 - i) * 104}%` : "0%", "0%"]);
   const scale = useTransform(p, [0.8, 0.9], [0.7, 1]);
   const opacity = useTransform(p, [0.79, 0.84], [0, 1]);
   const web = PRODUCT_LINKS[product.key]?.web;
   const a = ACCENT[product.key];
-  const Mini = { "next-data": MiniData, "next-reporting": MiniReporting, "next-management": MiniManagement, "atebiz-ifrs": MiniIfrs }[product.key] || MiniData;
+  const Mini = { "next-data": MiniData, "next-reporting": MiniReporting, "atebiz-planning": MiniPlanning, "next-management": MiniManagement, "atebiz-ifrs": MiniIfrs }[product.key] || MiniData;
   return (
     <motion.article
-      className="nx-family-card group relative flex flex-col min-w-0 rounded-[22px] overflow-hidden w-[80%] sm:w-[46%] lg:w-auto shrink-0 snap-center"
+      className="nx-family-card group relative flex flex-col min-w-0 rounded-[22px] overflow-hidden w-[80%] sm:w-[46%] lg:w-[31%] xl:w-auto shrink-0 snap-center"
       style={{ x, scale, opacity, "--acc": a.c, "--acc-soft": a.soft }}
     >
       {/* Mini vista del producto */}
@@ -479,7 +508,7 @@ function ProductCard({ p, i, product, f, en, locale, desktop }) {
             {product.status}
           </span>
         </div>
-        <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.03em] leading-tight" style={{ color: "var(--nx-fg)" }}>{product.name}</h3>
+        <h3 className="mt-3 text-[20px] xl:text-[18px] 2xl:text-[20px] font-semibold whitespace-nowrap tracking-[-0.03em] leading-tight" style={{ color: "var(--nx-fg)" }}>{product.name}</h3>
         <div className="mt-1 text-[12.5px] font-medium" style={{ color: "var(--acc)" }}>{product.category}</div>
         <p className="mt-3 text-[15px] font-semibold leading-snug" style={{ color: "var(--nx-fg)" }}>{product.headline}</p>
         <p className="nx-body text-[13.5px] mt-2 leading-relaxed hidden sm:[display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical] overflow-hidden">{product.desc}</p>
@@ -681,9 +710,9 @@ export default function Journey() {
               <div className="nx-eyebrow justify-center"><b>{t.home.family.tag}</b></div>
               <h2 className="nx-h2 mt-3 mx-auto !text-[clamp(26px,4vw,52px)]">{t.home.family.title}</h2>
             </div>
-            <div className="flex lg:grid lg:grid-cols-4 gap-3 sm:gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-4 px-4 lg:mx-0 lg:px-0 pb-2 lg:pb-0 [scrollbar-width:none]">
+            <div className="flex xl:grid xl:grid-cols-5 gap-3 sm:gap-4 overflow-x-auto xl:overflow-visible snap-x snap-mandatory -mx-4 px-4 xl:mx-0 xl:px-0 pb-2 xl:pb-0 [scrollbar-width:none]">
               {products.map((pr, i) => (
-                <ProductCard key={pr.key} p={p} i={i} product={pr} f={t.home.family} en={en} locale={locale} desktop={desktop} />
+                <ProductCard key={pr.key} p={p} i={i} n={products.length} product={pr} f={t.home.family} en={en} locale={locale} desktop={desktop} />
               ))}
             </div>
           </div>

@@ -81,7 +81,7 @@ const es = {
     highlights: [
       { title: "Nacida en Valencia", desc: "Atebiz fue fundada en Valencia, donde arrancó nuestra visión." },
       { title: "Sede en Madrid", desc: "Nuestras oficinas principales se encuentran en Madrid." },
-      { title: "Cuatro productos", desc: "Atebiz Data, Atebiz Reporting, Atebiz Management y Atebiz IFRS." },
+      { title: "Cinco productos", desc: "Atebiz Data, Atebiz Reporting, Atebiz Planning, Atebiz Management y Atebiz IFRS." },
       { title: "+30 años de experiencia", desc: "Un equipo directivo con más de tres décadas en el mercado financiero." },
     ],
     values: [
@@ -365,7 +365,7 @@ const en = {
     highlights: [
       { title: "Born in Valencia", desc: "Atebiz was founded in Valencia, where our vision began." },
       { title: "Headquartered in Madrid", desc: "Our main offices are located in Madrid." },
-      { title: "Four products", desc: "Atebiz Data, Atebiz Reporting, Atebiz Management and Atebiz IFRS." },
+      { title: "Five products", desc: "Atebiz Data, Atebiz Reporting, Atebiz Planning, Atebiz Management and Atebiz IFRS." },
       { title: "+30 years of experience", desc: "A management team with more than three decades in the financial market." },
     ],
     values: [

@@ -12,6 +12,7 @@ const SIDEBAR = {
   "next-data": [Home, Plug, Scale, Radio, Activity, Send],
   "next-management": [Home, Users, Briefcase, CalendarDays, LifeBuoy, Settings],
   "atebiz-ifrs": [Home, FileText, Scale, Layers, BarChart3, Settings],
+  "atebiz-planning": [Home, LineChart, Layers, Users, TrendingUp, Settings],
 };
 
 export function AppFrame({ product, crumbs, right, children, className = "" }) {
@@ -708,9 +709,105 @@ export function IfrsScreen({ lang = "es" }) {
   );
 }
 
+/* ---------- Atebiz Planning · FP&A (grupo inventado) ---------- */
+
+function PlanChart({ en }) {
+  const reduce = useReducedMotion();
+  const months = en ? ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"] : ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+  const budget = [52, 54, 57, 58, 60, 63, 61, 59, 64, 67, 69, 74];
+  const real = [50, 55, 59, 61, 63, 66, 64, 62];
+  const fc = [null, null, null, null, null, null, null, 62, 67, 70, 72, 78];
+  const W = 340, H = 100, x = (i) => 12 + i * ((W - 24) / 11), y = (v) => H - (v - 40) * 2.1;
+  const line = (arr) => arr.map((v, i) => (v == null ? null : `${x(i)},${y(v)}`)).filter(Boolean).join(" ");
+  return (
+    <svg viewBox={`0 0 ${W} ${H + 14}`} className="w-full h-[130px]" aria-hidden="true">
+      {real.map((v, i) => (
+        <motion.rect key={i} x={x(i) - 9} width="18" rx="4" fill="#DCD3F7" y={y(v)} height={H - y(v)} initial={reduce ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} style={{ transformOrigin: `${x(i)}px ${H}px` }} transition={{ delay: 0.15 + i * 0.05, duration: 0.5 }} />
+      ))}
+      <polyline points={line(budget)} fill="none" stroke="#9AA9A0" strokeWidth="1.5" strokeDasharray="4 3" />
+      <motion.polyline points={line(real)} fill="none" stroke="#7C5CD6" strokeWidth="2.4" strokeLinejoin="round" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: EASE }} />
+      <motion.polyline points={line(fc)} fill="none" stroke="#B794F6" strokeWidth="2.2" strokeDasharray="5 4" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} />
+      <circle cx={x(7)} cy={y(62)} r="3.5" fill="#7C5CD6" className="nx-ping" />
+      {months.map((m, i) => (
+        <text key={i} x={x(i)} y={H + 11} textAnchor="middle" fontSize="8" fontFamily="ui-monospace,monospace" fill="#8A9A90">{m}</text>
+      ))}
+    </svg>
+  );
+}
+
+export function PlanningScreen({ lang = "es" }) {
+  const en = lang === "en";
+  const locale = en ? "en-GB" : "es-ES";
+  const L = en
+    ? { crumbs: ["Grupo Norvia · 2027", "Budget & forecast"], chart: "Revenue · actual, budget and forecast", chartS: "Rolling forecast from August close", real: "Actual", bud: "Budget", fc: "Forecast",
+        sc: "Scenarios · EBITDA 2027", scs: [["Base", 11.8, true], ["Upside", 13.1], ["Downside", 10.2]], drivers: "Drivers: price +2 %, volume +5 %, headcount 312",
+        var: "Variance by company · YTD", cols: ["Company", "Actual", "Budget", "Var."], v: "v3 approved" }
+    : { crumbs: ["Grupo Norvia · 2027", "Presupuesto y forecast"], chart: "Ingresos · real, presupuesto y forecast", chartS: "Forecast rolling desde el cierre de agosto", real: "Real", bud: "Presupuesto", fc: "Forecast",
+        sc: "Escenarios · EBITDA 2027", scs: [["Base", 11.8, true], ["Optimista", 13.1], ["Pesimista", 10.2]], drivers: "Drivers: precio +2 %, volumen +5 %, plantilla 312",
+        var: "Desviación por sociedad · YTD", cols: ["Sociedad", "Real", "Ppto.", "Desv."], v: "v3 aprobada" };
+  const rows = [["Norvia Ibérica", 18.4, 17.6], ["Norvia France", 9.7, 10.1], ["Norvia Portugal", 4.2, 3.9]];
+  return (
+    <AppFrame product="atebiz-planning" crumbs={L.crumbs} right={<span className="nx-chip nx-live">{L.v}</span>}>
+      <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] grid-rows-[auto_1fr] gap-3 h-full">
+        <div className="nx-pb !p-4 min-w-0">
+          <div className="text-[14px] font-semibold" style={{ color: "var(--nx-panel-fg)" }}>{L.chart}</div>
+          <div className="text-[11px]" style={{ color: "var(--nx-panel-fg-3)" }}>{L.chartS}</div>
+          <div className="mt-2"><PlanChart en={en} /></div>
+          <div className="flex gap-3 text-[10px]" style={{ color: "var(--nx-panel-fg-2)" }}>
+            <span><i className="inline-block w-2 h-2 rounded-sm mr-1" style={{ background: "#7C5CD6" }} />{L.real}</span>
+            <span><i className="inline-block w-3 h-0 mr-1 align-middle" style={{ borderTop: "2px dashed #9AA9A0" }} />{L.bud}</span>
+            <span><i className="inline-block w-3 h-0 mr-1 align-middle" style={{ borderTop: "2px dashed #B794F6" }} />{L.fc}</span>
+          </div>
+        </div>
+
+        <div className="nx-pb !p-4 min-w-0 flex flex-col gap-2">
+          <div className="text-[14px] font-semibold" style={{ color: "var(--nx-panel-fg)" }}>{L.sc}</div>
+          {L.scs.map(([l, v, on], i) => (
+            <motion.div key={l} className="flex items-center justify-between rounded-[12px] px-3 py-2" style={on ? { background: "#7C5CD6", color: "#fff" } : { background: "#F4F1FC", color: "var(--nx-panel-fg)" }} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.12 }}>
+              <span className="text-[11.5px] font-semibold">{l}</span>
+              <span className="font-mono text-[13px] font-semibold">{on ? <LiveNumber start={v} step={[0.001, 0.003]} every={800} decimals={2} suffix=" M €" locale={locale} /> : `${v.toLocaleString(locale, { minimumFractionDigits: 1 })} M €`}</span>
+            </motion.div>
+          ))}
+          <div className="mt-auto text-[10px] leading-snug" style={{ color: "var(--nx-panel-fg-3)" }}>{L.drivers}</div>
+        </div>
+
+        <div className="nx-pb !p-4 col-span-2 min-w-0">
+          <div className="text-[14px] font-semibold mb-2" style={{ color: "var(--nx-panel-fg)" }}>{L.var}</div>
+          <table className="w-full text-[11.5px]">
+            <thead>
+              <tr style={{ color: "var(--nx-panel-fg-3)" }}>
+                {L.cols.map((c, i) => <th key={c} className={`font-medium pb-1 ${i ? "text-right" : "text-left"}`}>{c}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([n, r, b]) => {
+                const d = ((r - b) / b) * 100;
+                const up = d >= 0;
+                return (
+                  <tr key={n} style={{ borderTop: "1px solid rgba(15,42,30,.06)", color: "var(--nx-panel-fg)" }}>
+                    <td className="py-1.5">{n}</td>
+                    <td className="py-1.5 text-right font-mono">{r.toLocaleString(locale, { minimumFractionDigits: 1 })} M €</td>
+                    <td className="py-1.5 text-right font-mono" style={{ color: "var(--nx-panel-fg-2)" }}>{b.toLocaleString(locale, { minimumFractionDigits: 1 })} M €</td>
+                    <td className="py-1.5 text-right">
+                      <span className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold" style={up ? { background: "#E6F6DF", color: "#1E7A3A" } : { background: "#FDECE4", color: "#C2551E" }}>
+                        {up ? "+" : "−"}{Math.abs(d).toLocaleString(locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </AppFrame>
+  );
+}
+
 export const APP_SCREENS = {
   "next-reporting": ReportingScreen,
   "next-data": DataScreen,
+  "atebiz-planning": PlanningScreen,
   "next-management": ManagementScreen,
   "atebiz-ifrs": IfrsScreen,
 };
