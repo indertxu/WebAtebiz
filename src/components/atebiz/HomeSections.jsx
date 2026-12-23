@@ -188,7 +188,7 @@ export function Manifesto() {
 
 /* ---------- 07 · Cierre con formulario ---------- */
 
-const ORBIT = ["Business Central", "Konsolidator", "Excel", "Power BI", "Microsoft Fabric", "BigQuery", "PostgreSQL", "Outlook"];
+const ORBIT = ["Business Central", "Supabase", "Excel", "Power BI", "Microsoft Fabric", "BigQuery", "PostgreSQL", "Outlook"];
 
 export function FinalCall() {
   const { t, lang } = useI18n();

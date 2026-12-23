@@ -7,20 +7,19 @@ import { ScrubText, useActiveIndex, useMedia, useStage } from "./morph";
 /*
   /empresa — escena fija:
     0.00–0.12  titular y primer párrafo; el mapa asoma
-    0.12–1.00  la ruta se dibuja: Valencia → Madrid → Dinamarca → +30 años
+    0.12–1.00  la ruta se dibuja: Valencia → Madrid → +30 años
 */
 const A = 0.12;
-const N = 4;
+const N = 3;
 const SEG = (1 - A) / N;
 const seg = (i) => [A + i * SEG, A + (i + 1) * SEG];
 
 // Posiciones aproximadas en un mapa abstracto de Europa (viewBox 400×320)
 const NODES = [
-  { code: "VLC", x: 118, y: 250 },
-  { code: "MAD", x: 82, y: 222 },
-  { code: "DK", x: 262, y: 70 },
+  { code: "VLC", x: 236, y: 186 },
+  { code: "MAD", x: 150, y: 118 },
 ];
-const ROUTE = "M118 250 C 104 240, 92 232, 82 222 C 120 150, 190 92, 262 70";
+const ROUTE = "M236 186 C 214 168, 178 140, 150 118";
 
 function Node({ p, i, node }) {
   const [a] = seg(i);
@@ -41,10 +40,10 @@ function Node({ p, i, node }) {
 
 function RouteMap({ p }) {
   const reduce = useReducedMotion();
-  const len = useTransform(p, [seg(0)[0], seg(2)[0] + 0.03], [0, 1]);
-  const yearsO = useTransform(p, [seg(3)[0] - 0.02, seg(3)[0] + 0.05], [0, 1]);
-  const yearsS = useTransform(p, [seg(3)[0] - 0.02, seg(3)[0] + 0.08], [0.6, 1]);
-  const yearsN = useTransform(p, [seg(3)[0], seg(3)[0] + SEG * 0.5], [0, 30]);
+  const len = useTransform(p, [seg(0)[0], seg(1)[0] + 0.03], [0, 1]);
+  const yearsO = useTransform(p, [seg(2)[0] - 0.02, seg(2)[0] + 0.05], [0, 1]);
+  const yearsS = useTransform(p, [seg(2)[0] - 0.02, seg(2)[0] + 0.08], [0.6, 1]);
+  const yearsN = useTransform(p, [seg(2)[0], seg(2)[0] + SEG * 0.5], [0, 30]);
   const years = useTransform(yearsN, (v) => `+${Math.round(Math.max(0, Math.min(30, v)))}`);
   const rot = useTransform(p, [0, 1], [0, reduce ? 0 : 40]);
   return (
@@ -63,9 +62,9 @@ function RouteMap({ p }) {
       {NODES.map((n, i) => (
         <Node key={n.code} p={p} i={i} node={n} />
       ))}
-      <motion.g style={{ opacity: yearsO, scale: yearsS, transformOrigin: "300px 230px" }}>
-        <rect x="236" y="196" width="132" height="70" rx="14" fill="var(--nx-card)" stroke="var(--nx-accent)" />
-        <motion.text x="302" y="240" textAnchor="middle" className="font-mono" fontSize="30" fontWeight="600" fill="var(--nx-accent)">
+      <motion.g style={{ opacity: yearsO, scale: yearsS, transformOrigin: "130px 235px" }}>
+        <rect x="64" y="200" width="132" height="70" rx="14" fill="var(--nx-card)" stroke="var(--nx-accent)" />
+        <motion.text x="130" y="244" textAnchor="middle" className="font-mono" fontSize="30" fontWeight="600" fill="var(--nx-accent)">
           {years}
         </motion.text>
       </motion.g>
@@ -90,7 +89,7 @@ export default function AboutStage() {
   const bar = useTransform(p, [A, 1], ["0%", "100%"]);
 
   return (
-    <section ref={ref} className="relative -mt-[76px]" style={{ height: "380vh" }} aria-label={a.tag}>
+    <section ref={ref} className="relative -mt-[76px]" style={{ height: "320vh" }} aria-label={a.tag}>
       <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: "var(--nx-bg)" }}>
         <div className="absolute inset-0 nx-hero-mask" style={{ opacity: 0.4 }} aria-hidden="true">
           <DataField />

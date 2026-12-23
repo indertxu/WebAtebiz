@@ -16,7 +16,7 @@ import { Fit, ScrubText, Wipe, scrollStageTo, useActiveIndex, useMedia, useStage
     0.12–1.00  la pantalla se convierte en cada producto, con su texto al lado
 */
 const A = 0.12;
-const N = 3;
+const N = 4;
 const SEG = (1 - A) / N;
 const seg = (i) => [A + i * SEG, A + (i + 1) * SEG];
 
@@ -124,7 +124,7 @@ export default function ProductTour() {
   const pick = (i) => scrollStageTo(ref.current, seg(i)[0] + SEG * 0.5);
 
   return (
-    <section ref={ref} className="relative -mt-[76px]" style={{ height: "420vh" }} aria-label={pp.tag}>
+    <section ref={ref} className="relative -mt-[76px]" style={{ height: "520vh" }} aria-label={pp.tag}>
       <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: "var(--nx-bg)" }}>
         <motion.div className="absolute inset-0 nx-hero-mask" style={{ opacity: 0.5 }} aria-hidden="true">
           <DataField />
@@ -162,7 +162,7 @@ export default function ProductTour() {
         {/* La pantalla que se convierte en cada producto */}
         <div className="absolute inset-x-0 top-[76px] bottom-0 flex justify-center pointer-events-none" style={{ perspective: 1600 }}>
           <motion.div
-            className="relative nx-panel !rounded-[22px] overflow-hidden"
+            className="relative nx-panel nx-app !rounded-[22px] overflow-hidden"
             style={{ width: frameW, height: frameH, x: fx, y: fy, scale: fs, rotateX: frx, rotateY: wob, transformOrigin: "50% 0%" }}
           >
             {products.map((pr, i) => {

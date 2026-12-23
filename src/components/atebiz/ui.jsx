@@ -1,3 +1,4 @@
+import { AtebizWordmark } from "./Brand";
 import React, { useCallback, useEffect, useState } from "react";
 import { CountUp, DrawSpark, GrowBar } from "./fx";
 
@@ -35,13 +36,11 @@ export function Logo({ size = 32, className = "" }) {
   return <img src="/logo.png" alt="" width={size} height={size} className={`object-contain ${className}`} />;
 }
 
-export function Wordmark() {
+/* Logo completo de la marca: ATEBIZ en cursiva con su corte */
+export function Wordmark({ height = 24 }) {
   return (
-    <span className="flex items-center gap-2.5">
-      <Logo size={34} />
-      <span className="font-extrabold text-[19px] tracking-[-0.03em] leading-none" style={{ color: "var(--nx-fg)" }}>
-        atebiz
-      </span>
+    <span className="flex items-center" style={{ color: "var(--nx-fg)" }}>
+      <AtebizWordmark style={{ height, width: "auto" }} />
     </span>
   );
 }
@@ -135,11 +134,11 @@ export function NextDataVisual({ lang = "es", compact = false }) {
   const L = lang === "en"
     ? {
         ex: "Live", rows: "rows", b: "As the ERP delivered it", s: "Clean and checked", g: "With the group's rules",
-        aside: "set aside with reason", ready: "Ready for Konsolidator", src: "Sources",
+        aside: "set aside with reason", ready: "Ready to analyse", src: "Sources",
       }
     : {
         ex: "En directo", rows: "filas", b: "Tal cual lo dio el ERP", s: "Limpio y comprobado", g: "Con las reglas del grupo",
-        aside: "apartadas con motivo", ready: "Listo para Konsolidator", src: "Orígenes",
+        aside: "apartadas con motivo", ready: "Listo para analizar", src: "Orígenes",
       };
   const layers = [
     { k: "BRONZE", t: L.b, v: "353.731", c: "#D89A6A", w: 100 },

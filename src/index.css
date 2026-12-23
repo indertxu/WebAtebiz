@@ -721,9 +721,9 @@ html, body { overflow-x: clip; }
 /* ------------------------------------------------------------------
    Paneles de producto con la estética de la app real (Atebiz Data):
    fondo claro con brillo lima, tarjetas blancas y verdes vivos.
-   Se ven igual en tema claro y oscuro de la web.
+   Solo en los marcos que muestran la app (clase nx-app).
 ------------------------------------------------------------------- */
-.nx-panel {
+.nx-panel.nx-app {
   --nx-panel-fg: #0F2A1E;
   --nx-panel-fg-2: #3E5A4C;
   --nx-panel-fg-3: #7D9186;
@@ -744,22 +744,22 @@ html, body { overflow-x: clip; }
   border: 1px solid rgba(255, 255, 255, 0.7) !important;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 40px 90px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(15, 42, 30, 0.06);
 }
-.nx-panel .nx-pb {
+.nx-panel.nx-app .nx-pb {
   background: var(--nx-panel-block);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 20px;
   box-shadow: 0 1px 2px rgba(15, 42, 30, 0.04), 0 10px 28px -14px rgba(20, 70, 35, 0.18);
 }
-.nx-panel .nx-lbl { color: var(--nx-panel-fg-3); }
-.nx-panel .nx-big { font-family: var(--font-sans, inherit); font-weight: 500; letter-spacing: -0.03em; color: var(--nx-panel-fg); }
-.nx-panel .nx-chip { background: rgba(47, 158, 79, 0.12); color: #1E7A3A; border-radius: 999px; padding: 5px 10px; font-family: inherit; font-weight: 600; }
-.nx-panel .nx-chip-dim { background: rgba(255, 255, 255, 0.85); color: var(--nx-panel-fg-2); box-shadow: 0 0 0 1px rgba(15, 42, 30, 0.07); }
-.nx-panel .nx-chip-amber { background: #FFE7D6; color: #C2410C; }
-.nx-panel .nx-chip-red { background: #FDE2E2; color: #C42B31; }
-.nx-panel .nx-bar { background: rgba(15, 42, 30, 0.07); }
-.nx-panel .nx-bar > i { background: linear-gradient(90deg, #2F9E4F, #9BDB5E); }
-.nx-panel .nx-panel-tag { color: var(--nx-panel-fg-2); background: rgba(255, 255, 255, 0.85); border: 0; box-shadow: 0 0 0 1px rgba(15, 42, 30, 0.07); border-radius: 999px; padding: 6px 10px; }
-.nx-panel .nx-live::before { background: #3FB65C; box-shadow: 0 0 0 3px rgba(63, 182, 92, 0.2); }
+.nx-panel.nx-app .nx-lbl { color: var(--nx-panel-fg-3); }
+.nx-panel.nx-app .nx-big { font-family: var(--font-sans, inherit); font-weight: 500; letter-spacing: -0.03em; color: var(--nx-panel-fg); }
+.nx-panel.nx-app .nx-chip { background: rgba(47, 158, 79, 0.12); color: #1E7A3A; border-radius: 999px; padding: 5px 10px; font-family: inherit; font-weight: 600; }
+.nx-panel.nx-app .nx-chip-dim { background: rgba(255, 255, 255, 0.85); color: var(--nx-panel-fg-2); box-shadow: 0 0 0 1px rgba(15, 42, 30, 0.07); }
+.nx-panel.nx-app .nx-chip-amber { background: #FFE7D6; color: #C2410C; }
+.nx-panel.nx-app .nx-chip-red { background: #FDE2E2; color: #C42B31; }
+.nx-panel.nx-app .nx-bar { background: rgba(15, 42, 30, 0.07); }
+.nx-panel.nx-app .nx-bar > i { background: linear-gradient(90deg, #2F9E4F, #9BDB5E); }
+.nx-panel.nx-app .nx-panel-tag { color: var(--nx-panel-fg-2); background: rgba(255, 255, 255, 0.85); border: 0; box-shadow: 0 0 0 1px rgba(15, 42, 30, 0.07); border-radius: 999px; padding: 6px 10px; }
+.nx-panel.nx-app .nx-live::before { background: #3FB65C; box-shadow: 0 0 0 3px rgba(63, 182, 92, 0.2); }
 .nx-app-hero {
   background: radial-gradient(90% 80% at 20% 10%, #E6FA9C 0%, #7DD66A 38%, #2FA557 75%, #1E8A45 100%);
   color: #fff;
@@ -791,4 +791,145 @@ html, body { overflow-x: clip; }
 .nx-blink { animation: nx-blink 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .nx-flow-line, .nx-ping::after, .nx-float, .nx-spin-slow, .nx-spin-ring, .nx-shimmer, .nx-blink { animation: none; }
+}
+
+/* Tarjetas de la familia Atebiz */
+.nx-family-card {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 7%, var(--nx-card)) 0%, var(--nx-card) 42%);
+  border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--nx-line));
+  box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 30px 60px -34px rgba(0,0,0,.6);
+  transition: border-color .3s, box-shadow .3s, translate .3s;
+}
+.nx-family-card:hover {
+  border-color: color-mix(in srgb, var(--acc) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 25%, transparent), 0 34px 70px -30px color-mix(in srgb, var(--acc) 45%, transparent);
+  translate: 0 -4px;
+}
+.nx-family-mini {
+  background:
+    radial-gradient(80% 90% at 0% 0%, color-mix(in srgb, var(--acc) 35%, transparent), transparent 60%),
+    linear-gradient(180deg, #F6F9F2, #EDF3E9);
+}
+.nx-family-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 18px; border-radius: 999px;
+  font-size: 14px; font-weight: 650; white-space: nowrap;
+  background: var(--acc); color: #0B1A12;
+  box-shadow: 0 10px 26px -12px var(--acc);
+  transition: filter .2s, transform .2s;
+}
+.nx-family-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+@keyframes nx-mgmt-move { 0%, 20% { transform: translateX(0); opacity: 1; } 55% { transform: translateX(115%); opacity: 1; } 60%, 100% { transform: translateX(115%); opacity: 0; } }
+.nx-mgmt-move { animation: nx-mgmt-move 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .nx-mgmt-move { animation: none; } }
+
+
+/* ==================================================================
+   MARCA ATEBIZ (presentación de marca, diciembre 2026)
+   Negro, blanco, bosque #0A3527, esmeralda #12B98A y una chispa de lima #D4F25F.
+   Space Grotesk para marca y titulares; Inter para interfaz y texto.
+   El lima solo para lo que hay que mirar o pulsar.
+   ================================================================== */
+:root {
+  --font-heading: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --brand-black: #000000;
+  --brand-white: #FFFFFF;
+  --brand-bosque: #0A3527;
+  --brand-esmeralda: #12B98A;
+  --brand-lima: #D4F25F;
+
+  /* Claro: blanco y negro, bosque y esmeralda; lima para pulsar */
+  --nx-bg: #FFFFFF;
+  --nx-card: #F6F7F4;
+  --nx-sunk: #EEF0EB;
+  --nx-fg: #000000;
+  --nx-fg-2: #333333;
+  --nx-fg-3: #666666;
+  --nx-accent: #0C875F;
+  --nx-accent-strong: #0A3527;
+  --nx-line: rgba(0, 0, 0, 0.09);
+  --nx-line-2: rgba(0, 0, 0, 0.16);
+  --nx-grid: rgba(10, 53, 39, 0.045);
+  --nx-nav: rgba(255, 255, 255, 0.8);
+  --nx-ghost: rgba(0, 0, 0, 0.03);
+  --nx-pill-bg: rgba(10, 53, 39, 0.08);
+  --nx-pill-fg: #0A3527;
+  --nx-btn: #D4F25F;
+  --nx-btn-fg: #000000;
+  --nx-btn-shadow: 0 0 0 1px rgba(10, 53, 39, 0.14), 0 12px 28px -14px rgba(10, 53, 39, 0.45);
+  --nx-title-2: linear-gradient(100deg, #0A3527 0%, #0C875F 60%, #12B98A 100%);
+  --nx-aurora-1: rgba(18, 185, 138, 0.22);
+  --nx-aurora-2: rgba(10, 53, 39, 0.12);
+  --nx-aurora-3: rgba(212, 242, 95, 0.28);
+  --nx-shadow-card: 0 14px 30px -22px rgba(0, 0, 0, 0.35);
+  --primary: 158 68% 13%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 158 68% 13%;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --border: 0 0% 90%;
+}
+.dark {
+  /* Oscuro (por defecto): mucho negro, esmeralda para los datos, lima para el acento */
+  --nx-bg: #000000;
+  --nx-card: #0C0C0C;
+  --nx-sunk: #161616;
+  --nx-fg: #FFFFFF;
+  --nx-fg-2: #C9C9C9;
+  --nx-fg-3: #9A9A9A;
+  --nx-accent: #12B98A;
+  --nx-accent-strong: #D4F25F;
+  --nx-line: rgba(255, 255, 255, 0.09);
+  --nx-line-2: rgba(255, 255, 255, 0.16);
+  --nx-grid: rgba(255, 255, 255, 0.035);
+  --nx-nav: rgba(12, 12, 12, 0.74);
+  --nx-ghost: rgba(255, 255, 255, 0.04);
+  --nx-pill-bg: rgba(212, 242, 95, 0.1);
+  --nx-pill-fg: #D4F25F;
+  --nx-btn: #D4F25F;
+  --nx-btn-fg: #000000;
+  --nx-btn-shadow: 0 0 0 1px rgba(212, 242, 95, 0.4), 0 12px 34px -14px rgba(212, 242, 95, 0.55);
+  --nx-title-2: linear-gradient(100deg, #12B98A 0%, #7DDB8A 45%, #D4F25F 100%);
+  --nx-aurora-1: rgba(18, 185, 138, 0.28);
+  --nx-aurora-2: rgba(10, 53, 39, 0.55);
+  --nx-aurora-3: rgba(212, 242, 95, 0.1);
+  --nx-panel-solid: #0A3527;
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 5%;
+  --popover: 0 0% 5%;
+  --primary: 72 85% 66%;
+  --primary-foreground: 0 0% 0%;
+  --accent: 162 82% 40%;
+  --border: 0 0% 11%;
+  --input: 0 0% 13%;
+  --ring: 72 85% 66%;
+}
+body { font-family: var(--font-body); }
+.nx-h1, .nx-h2, .nx-h3, h1, h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.nx-h1 { letter-spacing: -0.04em; line-height: 0.98; }
+.nx-h2 { letter-spacing: -0.035em; line-height: 1.02; }
+/* Etiquetas como en la marca: Space Grotesk 600, sin mayúsculas forzadas */
+.nx-eyebrow { font-family: var(--font-heading); font-weight: 600; font-size: 14px; letter-spacing: 0.04em; text-transform: none; }
+.nx-eyebrow b { font-weight: 600; background: transparent; padding: 0; color: var(--nx-pill-fg); }
+.dark .nx-eyebrow b { color: #D4F25F; }
+/* Botón principal: lima con texto negro */
+.nx-btn-primary { background: var(--nx-btn) !important; color: var(--nx-btn-fg) !important; }
+.nx-btn-primary:hover { filter: brightness(1.04); }
+/* Logo completo animado en el hero: aparece el corte con un destello lima */
+.nx-wm-cut { stroke-dasharray: 310; stroke-dashoffset: 310; animation: nx-wm-cut 1s cubic-bezier(.22,1,.36,1) .5s forwards; }
+.nx-wm-flash { stroke-dasharray: 60 400; stroke-dashoffset: 60; opacity: 0; animation: nx-wm-flash 1s cubic-bezier(.22,1,.36,1) .5s forwards; }
+@keyframes nx-wm-cut { to { stroke-dashoffset: 0; } }
+@keyframes nx-wm-flash { 0% { opacity: 1; stroke-dashoffset: 60; } 80% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -330; } }
+@media (prefers-reduced-motion: reduce) { .nx-wm-cut { stroke-dashoffset: 0; animation: none; } .nx-wm-flash { display: none; } }
+/* Hero de marca: "Your success, our business." — frase corta, titular grande */
+.nx-hero-title { font-size: clamp(40px, 11.5vw, 60px); }
+@media (min-width: 640px) {
+  .nx-hero-title { font-size: min(118px, calc((min(100vw, 1240px) - 48px) / 7.4)); }
 }

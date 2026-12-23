@@ -46,7 +46,7 @@ export default function About() {
             }
             desc={a.ofrecemosDesc}
           />
-          <Stagger className="mt-10 grid md:grid-cols-3 gap-4">
+          <Stagger className="mt-10 grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
             {products.map((p) => (
               <StaggerItem as="article" key={p.key} className="nx-card p-6 flex flex-col transition-transform hover:-translate-y-1">
                 <div className="flex items-center gap-3">

@@ -54,8 +54,6 @@ function FlowStrip() {
             {arrow}
             {node("Atebiz Data", true)}
             {arrow}
-            {node(p.konso)}
-            {arrow}
             {node("Atebiz Reporting", true)}
             {arrow}
             {node(p.board)}
@@ -64,6 +62,13 @@ function FlowStrip() {
             {node(p.firm)}
             {arrow}
             {node("Atebiz Management", true)}
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {node("Atebiz Data", true)}
+            {arrow}
+            {node("Atebiz IFRS", true)}
+            {arrow}
+            {node("IFRS 15 · 16 · 18")}
           </div>
         </div>
       </div>
@@ -80,7 +85,7 @@ export default function Ecosystem() {
       <div className="nx-wrap">
         <SectionHead tag={e.tag} title={e.title} desc={e.desc} />
 
-        <div className="mt-12 grid lg:grid-cols-3 gap-5">
+        <div className="mt-12 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
           {e.products.map((p) => {
             const Visual = PRODUCT_VISUALS[p.key];
             return (

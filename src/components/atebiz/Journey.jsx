@@ -6,9 +6,8 @@ import { useI18n } from "@/lib/i18n";
 import { PRODUCT_LINKS } from "@/lib/i18n-translations";
 import { DataScreen, ReportingScreen } from "./AppScreens";
 import DataField from "./DataField";
-import { LiveNumber, RotatingTypewriter } from "./fx";
+import { LiveNumber } from "./fx";
 import BrandLogo from "./BrandLogo";
-import Cube, { PRODUCT_TO_FACE } from "./Cube";
 import { Fit, Wipe, useMedia } from "./morph";
 
 /*
@@ -22,7 +21,7 @@ import { Fit, Wipe, useMedia } from "./morph";
 
 const S0 = 0.16;
 const S1 = 0.8;
-const STEPS = 5;
+const STEPS = 4;
 const SEG = (S1 - S0) / STEPS;
 const seg = (i) => [S0 + i * SEG, S0 + (i + 1) * SEG];
 
@@ -265,50 +264,6 @@ function StepData({ t, en, locale }) {
   );
 }
 
-const COMPANIES = ["IBE", "UK", "MEX", "RET", "INC", "DK"];
-
-function Company({ t, i, label }) {
-  const a = (i / COMPANIES.length) * Math.PI * 2 - Math.PI / 2;
-  const x = useTransform(t, [0.1, 0.7], [Math.cos(a) * 190, 0]);
-  const y = useTransform(t, [0.1, 0.7], [Math.sin(a) * 120, 0]);
-  const scale = useTransform(t, [0.55, 0.75], [1, 0.3]);
-  const opacity = useTransform(t, [0.6, 0.78], [1, 0]);
-  return (
-    <motion.span
-      className="absolute left-1/2 top-1/2 -ml-9 -mt-5 w-[72px] h-10 rounded-full grid place-items-center font-mono text-[12.5px] font-semibold"
-      style={{ x, y, scale, opacity, background: "#fff", color: "#0F2A1E", boxShadow: "0 0 0 1.5px #B9CDBF, 0 8px 18px -10px rgba(15,42,30,.35)" }}
-    >
-      {label}
-    </motion.span>
-  );
-}
-
-function StepKonso({ t, en }) {
-  const core = useTransform(t, [0.6, 0.85], [0.5, 1]);
-  const coreO = useTransform(t, [0.55, 0.8], [0, 1]);
-  const elim = useScrubNumber(useTransform(t, [0.4, 0.9], [0, 1]), 14);
-  return (
-    <div className="h-full flex flex-col">
-      <PanelHead title="Konsolidator" tag={en ? "consolidation" : "consolidación"} />
-      <div className="relative flex-1 min-h-[220px]">
-        <svg className="absolute inset-0 w-full h-full" aria-hidden="true">
-          <ellipse cx="50%" cy="50%" rx="190" ry="120" fill="none" stroke="#B9CDBF" strokeDasharray="3 6" className="nx-flow-line" />
-        </svg>
-        {COMPANIES.map((c, i) => (
-          <Company key={c} t={t} i={i} label={c} />
-        ))}
-        <motion.div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 nx-app-deep p-5 text-center w-[240px]" style={{ scale: core, opacity: coreO }}>
-          <div className="text-[11px] uppercase tracking-[0.08em] opacity-75 font-mono">{en ? "Group · consolidated" : "Grupo · consolidado"}</div>
-          <div className="text-[30px] font-medium tracking-[-0.04em] mt-1" style={{ color: "#C8F07A" }}>67,9 M €</div>
-          <div className="text-[12px] mt-1 opacity-85">
-            <motion.span>{elim}</motion.span> {en ? "intercompany eliminations" : "eliminaciones intragrupo"}
-          </div>
-        </motion.div>
-      </div>
-    </div>
-  );
-}
-
 function StepReporting({ t, lang }) {
   // El dashboard real; el gráfico y los KPIs ya se animan solos al entrar
   const scale = useTransform(t, [0, 1], [0.98, 1]);
@@ -382,35 +337,167 @@ function StepText({ p, i, step, n }) {
 }
 
 /* Tarjeta de producto en la que se divide el marco */
-function ProductCard({ p, i, product, f }) {
-  const x = useTransform(p, [0.8, 0.9], [`${(1 - i) * 104}%`, "0%"]);
+/* ---------- Tarjetas de la familia: cada una con su color y una mini vista viva ---------- */
+
+const ACCENT = {
+  "next-data": { c: "#9BDB5E", soft: "rgba(155,219,94,.14)", n: "01" },
+  "next-reporting": { c: "#34D399", soft: "rgba(52,211,153,.14)", n: "02" },
+  "next-management": { c: "#F2B53A", soft: "rgba(242,181,58,.14)", n: "03" },
+  "atebiz-ifrs": { c: "#8FA8FF", soft: "rgba(143,168,255,.14)", n: "04" },
+};
+
+function MiniData() {
+  const logos = ["microsoft", "supabase", "hubspot"];
+  return (
+    <div className="h-full grid grid-cols-[auto_1fr_auto] items-center gap-2 px-4">
+      <div className="grid gap-1.5">
+        {logos.map((l) => (
+          <span key={l} className="w-7 h-7 rounded-[8px] grid place-items-center bg-white" style={{ boxShadow: "0 0 0 1px rgba(15,42,30,.07)" }}>
+            <BrandLogo name={l} size={15} />
+          </span>
+        ))}
+      </div>
+      <svg viewBox="0 0 100 90" preserveAspectRatio="none" className="w-full h-[90px]" style={{ overflow: "visible" }} aria-hidden="true">
+        {[14, 45, 76].map((y, i) => {
+          const d = `M0 ${y} C50 ${y} 50 45 100 45`;
+          return (
+            <g key={y}>
+              <path d={d} fill="none" stroke="#9BDB5E" strokeOpacity=".35" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+              <circle r="2.6" fill="#2F9E4F">
+                <animateMotion dur={`${1.4 + i * 0.25}s`} begin={`${i * 0.3}s`} repeatCount="indefinite" path={d} />
+              </circle>
+            </g>
+          );
+        })}
+      </svg>
+      <div className="grid gap-1 w-[74px]">
+        {[["Gold", "#C99A22", 88], ["Silver", "#7E8C99", 70], ["Bronze", "#C9773F", 100]].map(([l, c, w]) => (
+          <div key={l}>
+            <div className="text-[8.5px] font-semibold" style={{ color: c }}>{l}</div>
+            <div className="h-[5px] rounded-full overflow-hidden" style={{ background: "rgba(15,42,30,.07)" }}>
+              <i className="block h-full rounded-full relative overflow-hidden" style={{ width: `${w}%`, background: c }}>
+                <span className="absolute inset-0 nx-shimmer" />
+              </i>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MiniReporting({ locale }) {
+  const d = "M0 62 C14 58 22 50 34 52 C48 54 56 38 70 36 C84 34 90 22 100 14";
+  return (
+    <div className="h-full flex flex-col justify-between px-4 py-3">
+      <div className="flex items-center justify-between">
+        <div>
+          <div className="text-[8.5px] font-mono uppercase tracking-[0.08em]" style={{ color: "#7D9186" }}>EBITDA · YTD</div>
+          <div className="text-[19px] font-medium tracking-[-0.03em]" style={{ color: "#0F2A1E" }}>
+            <LiveNumber start={11.2} step={[0.001, 0.004]} every={600} decimals={2} suffix=" M €" locale={locale} />
+          </div>
+        </div>
+        <span className="rounded-full px-2 py-1 text-[9.5px] font-semibold" style={{ background: "#E6F6DF", color: "#1E7A3A" }}>↗ +13 %</span>
+      </div>
+      <svg viewBox="0 0 100 70" preserveAspectRatio="none" className="w-full h-[54px]" style={{ overflow: "visible" }} aria-hidden="true">
+        <path d={`${d} L100 70 L0 70 Z`} fill="#34D399" opacity=".16" />
+        <path d={d} fill="none" stroke="#1E9E6A" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <circle cx="100" cy="14" r="3" fill="#1E9E6A">
+          <animate attributeName="r" values="3;6;3" dur="1.8s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="1;.4;1" dur="1.8s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+    </div>
+  );
+}
+
+function MiniManagement({ en }) {
+  const cols = en ? ["Lead", "Proposal", "Won"] : ["Lead", "Propuesta", "Ganado"];
+  return (
+    <div className="h-full grid grid-cols-3 gap-2 px-3 py-3">
+      {cols.map((c, i) => (
+        <div key={c} className="rounded-[10px] p-1.5 grid content-start gap-1.5" style={{ background: "rgba(255,255,255,.7)" }}>
+          <div className="text-[8.5px] font-semibold uppercase tracking-[0.06em]" style={{ color: "#7D9186" }}>{c}</div>
+          {[0, 1].slice(0, i === 2 ? 1 : 2).map((k) => (
+            <div key={k} className="rounded-[7px] bg-white p-1.5" style={{ boxShadow: "0 1px 3px rgba(15,42,30,.08)" }}>
+              <i className="block h-1.5 w-4/5 rounded-full" style={{ background: "#E4EDE6" }} />
+              <i className="block h-1.5 w-1/2 rounded-full mt-1" style={{ background: i === 2 ? "#F2B53A" : "#E4EDE6" }} />
+            </div>
+          ))}
+          {i === 1 && (
+            <div className="rounded-[7px] bg-white p-1.5 nx-mgmt-move" style={{ boxShadow: "0 6px 14px -6px rgba(242,181,58,.7)", outline: "1.5px solid #F2B53A" }}>
+              <i className="block h-1.5 w-3/4 rounded-full" style={{ background: "#F7D58A" }} />
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function MiniIfrs() {
+  const items = [["IFRS 15", 78], ["IFRS 16", 64], ["IFRS 18", 52]];
+  return (
+    <div className="h-full flex flex-col justify-center gap-2 px-4">
+      {items.map(([l, w], i) => (
+        <div key={l} className="flex items-center gap-2">
+          <span className="w-[54px] text-[10px] font-mono font-semibold" style={{ color: "#3B55B8" }}>{l}</span>
+          <div className="flex-1 h-[7px] rounded-full overflow-hidden" style={{ background: "rgba(15,42,30,.07)" }}>
+            <i className="block h-full rounded-full relative overflow-hidden" style={{ width: `${w}%`, background: "linear-gradient(90deg,#4D6FE0,#8FA8FF)" }}>
+              <span className="absolute inset-0 nx-shimmer" style={{ animationDelay: `${i * 0.4}s` }} />
+            </i>
+          </div>
+          <span className="w-4 h-4 rounded-full grid place-items-center nx-ping" style={{ background: "#E6F6DF", color: "#2F9E4F" }}><Check size={10} /></span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ProductCard({ p, i, product, f, en, locale, desktop }) {
+  const x = useTransform(p, [0.8, 0.9], [desktop ? `${(1.5 - i) * 104}%` : "0%", "0%"]);
   const scale = useTransform(p, [0.8, 0.9], [0.7, 1]);
   const opacity = useTransform(p, [0.79, 0.84], [0, 1]);
   const web = PRODUCT_LINKS[product.key]?.web;
+  const a = ACCENT[product.key];
+  const Mini = { "next-data": MiniData, "next-reporting": MiniReporting, "next-management": MiniManagement, "atebiz-ifrs": MiniIfrs }[product.key] || MiniData;
   return (
-    <motion.article className="nx-card p-4 sm:p-6 flex flex-col min-w-0" style={{ x, scale, opacity, boxShadow: "var(--nx-shadow-focus)" }}>
-      <div className="flex items-center gap-3">
-        <span className="w-10 h-10 shrink-0">
-          <Cube active={PRODUCT_TO_FACE[product.key]} className="w-full h-full" label={product.name} />
-        </span>
-        <div className="min-w-0">
-          <h3 className="font-semibold text-[19px] tracking-tight" style={{ color: "var(--nx-fg)" }}>{product.name}</h3>
-          <div className="font-mono text-[11px] uppercase tracking-[0.06em] nx-muted truncate">{product.category}</div>
-        </div>
+    <motion.article
+      className="nx-family-card group relative flex flex-col min-w-0 rounded-[22px] overflow-hidden w-[80%] sm:w-[46%] lg:w-auto shrink-0 snap-center"
+      style={{ x, scale, opacity, "--acc": a.c, "--acc-soft": a.soft }}
+    >
+      {/* Mini vista del producto */}
+      <div className="hidden sm:block relative h-[118px] m-2 mb-0 rounded-[16px] overflow-hidden nx-family-mini">
+        <Mini en={en} locale={locale} />
       </div>
-      <p className="font-semibold text-[14.5px] sm:text-[15.5px] mt-2 sm:mt-4 leading-snug nx-grad">{product.headline}</p>
-      <p className="nx-body text-[14px] mt-2 hidden sm:block">{product.desc}</p>
-      <div className="mt-auto pt-3 sm:pt-5 flex flex-wrap gap-2">
-        {web ? (
-          <a href={web} target="_blank" rel="noopener noreferrer" className="nx-btn nx-btn-primary nx-btn-sm nx-focus">
-            {product.cta} <ArrowUpRight size={14} />
-          </a>
-        ) : (
-          <Link to="/contacto" className="nx-btn nx-btn-primary nx-btn-sm nx-focus">
-            {product.cta} <ArrowRight size={14} />
+
+      <div className="flex flex-col flex-1 p-4 sm:p-5 sm:pt-4">
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-[11px] font-semibold" style={{ color: "var(--acc)" }}>{a.n}</span>
+          <span className="h-px flex-1" style={{ background: "var(--nx-line)" }} />
+          <span className="rounded-full px-2.5 py-1 text-[10.5px] font-semibold leading-none" style={{ background: "var(--acc-soft)", color: "var(--acc)" }}>
+            {product.status}
+          </span>
+        </div>
+        <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.03em] leading-tight" style={{ color: "var(--nx-fg)" }}>{product.name}</h3>
+        <div className="mt-1 text-[12.5px] font-medium" style={{ color: "var(--acc)" }}>{product.category}</div>
+        <p className="mt-3 text-[15px] font-semibold leading-snug" style={{ color: "var(--nx-fg)" }}>{product.headline}</p>
+        <p className="nx-body text-[13.5px] mt-2 leading-relaxed hidden sm:[display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical] overflow-hidden">{product.desc}</p>
+
+        <div className="mt-auto pt-4 flex flex-col gap-2.5">
+          {web ? (
+            <a href={web} target="_blank" rel="noopener noreferrer" className="nx-family-cta justify-center nx-focus">
+              {product.cta} <ArrowUpRight size={15} />
+            </a>
+          ) : (
+            <Link to="/contacto" className="nx-family-cta justify-center nx-focus">
+              {product.cta} <ArrowRight size={15} />
+            </Link>
+          )}
+          <Link to={`/productos#${product.key}`} className="nx-focus self-center text-[13px] font-semibold whitespace-nowrap inline-flex items-center gap-1 hover:gap-2 transition-all" style={{ color: "var(--nx-fg-2)" }}>
+            {f.detail} <ArrowRight size={14} />
           </Link>
-        )}
-        <Link to={`/productos#${product.key}`} className="nx-btn nx-btn-ghost nx-btn-sm nx-focus">{f.detail}</Link>
+        </div>
       </div>
     </motion.article>
   );
@@ -475,8 +562,7 @@ export default function Journey() {
   const t1 = useTransform(p, seg(1), [0, 1]);
   const t2 = useTransform(p, seg(2), [0, 1]);
   const t3 = useTransform(p, seg(3), [0, 1]);
-  const t4 = useTransform(p, seg(4), [0, 1]);
-  const tl = [t0, t1, t2, t3, t4];
+  const tl = [t0, t1, t2, t3];
 
   // Texto lateral
   const textO = useTransform(p, [0.1, 0.15, S1 - 0.02, S1 + 0.02], [0, 1, 1, 0]);
@@ -512,11 +598,13 @@ export default function Journey() {
           style={{ opacity: heroO, y: heroY, filter: heroBlur, pointerEvents: heroLive ? "auto" : "none" }}
         >
           <div className="nx-wrap text-center">
+            <div className="nx-eyebrow justify-center mb-5">
+              <i className="w-2 h-2 rounded-full" style={{ background: "#D4F25F", boxShadow: "0 0 0 4px rgba(212,242,95,.16)" }} />
+              <b>{h.pill2}</b>
+            </div>
             <h1 className="nx-h1 nx-hero-title mx-auto">
               <span className="block">{h.title1}</span>
-              <span className="block nx-grad nx-hero-rot">
-                <RotatingTypewriter key={lang} texts={t.home.hero.rotate} startDelay={700} />
-              </span>
+              <span className="block nx-grad">{h.titleHighlight}</span>
             </h1>
             <p className="nx-lead nx-hero-lead mx-auto mt-5">{t.home.hero.short}</p>
             <form onSubmit={submit} className="nx-hero-form mt-8 mx-auto max-w-[620px] flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-[28px] sm:rounded-full p-2">
@@ -559,7 +647,7 @@ export default function Journey() {
         {/* El marco que se transforma */}
         <div className="absolute inset-x-0 top-[76px] bottom-0 flex justify-center pointer-events-none" style={{ perspective: 1600 }}>
           <motion.div
-            className="relative nx-panel !rounded-[22px] pointer-events-auto"
+            className="relative nx-panel nx-app !rounded-[22px] pointer-events-auto"
             style={{
               width: frameW,
               height: frameH,
@@ -581,9 +669,8 @@ export default function Journey() {
             </Wipe>
             <Wipe p={p} range={seg(0)}><Fit k={fk}><StepErp t={tl[0]} en={en} /></Fit></Wipe>
             <Wipe p={p} range={seg(1)}><Fit k={fk}><StepData t={tl[1]} en={en} locale={locale} /></Fit></Wipe>
-            <Wipe p={p} range={seg(2)}><Fit k={fk}><StepKonso t={tl[2]} en={en} /></Fit></Wipe>
-            <Wipe p={p} range={seg(3)}><Fit k={desktop ? 1 : 2.1}><StepReporting t={tl[3]} lang={lang} /></Fit></Wipe>
-            <Wipe p={p} range={seg(4)} last><Fit k={fk}><StepBoard t={tl[4]} en={en} /></Fit></Wipe>
+            <Wipe p={p} range={seg(2)}><Fit k={desktop ? 1 : 2.1}><StepReporting t={tl[2]} lang={lang} /></Fit></Wipe>
+            <Wipe p={p} range={seg(3)} last><Fit k={fk}><StepBoard t={tl[3]} en={en} /></Fit></Wipe>
           </motion.div>
         </div>
 
@@ -594,9 +681,9 @@ export default function Journey() {
               <div className="nx-eyebrow justify-center"><b>{t.home.family.tag}</b></div>
               <h2 className="nx-h2 mt-3 mx-auto !text-[clamp(26px,4vw,52px)]">{t.home.family.title}</h2>
             </div>
-            <div className="grid md:grid-cols-3 gap-3 sm:gap-4">
+            <div className="flex lg:grid lg:grid-cols-4 gap-3 sm:gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-4 px-4 lg:mx-0 lg:px-0 pb-2 lg:pb-0 [scrollbar-width:none]">
               {products.map((pr, i) => (
-                <ProductCard key={pr.key} p={p} i={i} product={pr} f={t.home.family} />
+                <ProductCard key={pr.key} p={p} i={i} product={pr} f={t.home.family} en={en} locale={locale} desktop={desktop} />
               ))}
             </div>
           </div>

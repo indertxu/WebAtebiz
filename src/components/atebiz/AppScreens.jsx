@@ -11,6 +11,7 @@ const SIDEBAR = {
   "next-reporting": [Home, BarChart3, LineChart, Layers, FileText, Settings],
   "next-data": [Home, Plug, Scale, Radio, Activity, Send],
   "next-management": [Home, Users, Briefcase, CalendarDays, LifeBuoy, Settings],
+  "atebiz-ifrs": [Home, FileText, Scale, Layers, BarChart3, Settings],
 };
 
 export function AppFrame({ product, crumbs, right, children, className = "" }) {
@@ -595,8 +596,121 @@ export function ManagementScreen({ lang = "es" }) {
   );
 }
 
+/* ---------- Atebiz IFRS · IFRS 15, 16 y 18 (grupo inventado) ---------- */
+
+function RevenueBars({ en }) {
+  const reduce = useReducedMotion();
+  const months = en ? ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] : ["Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+  const rec = [38, 44, 52, 58, 66, 72];
+  const def = [30, 26, 22, 18, 14, 10];
+  return (
+    <div className="grid grid-cols-6 items-end gap-2 h-[110px]">
+      {months.map((m, i) => (
+        <div key={m} className="flex flex-col items-center gap-1 h-full justify-end">
+          <motion.i className="w-full rounded-t-[5px]" style={{ background: "#DCE6F9", height: `${def[i]}%` }} initial={reduce ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 0.2 + i * 0.06 }} />
+          <motion.i className="w-full rounded-b-[5px] -mt-1" style={{ background: "linear-gradient(180deg,#7C9CFF,#4D6FE0)", height: `${rec[i]}%`, transformOrigin: "bottom" }} initial={reduce ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 0.3 + i * 0.06, duration: 0.6 }} />
+          <span className="text-[9px] font-mono" style={{ color: "var(--nx-panel-fg-3)" }}>{m}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function IfrsScreen({ lang = "es" }) {
+  const en = lang === "en";
+  const locale = en ? "en-GB" : "es-ES";
+  const L = en
+    ? { crumbs: ["Grupo Norvia · Dec 2026", "IFRS close"], r15: "IFRS 15 · Revenue", r15s: "Recognised vs deferred, by month", po: "performance obligations", rec: "Recognised", dfr: "Deferred",
+        r16: "IFRS 16 · Leases", rou: "Right-of-use asset", liab: "Lease liability", int: "Interest this month", contracts: "contracts",
+        r18: "IFRS 18 · Income statement", op: "Operating", inv: "Investing", fin: "Financing", opP: "Operating profit", pbf: "Profit before financing and tax",
+        mpm: "MPM documented", entries: "Entries ready for the ERP", audit: "Audit trail" }
+    : { crumbs: ["Grupo Norvia · dic 2026", "Cierre IFRS"], r15: "IFRS 15 · Ingresos", r15s: "Reconocido frente a diferido, por mes", po: "obligaciones de desempeño", rec: "Reconocido", dfr: "Diferido",
+        r16: "IFRS 16 · Arrendamientos", rou: "Derecho de uso", liab: "Pasivo por arrendamiento", int: "Intereses del mes", contracts: "contratos",
+        r18: "IFRS 18 · Cuenta de resultados", op: "Explotación", inv: "Inversión", fin: "Financiación", opP: "Resultado de explotación", pbf: "Resultado antes de financiación e impuestos",
+        mpm: "MPM documentada", entries: "Asientos listos para el ERP", audit: "Pista de auditoría" };
+  return (
+    <AppFrame product="atebiz-ifrs" crumbs={L.crumbs} right={<span className="nx-chip nx-live">IFRS 15 · 16 · 18</span>}>
+      <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] grid-rows-[auto_1fr] gap-3 h-full">
+        {/* IFRS 15 */}
+        <div className="nx-pb !p-4 min-w-0">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <div className="text-[14px] font-semibold" style={{ color: "var(--nx-panel-fg)" }}>{L.r15}</div>
+              <div className="text-[11px]" style={{ color: "var(--nx-panel-fg-3)" }}>{L.r15s}</div>
+            </div>
+            <div className="text-right">
+              <div className="text-[22px] font-medium tracking-[-0.03em] leading-none" style={{ color: "var(--nx-panel-fg)" }}><LiveNumber start={4.82} step={[0.001, 0.003]} every={700} decimals={2} suffix=" M €" locale={locale} /></div>
+              <div className="text-[10px] mt-1" style={{ color: "var(--nx-panel-fg-3)" }}>128 {L.po}</div>
+            </div>
+          </div>
+          <div className="mt-3"><RevenueBars en={en} /></div>
+          <div className="flex gap-3 mt-2 text-[10px]" style={{ color: "var(--nx-panel-fg-2)" }}>
+            <span><i className="inline-block w-2 h-2 rounded-sm mr-1" style={{ background: "#4D6FE0" }} />{L.rec}</span>
+            <span><i className="inline-block w-2 h-2 rounded-sm mr-1" style={{ background: "#DCE6F9" }} />{L.dfr}</span>
+          </div>
+        </div>
+
+        {/* IFRS 16 */}
+        <div className="nx-pb !p-4 min-w-0 flex flex-col gap-2.5">
+          <div className="flex items-center justify-between">
+            <div className="text-[14px] font-semibold" style={{ color: "var(--nx-panel-fg)" }}>{L.r16}</div>
+            <span className="nx-chip nx-chip-dim !text-[10px]">42 {L.contracts}</span>
+          </div>
+          {[[L.rou, 2.41, "#2F9E4F", 82], [L.liab, 2.63, "#F2763A", 90]].map(([l, v, c, w]) => (
+            <div key={l}>
+              <div className="flex justify-between text-[11px]" style={{ color: "var(--nx-panel-fg-2)" }}>
+                <span>{l}</span><b style={{ color: "var(--nx-panel-fg)" }}>{v.toLocaleString(locale)} M €</b>
+              </div>
+              <div className="h-2 rounded-full mt-1 overflow-hidden" style={{ background: "rgba(15,42,30,.07)" }}>
+                <motion.i className="block h-full rounded-full relative overflow-hidden" style={{ background: c }} initial={{ width: 0 }} animate={{ width: `${w}%` }} transition={{ duration: 1.1, ease: EASE }}>
+                  <span className="absolute inset-0 nx-shimmer" />
+                </motion.i>
+              </div>
+            </div>
+          ))}
+          <div className="mt-auto flex items-center justify-between rounded-[12px] px-3 py-2" style={{ background: "#F3F7F0" }}>
+            <span className="text-[10.5px]" style={{ color: "var(--nx-panel-fg-2)" }}>{L.int}</span>
+            <span className="font-mono text-[13px] font-semibold" style={{ color: "var(--nx-panel-fg)" }}>8.214 €</span>
+          </div>
+        </div>
+
+        {/* IFRS 18 */}
+        <div className="nx-pb !p-4 col-span-2 min-w-0 grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-4 items-center">
+          <div>
+            <div className="text-[14px] font-semibold" style={{ color: "var(--nx-panel-fg)" }}>{L.r18}</div>
+            <div className="flex h-9 mt-3 rounded-[10px] overflow-hidden">
+              {[[L.op, 64, "#2F9E4F"], [L.inv, 21, "#7C9CFF"], [L.fin, 15, "#F2B53A"]].map(([l, w, c], i) => (
+                <motion.div key={l} className="h-full grid place-items-center text-[10px] font-semibold text-white truncate px-1" style={{ background: c }} initial={{ width: 0 }} animate={{ width: `${w}%` }} transition={{ delay: 0.2 + i * 0.15, duration: 0.8, ease: EASE }}>
+                  {l}
+                </motion.div>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 gap-2 mt-3">
+              {[[L.opP, "7,9 M €"], [L.pbf, "8,6 M €"]].map(([l, v]) => (
+                <div key={l} className="rounded-[12px] px-3 py-2" style={{ background: "#F3F7F0" }}>
+                  <div className="text-[9.5px] leading-tight" style={{ color: "var(--nx-panel-fg-3)" }}>{l}</div>
+                  <div className="text-[16px] font-medium tracking-[-0.02em]" style={{ color: "var(--nx-panel-fg)" }}>{v}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="grid gap-2">
+            {[[L.mpm, "#2F9E4F"], [L.entries, "#2F9E4F"], [L.audit, "#2F9E4F"]].map(([l, c], i) => (
+              <motion.div key={l} className="flex items-center gap-2 rounded-[12px] px-3 py-2 bg-white" style={{ boxShadow: "0 0 0 1px rgba(15,42,30,.06)" }} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + i * 0.15 }}>
+                <span className="w-5 h-5 rounded-full grid place-items-center nx-ping" style={{ background: "#E6F6DF", color: c }}><Check size={12} /></span>
+                <span className="text-[11.5px] font-semibold" style={{ color: "var(--nx-panel-fg)" }}>{l}</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </AppFrame>
+  );
+}
+
 export const APP_SCREENS = {
   "next-reporting": ReportingScreen,
   "next-data": DataScreen,
   "next-management": ManagementScreen,
+  "atebiz-ifrs": IfrsScreen,
 };

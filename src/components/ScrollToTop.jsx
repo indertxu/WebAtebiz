@@ -123,6 +123,15 @@ export default function ScrollToTop() {
         const el = document.getElementById(id);
         if (el) {
           el.scrollIntoView({ behavior: navigationType === "POP" ? "instant" : "smooth", block: "start" });
+          // La página aún se está asentando (transición, fuentes, escenas fijas):
+          // si el destino se ha movido, se corrige al terminar.
+          [700, 1400].forEach((ms) =>
+            setTimeout(() => {
+              if (cancelled) return;
+              const target = el.getBoundingClientRect().top + window.scrollY - 80;
+              if (Math.abs(window.scrollY - target) > 40) jump(target);
+            }, ms)
+          );
           return;
         }
         if (performance.now() - start < MAX_WAIT_MS) frame = requestAnimationFrame(attempt);

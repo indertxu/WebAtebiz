@@ -13,6 +13,7 @@ export const PRODUCT_LINKS = {
   "next-reporting": { web: "https://nextreporting.atebiz.com/", app: "https://nextreport.atebiz.com/" },
   "next-data": { web: "https://nextdata.atebiz.com/", app: "https://nextdwh.atebiz.com/next" },
   "next-management": { web: null },
+  "atebiz-ifrs": { web: null },
 };
 
 /* ------------------------------------------------------------------ ES */
@@ -54,6 +55,18 @@ const esProducts = [
     features: ["Embudos de venta y propuestas con IA", "Días reservados que llegan a Outlook", "Facturación por periodo, con cortes"],
     cta: "Pide una demo",
   },
+  {
+    key: "atebiz-ifrs",
+    name: "Atebiz IFRS",
+    status: "Demo bajo petición",
+    category: "Normas contables IFRS 15, 16 y 18",
+    audience: "Dirección financiera, contabilidad y auditoría",
+    headline: "IFRS 15, 16 y 18, calculadas y trazables.",
+    desc:
+      "Calcula el reconocimiento de ingresos (IFRS 15), los arrendamientos (IFRS 16) y la nueva presentación de resultados (IFRS 18) con tus propios datos. Cada asiento queda trazado hasta su contrato y listo para el auditor.",
+    features: ["IFRS 15: obligaciones de desempeño y calendario de ingresos", "IFRS 16: derecho de uso, pasivo y cuadro de amortización", "IFRS 18: categorías de resultados y medidas de la dirección"],
+    cta: "Pide una demo",
+  },
 ];
 
 const es = {
@@ -72,9 +85,9 @@ const es = {
   },
   hero: {
     badge: "Atebiz",
-    pill2: "Gestión de datos · Familia Atebiz",
-    title1: "Datos financieros y operativos,",
-    titleHighlight: "en un solo sitio fiable.",
+    pill2: "Soluciones de datos",
+    title1: "Your success,",
+    titleHighlight: "our business.",
     lead: "Software para equipos que no quieren depender de hojas de cálculo rotas.",
     desc:
       "Atebiz es una compañía de gestión de datos financieros y operativos. La familia Atebiz conecta tus sistemas, prepara los datos y los pone en manos de quien los analiza, los reporta y opera con ellos.",
@@ -87,8 +100,6 @@ const es = {
       tag: "en producción",
       erps: "Tus ERPs",
       erpsSub: "Business Central · SQL",
-      konso: "Konsolidator",
-      konsoSub: "Consolidación",
       board: "Dirección y consejo",
       boardSub: "Informes · KPIs · .pptx",
       firm: "Tu firma de servicios",
@@ -100,13 +111,13 @@ const es = {
   },
   ecosystem: {
     tag: "La familia Atebiz",
-    title: "Tres productos. Una misma forma de trabajar.",
+    title: "Cuatro productos. Una misma forma de trabajar.",
     desc:
-      "Cada producto resuelve una parte del ciclo del dato: gestionar los datos financieros y operativos, analizarlos y reportarlos, y llevar la operación de las firmas que venden horas. Todos comparten diseño, seguridad y equipo.",
+      "Cada producto resuelve una parte del ciclo del dato: gestionar los datos financieros y operativos, analizarlos y reportarlos, llevar la operación de las firmas que venden horas y cumplir las normas IFRS. Todos comparten diseño, seguridad y equipo.",
     products: esProducts,
     flowTitle: "Cómo encajan",
     flow:
-      "Atebiz Data conecta tus ERPs y sistemas operativos y prepara los datos. Konsolidator consolida la parte financiera del grupo. Atebiz Reporting los analiza y los reporta para dirección. Atebiz Management lleva la operación de las firmas de servicios, del primer contacto a la factura.",
+      "Atebiz Data conecta tus ERPs y sistemas operativos y prepara los datos. Atebiz Reporting los analiza y los reporta para dirección. Atebiz Management lleva la operación de las firmas de servicios, del primer contacto a la factura. Atebiz IFRS calcula IFRS 15, 16 y 18.",
     verDetalle: "Ver en detalle",
     paraQuien: "Para",
   },
@@ -138,11 +149,10 @@ const es = {
     p3:
       "No somos un único producto: somos una compañía de gestión de datos que desarrolla la familia Atebiz (datos, reporting y gestión) bajo la misma marca, el mismo diseño y la misma exigencia.",
     ofrecemosDesc:
-      "Atebiz gestiona los datos financieros y operativos de tu empresa para que tu equipo pueda analizarlos y reportarlos. Tres productos: datos, reporting y gestión, con la misma filosofía de velocidad y claridad.",
+      "Atebiz gestiona los datos financieros y operativos de tu empresa para que tu equipo pueda analizarlos y reportarlos. Cuatro productos: datos, reporting, gestión e IFRS, con la misma filosofía de velocidad y claridad.",
     highlights: [
       LEGACY.es.about.highlights[0],
       LEGACY.es.about.highlights[1],
-      LEGACY.es.about.highlights[2],
       { title: "+30 años de experiencia", desc: "Un equipo directivo con más de tres décadas en finanzas, datos y operaciones." },
     ],
     productLine: esProducts.map((p) => ({ name: p.name, status: p.status, desc: p.desc })),
@@ -155,9 +165,9 @@ const es = {
   productsPage: {
     tag: "Productos",
     title: "La familia Atebiz,",
-    rotate: ["por dentro.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Management."],
+    rotate: ["por dentro.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Management.", "Atebiz IFRS."],
     desc:
-      "Gestión de datos financieros y operativos, análisis y reporting, y operación. Tres productos con el mismo diseño, la misma seguridad y el mismo equipo detrás.",
+      "Gestión de datos financieros y operativos, análisis y reporting, operación y normas IFRS. Cuatro productos con el mismo diseño, la misma seguridad y el mismo equipo detrás.",
     jump: "Ir a",
     demo: "Pide una demo",
     web: "Ver la web del producto",
@@ -179,7 +189,7 @@ const es = {
           "Queda registrado quién cargó, cuándo, desde qué archivo y con qué resultado.",
         ],
         chipsTitle: "Por dónde entran los datos",
-        chips: ["Konsolidator", "Excel o CSV", "API", "Data Warehouse"],
+        chips: ["Atebiz Data", "Excel o CSV", "API", "Data Warehouse"],
         plans: "Tres planes, Base, Pro y Enterprise, según de dónde entren tus datos. Los informes son los mismos en todos.",
       },
       "next-data": {
@@ -187,7 +197,7 @@ const es = {
         flow: [
           { title: "Bronze · Tal como lo dio el ERP", desc: "Guarda exactamente lo que entregó cada ERP, con la fecha de cada carga. Cualquier cifra pasada se puede reconstruir." },
           { title: "Silver · Limpio y comprobado", desc: "Tipos, duplicados, debe igual a haber, cada fila contada. Lo que no encaja se aparta con su motivo; nunca se borra en silencio." },
-          { title: "Gold · Con las reglas de tu empresa", desc: "Mapeo de sociedades, plan de cuentas, dimensiones operativas, contraparte y divisa. Konsolidator, las pantallas de análisis y cualquier BI leen de gold." },
+          { title: "Gold · Con las reglas de tu empresa", desc: "Mapeo de sociedades, plan de cuentas, dimensiones operativas, contraparte y divisa. Atebiz Reporting, Atebiz IFRS y cualquier BI leen de gold." },
         ],
         listTitle: "Por qué un warehouse",
         list: [
@@ -232,6 +242,26 @@ const es = {
         chipsMore: ["Calendario de Outlook", "Correo de Outlook", "Teams", "LinkedIn", "Excel y CSV", "IA"],
         plans: "Sustituye el mosaico habitual de CRM, hojas de cálculo para horas y facturación, buzón compartido y calendario.",
       },
+      "atebiz-ifrs": {
+        problem:
+          "Cada contrato de venta y cada arrendamiento se calcula hoy en hojas de cálculo que solo entiende quien las hizo. Al cierre hay que rehacerlas, cuadrarlas con contabilidad y explicárselas al auditor. Y con la IFRS 18, obligatoria desde 2027, cambia además cómo se presenta la cuenta de resultados.",
+        blocksTitle: "Tres normas, un mismo motor",
+        flow: [
+          { title: "IFRS 15 · Ingresos de contratos con clientes", desc: "Identifica las obligaciones de desempeño, reparte el precio del contrato y reconoce el ingreso en un momento o a lo largo del tiempo. Activos y pasivos del contrato, siempre al día." },
+          { title: "IFRS 16 · Arrendamientos", desc: "Derecho de uso y pasivo por arrendamiento desde cada contrato, con su cuadro de amortización e intereses. Las modificaciones y reestimaciones se recalculan solas." },
+          { title: "IFRS 18 · Presentación e información a revelar", desc: "Clasifica la cuenta de resultados en explotación, inversión y financiación, calcula los nuevos subtotales y documenta las medidas de rendimiento definidas por la dirección." },
+        ],
+        listTitle: "Lo que incluye",
+        list: [
+          "Asientos generados automáticamente y enviados a tu ERP o a Atebiz Data.",
+          "Cada cifra trazada hasta el contrato, la cláusula y el cálculo que la forman.",
+          "Información a revelar y notas preparadas para las cuentas anuales.",
+          "Pista de auditoría completa: quién cambió qué, cuándo y por qué.",
+        ],
+        chipsTitle: "Normas cubiertas",
+        chips: ["IFRS 15", "IFRS 16", "IFRS 18"],
+        plans: "Se alimenta de Atebiz Data y entrega sus asientos a tu ERP y a Atebiz Reporting.",
+      },
     },
   },
   footer: {
@@ -244,6 +274,7 @@ const es = {
           { label: "Atebiz Data", to: "/productos#next-data" },
           { label: "Atebiz Reporting", to: "/productos#next-reporting" },
           { label: "Atebiz Management", to: "/productos#next-management" },
+          { label: "Atebiz IFRS", to: "/productos#atebiz-ifrs" },
           { label: "Velocidad", to: "/velocidad" },
         ],
       },
@@ -299,6 +330,18 @@ const enProducts = [
     features: ["Sales pipelines and AI-assisted proposals", "Booked days that land in Outlook", "Billing per period, with cut-offs"],
     cta: "Book a demo",
   },
+  {
+    key: "atebiz-ifrs",
+    name: "Atebiz IFRS",
+    status: "Demo on request",
+    category: "IFRS 15, 16 and 18 accounting",
+    audience: "Finance leaders, accounting and audit",
+    headline: "IFRS 15, 16 and 18, calculated and traceable.",
+    desc:
+      "It calculates revenue recognition (IFRS 15), leases (IFRS 16) and the new income statement presentation (IFRS 18) from your own data. Every journal entry is traced back to its contract and ready for the auditor.",
+    features: ["IFRS 15: performance obligations and revenue schedule", "IFRS 16: right-of-use asset, liability and amortisation schedule", "IFRS 18: income statement categories and management-defined measures"],
+    cta: "Book a demo",
+  },
 ];
 
 const en = {
@@ -317,9 +360,9 @@ const en = {
   },
   hero: {
     badge: "Atebiz",
-    pill2: "Data management · The Atebiz family",
-    title1: "Financial and operational data,",
-    titleHighlight: "in one trusted place.",
+    pill2: "Data solutions",
+    title1: "Your success,",
+    titleHighlight: "our business.",
     lead: "Software for teams that no longer want to depend on broken spreadsheets.",
     desc:
       "Atebiz is a financial and operational data management company. The Atebiz family connects your systems, prepares the data and puts it in the hands of the people who analyse it, report on it and run the business with it.",
@@ -332,8 +375,6 @@ const en = {
       tag: "in production",
       erps: "Your ERPs",
       erpsSub: "Business Central · SQL",
-      konso: "Konsolidator",
-      konsoSub: "Consolidation",
       board: "Management and board",
       boardSub: "Reports · KPIs · .pptx",
       firm: "Your services firm",
@@ -345,13 +386,13 @@ const en = {
   },
   ecosystem: {
     tag: "The Atebiz family",
-    title: "Three products. One way of working.",
+    title: "Four products. One way of working.",
     desc:
-      "Each product covers part of the data cycle: managing financial and operational data, analysing and reporting on it, and running firms that sell hours. All share design, security and team.",
+      "Each product covers part of the data cycle: managing financial and operational data, analysing and reporting on it, running firms that sell hours, and complying with IFRS. All share design, security and team.",
     products: enProducts,
     flowTitle: "How they fit",
     flow:
-      "Atebiz Data connects your ERPs and operational systems and prepares the data. Konsolidator consolidates the group's financials. Atebiz Reporting analyses and reports on it for management. Atebiz Management runs services firms, from the first contact to the invoice.",
+      "Atebiz Data connects your ERPs and operational systems and prepares the data. Atebiz Reporting analyses and reports on it for management. Atebiz Management runs services firms, from the first contact to the invoice. Atebiz IFRS calculates IFRS 15, 16 and 18.",
     verDetalle: "See in detail",
     paraQuien: "For",
   },
@@ -382,11 +423,10 @@ const en = {
     p3:
       "We are not a single product: we are a data management company building the Atebiz family (data, reporting and management) under the same brand, the same design and the same standards.",
     ofrecemosDesc:
-      "Atebiz manages your company's financial and operational data so your team can analyse and report on it. Three products: data, reporting and management, sharing the same philosophy of speed and clarity.",
+      "Atebiz manages your company's financial and operational data so your team can analyse and report on it. Four products: data, reporting, management and IFRS, sharing the same philosophy of speed and clarity.",
     highlights: [
       LEGACY.en.about.highlights[0],
       LEGACY.en.about.highlights[1],
-      LEGACY.en.about.highlights[2],
       { title: "+30 years of experience", desc: "A management team with more than three decades in finance, data and operations." },
     ],
     productLine: enProducts.map((p) => ({ name: p.name, status: p.status, desc: p.desc })),
@@ -399,9 +439,9 @@ const en = {
   productsPage: {
     tag: "Products",
     title: "The Atebiz family,",
-    rotate: ["inside.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Management."],
+    rotate: ["inside.", "Atebiz Data.", "Atebiz Reporting.", "Atebiz Management.", "Atebiz IFRS."],
     desc:
-      "Financial and operational data management, analytics and reporting, and operations. Three products with the same design, the same security and the same team behind them.",
+      "Financial and operational data management, analytics and reporting, operations and IFRS. Four products with the same design, the same security and the same team behind them.",
     jump: "Jump to",
     demo: "Book a demo",
     web: "Visit the product site",
@@ -423,7 +463,7 @@ const en = {
           "Who loaded, when, from which file and with what result is all recorded.",
         ],
         chipsTitle: "Where the data comes in",
-        chips: ["Konsolidator", "Excel or CSV", "API", "Data Warehouse"],
+        chips: ["Atebiz Data", "Excel or CSV", "API", "Data Warehouse"],
         plans: "Three plans, Base, Pro and Enterprise, depending on where your data comes from. The reports are the same in all of them.",
       },
       "next-data": {
@@ -431,7 +471,7 @@ const en = {
         flow: [
           { title: "Bronze · As the ERP delivered it", desc: "Stores exactly what each ERP delivered, with the date of every load. Any past figure can be rebuilt." },
           { title: "Silver · Clean and checked", desc: "Types, duplicates, debits equal credits, every row counted. What doesn't fit is set aside with its reason; nothing is silently deleted." },
-          { title: "Gold · With your company's rules", desc: "Company mapping, chart of accounts, operational dimensions, counterparty and currency. Konsolidator, the analysis screens and any BI read from gold." },
+          { title: "Gold · With your company's rules", desc: "Company mapping, chart of accounts, operational dimensions, counterparty and currency. Atebiz Reporting, Atebiz IFRS and any BI read from gold." },
         ],
         listTitle: "Why a warehouse",
         list: [
@@ -476,6 +516,26 @@ const en = {
         chipsMore: ["Outlook calendar", "Outlook e-mail", "Teams", "LinkedIn", "Excel and CSV", "AI"],
         plans: "It replaces the usual patchwork of a CRM, spreadsheets for hours and billing, a shared inbox and a calendar.",
       },
+      "atebiz-ifrs": {
+        problem:
+          "Today every sales contract and every lease is calculated in spreadsheets only their author understands. At each close they have to be rebuilt, reconciled with the ledger and explained to the auditor. And with IFRS 18, mandatory from 2027, the way the income statement is presented changes too.",
+        blocksTitle: "Three standards, one engine",
+        flow: [
+          { title: "IFRS 15 · Revenue from contracts with customers", desc: "It identifies performance obligations, allocates the transaction price and recognises revenue at a point in time or over time. Contract assets and liabilities, always up to date." },
+          { title: "IFRS 16 · Leases", desc: "Right-of-use asset and lease liability from every contract, with its amortisation and interest schedule. Modifications and remeasurements are recalculated automatically." },
+          { title: "IFRS 18 · Presentation and disclosure", desc: "It classifies the income statement into operating, investing and financing, calculates the new subtotals and documents management-defined performance measures." },
+        ],
+        listTitle: "What's included",
+        list: [
+          "Journal entries generated automatically and sent to your ERP or to Atebiz Data.",
+          "Every figure traced back to the contract, clause and calculation behind it.",
+          "Disclosures and notes prepared for the annual accounts.",
+          "A full audit trail: who changed what, when and why.",
+        ],
+        chipsTitle: "Standards covered",
+        chips: ["IFRS 15", "IFRS 16", "IFRS 18"],
+        plans: "It is fed by Atebiz Data and delivers its journal entries to your ERP and Atebiz Reporting.",
+      },
     },
   },
   footer: {
@@ -488,6 +548,7 @@ const en = {
           { label: "Atebiz Data", to: "/productos#next-data" },
           { label: "Atebiz Reporting", to: "/productos#next-reporting" },
           { label: "Atebiz Management", to: "/productos#next-management" },
+          { label: "Atebiz IFRS", to: "/productos#atebiz-ifrs" },
           { label: "Speed", to: "/velocidad" },
         ],
       },
